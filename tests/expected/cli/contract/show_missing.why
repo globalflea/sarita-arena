@@ -1,0 +1,1 @@
+The expected output is the Rust tool's own (reviewed 2026-11-17), not the Swift tool's: the Swift tool printed an NSError dump (hash-ordered keys, a heap address); the Rust tool prints "cannot read …: No such file or directory".

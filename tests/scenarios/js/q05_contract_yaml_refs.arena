@@ -1,0 +1,23 @@
+// Probe q05: a mock checked against an OpenAPI 3.1 YAML contract whose schemas are in another file:
+// valid traffic and every kind of violation (path, method, request body, response body, status, 4XX bodies).
+scenario "Contract probe" {
+    topology {
+        node Client: "client";
+        mock Shop: "mocks/q05.grl" [contract: "contracts/q05_shop.yaml"];
+        link Client <-> Shop [latency: 2ms];
+    }
+
+    rule Traffic {
+        at 10ms then
+            emit Client -> Shop: "POST" path "/items" payload { "name": "pen", "price": 2 } as good;
+            emit Client -> Shop: "POST" path "/items" payload { "name": "", "price": 0, "colour": "red" } as invalid;
+            emit Client -> Shop: "POST" path "/items" payload { "name": "bad-response", "price": 1 } as reply;
+            emit Client -> Shop: "POST" path "/items" payload { "name": "teapot", "price": 1 } as teapot;
+            emit Client -> Shop: "GET" path "/items/1?full=yes" as item;
+            emit Client -> Shop: "GET" path "/items/0" as missing;
+            emit Client -> Shop: "GET" path "/items/9" as broken;
+            emit Client -> Shop: "DELETE" path "/items/1" as deleted;
+            emit Client -> Shop: "GET" path "/stock" as stock;
+            expect response good within 50ms { status == 201; };
+    }
+}

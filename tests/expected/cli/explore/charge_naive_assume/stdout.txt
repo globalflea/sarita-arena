@@ -1,0 +1,7 @@
+🔎 Exploring 'Checkout_ChargeRetry_Naive': seed 42, runs of 00:00:10.000, assumed loss 0.01 on links without `loss`
+   natural run: passes, 2 message choice points
+❌ counterexample after 3 runs (schedule 2), 1 changed decision:
+   - lost: Payments -> Shop: "RESPONSE" at 00:00:00.040 (link)
+   fails at t=00:00:02.040: Examples/CheckoutExample/Scenarios/explore_charge_retry_naive.arena:33:9: invariant failed: ❌ [FAILED] Rule 'always not ((Event.Type == "DOUBLE_CHARGE"));' at 00:00:02.040 (frame #10): Invariant 'not ((Event.Type == "DOUBLE_CHARGE"))' failed at frame 10 (DOUBLE_CHARGE) (expected always not ((Event.Type == "DOUBLE_CHARGE"));; actual frame #11 Payments DOUBLE_CHARGE {"charges":2,"order":"O-1"})
+   likelihood: 1.0e-02 per run, assuming loss 0.01 on links without `loss`
+   saved: $OUT/cli/explore/charge_naive_assume/cx.json (sarita-arena-runner replay $OUT/cli/explore/charge_naive_assume/cx.json)

@@ -1,0 +1,9 @@
+// Self-test case "stop-inner", inner run: a panel, and a service this inner run starts itself. Nothing happens
+// until the outer run stops this run gracefully: its own interrupt handling must then stop the service and close the
+// panel's listener.
+scenario "Inner: a run that is stopped from outside" {
+    topology {
+        node Service: "service";
+        mock Panel: "../../mocks/answers.grl";
+    }
+}

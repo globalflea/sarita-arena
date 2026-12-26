@@ -1,0 +1,5 @@
+{"checksum":513606755,"eventType":"REQ","id":"00000000-0000-4000-8000-000000000001","payload":"REQ","sequenceID":1,"sourceNode":"A","timestamp":{"microseconds":0}}
+{"checksum":875041839,"eventType":"PACKET_BLOCKED","id":"00000000-0000-4000-8000-000000000002","payload":"to:B|REQ|partitioned or lost on link","sequenceID":2,"sourceNode":"A","timestamp":{"microseconds":0}}
+{"checksum":859309446,"eventType":"REQ","id":"00000000-0000-4000-8000-000000000003","payload":"REQ","sequenceID":3,"sourceNode":"A","timestamp":{"microseconds":1000000}}
+{"checksum":2060260690,"eventType":"PACKET_BLOCKED","id":"00000000-0000-4000-8000-000000000004","payload":"to:B|REQ|partitioned or lost on link","sequenceID":4,"sourceNode":"A","timestamp":{"microseconds":1000000}}
+{"checksum":4190775252,"eventType":"EXPECTATION_FAILED","id":"00000000-0000-4000-8000-000000000005","payload":"B acknowledges A's request: matched 0 time(s), wanted at least 1 within the window","sequenceID":5,"sourceNode":"Expect","timestamp":{"microseconds":3000000}}

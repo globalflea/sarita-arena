@@ -1,0 +1,10 @@
+// A count beside other bits, of arrays in arrays, and one that chooses an arm.
+
+protocol "counts" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+struct Row { n: u3 @count_of(cells), _: u5, cells: [u16] }
+message M { n: u8 @count_of(rows), rows: [Row], last: u8 }
+message Chosen { n: u8 @count_of(items), items: [u8], more: match n { 0 => u16, _ => u8 } }

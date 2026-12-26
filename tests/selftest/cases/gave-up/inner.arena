@@ -1,0 +1,6 @@
+// Self-test case "gave-up", inner run: asks the outer run's mock at 200 ms and gets no answer before its end.
+scenario "Inner: asks and is left waiting" {
+    topology { node Me: "client"; node Outer: "uut"; mock Panel: "../../mocks/holder.grl"; }
+    rule Ask agenda "Init" { at 200ms then emit Me -> Outer: "POST" path "/ask" payload { "n": 1 }; }
+    invariants { always not (Event.Type == "MOCK_ERROR"); }
+}

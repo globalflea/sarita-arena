@@ -1,0 +1,95 @@
+{
+  "changedMessages" : [
+    {
+      "cause" : "link",
+      "dropped" : true,
+      "eventType" : "REQ",
+      "index" : 0,
+      "source" : "A",
+      "target" : "B",
+      "time" : {
+        "microseconds" : 0
+      }
+    },
+    {
+      "cause" : "link",
+      "dropped" : true,
+      "eventType" : "REQ",
+      "index" : 1,
+      "source" : "A",
+      "target" : "B",
+      "time" : {
+        "microseconds" : 1000000
+      }
+    }
+  ],
+  "counterexample" : {
+    "choiceIndex" : 2,
+    "deviations" : [
+      {
+        "index" : 0,
+        "natural" : 0,
+        "outcome" : 1,
+        "point" : {
+          "arity" : 2,
+          "kind" : "meshDrop",
+          "site" : "A->B"
+        },
+        "probability" : 0.01
+      },
+      {
+        "index" : 1,
+        "natural" : 0,
+        "outcome" : 1,
+        "point" : {
+          "arity" : 2,
+          "kind" : "meshDrop",
+          "site" : "A->B"
+        },
+        "probability" : 0.01
+      }
+    ],
+    "explanation" : "$ROOT\/tests\/fixtures\/planted_retry_bug.arena:13:13: expectation failed: B acknowledges A's request: matched 0 time(s), wanted at least 1 within the window (expected delivery B -> A: \"ACK\" within 3s; actual no matching delivery)",
+    "index" : 0,
+    "likelihood" : 0.0001,
+    "log" : {
+      "entries" : [
+        {
+          "outcome" : 1,
+          "point" : {
+            "arity" : 2,
+            "kind" : "meshDrop",
+            "site" : "A->B"
+          }
+        },
+        {
+          "outcome" : 1,
+          "point" : {
+            "arity" : 2,
+            "kind" : "meshDrop",
+            "site" : "A->B"
+          }
+        }
+      ],
+      "initialState" : {
+        "s0" : 13679457532755275413,
+        "s1" : 2949826092126892291,
+        "s2" : 5139283748462763858,
+        "s3" : 6349198060258255764
+      },
+      "seed" : 42,
+      "version" : 1
+    },
+    "property" : "expectation $ROOT\/tests\/fixtures\/planted_retry_bug.arena:13:13: B acknowledges A's request: matched 0 time(s), wanted at least 1 within the window",
+    "scenario" : "Planted retry bug",
+    "schedule" : 3,
+    "seed" : 42,
+    "time" : {
+      "microseconds" : 3000000
+    }
+  },
+  "maxDurationMicros" : 5000000,
+  "scenarioFile" : "$ROOT\/tests\/fixtures\/planted_retry_bug.arena",
+  "seed" : 42,
+  "version" : 1
+}

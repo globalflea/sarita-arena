@@ -1,0 +1,9 @@
+{
+  "name": "sarita-arena-sample-uut",
+  "private": true,
+  "type": "module",
+  "description": "Sample UUT for Sarita Arena live runs; the mqtt package is needed only for GATEWAY_URL=mqtt://…",
+  "dependencies": {
+    "mqtt": "^5.10.0"
+  }
+}

@@ -1,0 +1,8 @@
+// Self-test case "described-udp": Arena listens before it starts the unit, which is told the address and sends at once.
+environment "described-udp" {
+    uut Device {
+        protocol: "report-stream";
+        listen: "udp://127.0.0.1:${SELFTEST_PORT}";
+        start: "${ARENA_ADAPTERS}/reports-unit --to 127.0.0.1:${SELFTEST_PORT} --count 4 --messages 2 --garbage 2 --trailing 3";
+    }
+}

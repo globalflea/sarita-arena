@@ -1,0 +1,28 @@
+{
+ "exit": "2",
+ "stdout": [
+  "🏟️ Sarita Arena suite 'Before all fails'",
+  "==================================================================",
+  "   ▸ beforeAll: shell echo cannot start >&2; exit 3",
+  "   ▸ afterAll: shell echo cleaned up",
+  "==================================================================",
+  "📊 1 scenarios: 0 passed, 0 flaky, 1 failed",
+  "❌ $ROOT/tests/scenarios/live/suites/s01_before_all.arena:4:17: beforeAll hook failed: exit status 3; last output:",
+  "  cannot start"
+ ],
+ "junit": {
+  "testcases": [
+   "v_pass.arena"
+  ],
+  "counts": {
+   "failure": 1,
+   "flakyFailure": 0,
+   "rerunFailure": 0,
+   "error": 0
+  },
+  "testsuites": [
+   "<testsuite name=\"Before all fails\" tests=\"1\" failures=\"1\">"
+  ]
+ },
+ "leftovers": []
+}

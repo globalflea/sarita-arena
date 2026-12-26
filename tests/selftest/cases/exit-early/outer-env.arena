@@ -1,0 +1,14 @@
+// Self-test case "exit-early", outer run's environment: the inner run ends by itself after 1 s, and `exit: fail;`
+// makes that a failure of the outer run.
+environment "outer" {
+    uut Inner {
+        protocol: "http";
+        url: "http://127.0.0.1:${SELFTEST_PORT}";
+        start: "${ARENA_BIN} run inner.arena --env inner-env.arena --max-duration 1s";
+        cwd: ".";
+        ready: "GET /health";
+        readyTimeout: 20s;
+        logs: capture;
+        exit: fail;
+    }
+}

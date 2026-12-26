@@ -1,0 +1,36 @@
+// A payment provider (second example domain, beside the guide's worked example). Input: request POST /charges with body
+// { "order", "amount", "key"? }. With an idempotency key it charges once per key and answers a repeat with the
+// first charge; without one, every request is a new charge. The scenarios here pay for one order per run, so a
+// second real charge is a double charge: the mock records DOUBLE_CHARGE (a telemetry frame, never lost) for the
+// scenario's invariant.
+
+rule Repeat "Same idempotency key: answer with the first charge" salience 20 {
+    when
+        request.method == "POST" && request.path == "/charges" && request.body.key != nil && request.body.key == lastKey
+    then
+        Respond(200, { "charge": lastCharge, "order": request.body.order, "replayed": true });
+        Complete();
+}
+
+rule SecondCharge "Another real charge for the same order" salience 15 {
+    when
+        request.method == "POST" && request.path == "/charges" && charges >= 1
+    then
+        charges = charges + 1;
+        lastKey = request.body.key;
+        lastCharge = charges;
+        Record("DOUBLE_CHARGE", { "order": request.body.order, "charges": charges });
+        Respond(201, { "charge": charges, "order": request.body.order });
+        Complete();
+}
+
+rule FirstCharge "The first charge" salience 10 {
+    when
+        request.method == "POST" && request.path == "/charges"
+    then
+        charges = charges + 1;
+        lastKey = request.body.key;
+        lastCharge = charges;
+        Respond(201, { "charge": charges, "order": request.body.order });
+        Complete();
+}

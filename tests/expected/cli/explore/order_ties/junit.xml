@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Sarita Arena" tests="1" failures="1">
+  <testsuite name="Sarita Arena" tests="1" failures="1">
+    <testcase classname="tests/fixtures/planted_order_bug.arena" name="Planted order bug">
+      <failure message="$ROOT/tests/fixtures/planted_order_bug.arena:31:13: assertion failed: C ends closed (expected (Shared.Coordinator.closed == true); actual Shared.Coordinator.closed = null, true = true)" type="assertion">$ROOT/tests/fixtures/planted_order_bug.arena:31:13: assertion failed: C ends closed (expected (Shared.Coordinator.closed == true); actual Shared.Coordinator.closed = null, true = true)</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

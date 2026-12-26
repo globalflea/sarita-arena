@@ -1,0 +1,45 @@
+{
+ "exit": "1",
+ "status": "FAILED",
+ "failures": [
+  [
+   "expectation",
+   "expect response slow within 500ms { (status == 200); }: no response to 'slow' within the window"
+  ]
+ ],
+ "frames": [
+  "Tester:GET",
+  "Probe:DELIVERED",
+  "Tester:POST",
+  "Probe:DELIVERED",
+  "Late:DELIVERED",
+  "Late:RULE_FIRED",
+  "Expect:EXPECTATION_MET",
+  "Tester:POST",
+  "Probe:DELIVERED",
+  "Tester:DELIVERED",
+  "Expect:EXPECTATION_MET",
+  "Expect:EXPECTATION_FAILED",
+  "Tester:DELIVERED",
+  "Probe:CLIENT_GAVE_UP",
+  "Late:DELIVERED",
+  "Tester:DELIVERED",
+  "Expect:EXPECTATION_MET"
+ ],
+ "uutLog": true,
+ "junit": {
+  "testcases": [
+   "Slow and silent"
+  ],
+  "counts": {
+   "failure": 1,
+   "flakyFailure": 0,
+   "rerunFailure": 0,
+   "error": 0
+  },
+  "testsuites": [
+   "<testsuite name=\"Sarita Arena\" tests=\"1\" failures=\"1\">"
+  ]
+ },
+ "leftovers": []
+}

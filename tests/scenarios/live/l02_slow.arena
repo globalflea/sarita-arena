@@ -1,0 +1,17 @@
+// Probe l02: a slow answer, a mock that never answers in time (the service gives up), an order. expect: fail
+scenario "Slow and silent" {
+    topology { node Tester: "client"; node Probe: "uut"; mock Late: "late.grl"; }
+    rule Slow agenda "Init" { at 0ms then
+        emit Tester -> Probe: "GET" path "/slow" as slow;
+        expect response slow within 500ms { status == 200; };
+    }
+    rule Relay { at 100ms then
+        emit Tester -> Probe: "POST" path "/relay" payload { "x": 1 } as relay;
+        expect response relay within 3s { status == 504; };
+        expect delivery Probe -> Late: POST "/echo" within 1s;
+    }
+    rule Order { at 200ms then
+        emit Tester -> Probe: "POST" path "/orders" payload { "item": "lamp" } as order;
+        expect response order within 1s { status == 201; };
+    }
+}

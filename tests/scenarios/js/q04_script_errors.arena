@@ -1,0 +1,25 @@
+// Probe q04: JavaScript that cannot load or misbehaves: a syntax error, a throw at load, a missing
+// import, a machine with an unknown target, a defineMock module as a rules file, a runaway function, endless
+// recursion, endless allocation, a function result that is not JSON, and a GRL-side wrong argument.
+scenario "Script errors probe" {
+    topology {
+        node Hub: "client";
+        mock Syntax: "mocks/q04.grl" [script: "mocks/q04_syntax.mjs"];
+        mock Throws: "mocks/q04.grl" [script: "mocks/q04_throws.mjs"];
+        mock Missing: "mocks/q04.grl" [script: "mocks/q04_missing.mjs"];
+        mock Target: "mocks/q04_target.machine.mjs";
+        mock NotMachine: "mocks/q04_ok.mjs";
+        mock Run: "mocks/q04.grl" [script: "mocks/q04_ok.mjs"];
+        link Hub <-> Run [latency: 1ms];
+    }
+
+    rule Go {
+        at 10ms then
+            emit Hub -> Run: "SPIN";
+            emit Hub -> Run: "DEEP";
+            emit Hub -> Run: "GREEDY";
+            emit Hub -> Run: "ODD";
+            emit Hub -> Run: "GET" path "/ok" as ok;
+            expect response ok within 50ms { status == 200; body.v == 1; };
+    }
+}

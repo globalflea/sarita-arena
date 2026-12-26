@@ -1,0 +1,13 @@
+🏟️ Sarita Arena: Executing Scenario 'planted_retry_three_messages.arena'
+==================================================================
+1. Resolving scenario & dependencies...
+   • Scenario Name:  Planted retry bug, three messages
+   • Nodes Defined:  2
+   • Links Active:   1
+   • Mocks Defined:  0
+   • Rules Compiled: 4
+2. Performing static semantic validation...
+   • Validation:     PASSED (Zero reference errors)
+3. Compiling virtual simulation plan...
+   • Mesh topology, barriers, and blackboard initialized.
+4. Executing scenario on SimulationClock (limit: 00:00:10.000)...

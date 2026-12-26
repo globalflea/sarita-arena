@@ -1,0 +1,8 @@
+⚠️ 'Planted order bug' has no `expect … within`, no `invariants` and no LTL check: a lost message makes it stop early and pass. Add liveness checks such as `expect delivery A -> B: "X" within 30s else fail` before trusting a clean exploration.
+🔎 Exploring 'Planted order bug': seed 42, runs of 00:00:02.000, ties explored
+   natural run: passes, 1 message choice points
+❌ 1 failing schedule after 2 runs, 1 minimal set of changed messages:
+   set 1: 1 message, schedule 1
+     - reordered: B -> C: CLOSE @ 00:00:00.005 ahead of A -> C: OPEN
+     fails at t=00:00:01.000: tests/fixtures/planted_order_bug.arena:31:13: assertion failed: C ends closed (expected (Shared.Coordinator.closed == true); actual Shared.Coordinator.closed = null, true = true)
+   saved: 1 file, cx-<schedule>.json (sarita-arena-runner replay $OUT/cli/explore/order_ties_all/cx-1.json)

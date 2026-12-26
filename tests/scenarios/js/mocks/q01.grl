@@ -1,0 +1,9 @@
+rule All salience 10 { when request.method == "POST" && request.path == "/all" then Handle("all", request.body.n); Complete(); }
+rule Bad salience 10 { when request.method == "POST" && request.path == "/bad" then Handle("bad"); Complete(); }
+rule Boom salience 10 { when request.method == "POST" && request.path == "/boom" then Handle("boom"); Complete(); }
+rule Nobody salience 10 { when request.method == "POST" && request.path == "/nobody" then Handle("nobody"); Complete(); }
+rule NoName salience 10 { when request.method == "POST" && request.path == "/noname" then Handle(42); Complete(); }
+rule Compute salience 10 { when request.method == "GET" then Respond(200, { "square": Square(PathParam(request.path, "/compute/{n}", "n")), "stamp": Stamp(), "draw": Draw(), "pair": Pair(1, "two", [3], { "four": 4 }, nil, true, 1.5) }); Complete(); }
+rule Timer { when timer.name == "t1" then Record("TIMER", { "seen": seen }); Complete(); }
+rule Tickle { when event.type == "TICKLE" then Handle("tickle"); Complete(); }
+rule Start { when start == true then Record("START", { "draw": Draw() }); Complete(); }

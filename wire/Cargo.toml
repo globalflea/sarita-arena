@@ -1,0 +1,18 @@
+[package]
+name = "sarita-arena-wire"
+version = "0.1.0"
+edition = "2024"
+authors = ["globalflea <globalflea@users.noreply.github.com>"]
+description = "The description language for binary message formats (.awire): lexer, parser, validation and the checked model"
+license = "Apache-2.0"
+repository = "https://github.com/globalflea/sarita-arena"
+publish = false
+
+[dependencies]
+# `float_roundtrip`: a decoded f64 written as text is read back as the same number.
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+thiserror = "2.0"
+
+[lib]
+name = "sarita_arena_wire"
+path = "src/lib.rs"

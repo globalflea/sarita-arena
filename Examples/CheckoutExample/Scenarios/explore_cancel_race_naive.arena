@@ -1,0 +1,46 @@
+// Checkout, cancel race: the payment succeeds just as the customer cancels, and both reach the shop at the same
+// instant. In the order they were sent (CANCEL first) all is well; the other order ships a cancelled order. No lost
+// message shows this, so plain exploration passes; the order is a decision only with --ties:
+//   sarita-arena-runner explore Examples/CheckoutExample/Scenarios/explore_cancel_race_naive.arena --ties
+// finds it (reordered: Psp -> Shop: "PAYMENT_SUCCEEDED" ahead of the CANCEL). The fix is explore_cancel_race_fixed.arena.
+scenario "Checkout_CancelRace_Naive" {
+    description: "A payment confirmation and a cancellation reach the checkout at the same time"
+
+    topology {
+        node Customer: "customer";
+        node Psp: "payment provider";
+        node Shop: "checkout service";
+        node Fulfilment: "fulfilment";
+        link Customer <-> Shop [latency: 20ms];
+        link Psp <-> Shop [latency: 20ms];
+        link Shop <-> Fulfilment [latency: 10ms];
+    }
+
+    rule Race "The customer cancels as the payment succeeds" agenda "Init" {
+        at 100ms then
+            emit Customer -> Shop: "CANCEL" payload { "order": "O-1" };
+            emit Psp -> Shop: "PAYMENT_SUCCEEDED" payload { "order": "O-1" };
+    }
+
+    rule Ship "Paid and not cancelled: ship" {
+        when Event.Type == "PAYMENT_SUCCEEDED" && Shared["Coordinator"].cancelled != true then
+            emit Shop -> Fulfilment: "SHIP" payload { "order": "O-1" };
+            share { "shipped": true } to [Coordinator];
+    }
+
+    rule Refund "Paid but cancelled: refund" {
+        when Event.Type == "PAYMENT_SUCCEEDED" && Shared["Coordinator"].cancelled == true then
+            emit Shop -> Psp: "REFUND" payload { "order": "O-1" };
+            share { "refunded": true } to [Coordinator];
+    }
+
+    rule Cancel "Cancel the order" {
+        when Event.Type == "CANCEL" then
+            share { "cancelled": true } to [Coordinator];
+    }
+
+    invariants {
+        always not (Shared["Coordinator"].shipped == true && Shared["Coordinator"].cancelled == true);
+        eventually within 1s: (Shared["Coordinator"].shipped == true || Shared["Coordinator"].refunded == true);
+    }
+}

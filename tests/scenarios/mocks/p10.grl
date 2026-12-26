@@ -1,0 +1,50 @@
+// Probe p10: Arena's GRL functions, inputs and facts.
+rule Begin "start" salience 100 {
+    when
+        start == true
+    then
+        Record("ARENA", { "time": arena.time, "seed": arena.seed, "scenario": arena.scenario, "scene": arena.scene, "self": self });
+        Record("DRAWS", { "u": Uniform(10, 20), "n": Normal(5, 2), "e": Exponential(3) });
+        Record("VALUES", { "ms": Ms(5), "s": Seconds(1.5), "json": ToJSON({ "b": [1, 2.5, "x"], "a": null }), "today": Today() });
+        StartTimer("tick", Uniform(100, 200));
+        Log("started", 1, 2.5, true, { "k": "v" });
+        LogFormat("%s and %d and %v %x", "a", 7);
+        Complete();
+}
+
+rule Tick "timer" salience 90 {
+    when
+        timer.name == "tick"
+    then
+        count = count + 1;
+        Record("NOW", { "now": Now(), "past": IsPast(Now()), "future": IsFuture(Now()), "pastNum": IsPast(0), "futureNum": IsFuture(99999999) });
+        Send("Hub", "TICK", { "count": count, "draw": Normal(50, 10) }, Uniform(1, 5));
+        Complete();
+}
+
+rule Item "GET /items/{id}" salience 80 {
+    when
+        request.method == "GET" && MatchPath(request.path, "/items/{id}")
+    then
+        RespondWith(200, { "id": PathParam(request.path, "/items/{id}", "id"), "q": request.query, "h": request.headers, "origin": request.origin, "raw": request.rawBody }, Headers("ETag", "v3", "X-N", 5), 2);
+        Complete();
+}
+
+rule Post "POST /orders" salience 80 {
+    when
+        request.method == "POST" && request.path == "/orders"
+    then
+        nextId = nextId + 1;
+        state = "Busy";
+        Respond(201, { "id": "O-" + nextId, "body": request.body });
+        Complete();
+}
+
+rule Ping "event" salience 70 {
+    when
+        event.type == "PING"
+    then
+        Send(event.source, "PONG", { "data": event.data, "payload": event.payload });
+        Arrive("b");
+        Complete();
+}

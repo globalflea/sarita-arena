@@ -1,0 +1,37 @@
+// Self-test case "stop-inner": the outer scenario stops the inner run gracefully (SIGTERM
+// to its process group). That is Arena's own interrupt path: the inner run must stop the service it started and die
+// of the signal, and its panel's listener must be closed. Before the stop both ports answer; after it neither does
+// (599 from a connection refused: these addresses were not stopped by the scenario, so Arena does try them).
+// expect: pass
+// duration: 4s
+scenario "Outer: the inner run is stopped gracefully" {
+    topology {
+        node Tester: "client";
+        node Inner: "uut";
+        node PanelPort: "address";
+        node ServicePort: "address";
+    }
+    rule Before agenda "Init" {
+        at 300ms then
+            emit Tester -> PanelPort: "GET" path "/health" as panel;
+            expect response panel within 1s { status == 200; };
+            emit Tester -> ServicePort: "GET" path "/state" as service;
+            expect response service within 1s { status == 200; };
+    }
+    rule Stop {
+        at 800ms then
+            chaos stop Inner;
+            expect delivery Inner -> *: "UUT_STOPPED" where body.sent == "SIGTERM" && body.exitSignal == "SIGTERM" within 3s;
+    }
+    rule After "Once the inner run is gone, nothing it started is left" {
+        when Event.Type == "UUT_STOPPED" && Event.Source == "Inner" then
+            emit Tester -> PanelPort: "GET" path "/health" as panelGone;
+            expect response panelGone within 1s { status == 599; };
+            emit Tester -> ServicePort: "GET" path "/state" as serviceGone;
+            expect response serviceGone within 1s { status == 599; };
+    }
+    invariants {
+        always not (Event.Type == "LIVE_ERROR");
+        eventually within 4s: (Event.Type == "EXPECTATION_MET" && Event.Payload contains "response serviceGone");
+    }
+}

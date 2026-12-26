@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Sarita Arena" tests="1" failures="0">
+  <testsuite name="Sarita Arena" tests="1" failures="0">
+    <testcase classname="tests/fixtures/gate1_lossy_chaos.arena" name="Gate1 lossy"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,27 @@
+{
+ "exit": "0",
+ "status": "PASSED",
+ "failures": [],
+ "frames": [
+  "Tester:POST",
+  "Probe:DELIVERED",
+  "Tester:DELIVERED",
+  "Expect:EXPECTATION_MET"
+ ],
+ "uutLog": true,
+ "junit": {
+  "testcases": [
+   "Ignores TERM"
+  ],
+  "counts": {
+   "failure": 0,
+   "flakyFailure": 0,
+   "rerunFailure": 0,
+   "error": 0
+  },
+  "testsuites": [
+   "<testsuite name=\"Sarita Arena\" tests=\"1\" failures=\"0\">"
+  ]
+ },
+ "leftovers": []
+}

@@ -1,0 +1,11 @@
+// Self-test case "restart-inner", inner run: a panel that answers tasks. The outer run kills this run mid-way and
+// starts it again; each inner run only answers.
+scenario "Inner: a panel that is restarted" {
+    topology {
+        node Outer: "uut";
+        mock Panel: "../../mocks/answers.grl";
+    }
+    invariants {
+        always not (Event.Type == "MOCK_ERROR");
+    }
+}

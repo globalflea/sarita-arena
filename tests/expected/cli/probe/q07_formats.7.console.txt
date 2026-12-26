@@ -1,0 +1,50 @@
+🏟️ Sarita Arena: Executing Scenario 'q07_formats.arena'
+==================================================================
+1. Resolving scenario & dependencies...
+   • Scenario Name:  Contract formats probe
+   • Nodes Defined:  1
+   • Links Active:   3
+   • Mocks Defined:  4
+   • Rules Compiled: 1
+2. Performing static semantic validation...
+   • Validation:     PASSED (Zero reference errors)
+3. Compiling virtual simulation plan...
+   • Mesh topology, barriers, and blackboard initialized.
+4. Executing scenario on SimulationClock (limit: 00:00:10.000)...
+
+==================================================================
+📊 SCENARIO EXECUTION REPORT
+==================================================================
+   • Status:                 FAILED ❌
+   • Scenario Name:          Contract formats probe
+   • Active Scene:           Init
+   • Events Processed:       23
+   • Barriers Satisfied:     true
+   • Runtime Errors:          1
+     - ⚠️ 00:00:00.000: contract $ROOT/tests/scenarios/js/contracts/q07_broken.yaml of mock Broken: cannot read q07_broken.yaml: line 3 column 6: while parsing a flow mapping, did not find expected ',' or '}'
+   • Barrier Failures:        0
+   • Assertion Failures:      0
+   • Invariant Violations:    0
+==================================================================
+$ROOT/tests/scenarios/js/q07_formats.arena:10:9: runtime failed: contract $ROOT/tests/scenarios/js/contracts/q07_broken.yaml of mock Broken: cannot read q07_broken.yaml: line 3 column 6: while parsing a flow mapping, did not find expected ',' or '}'
+$ROOT/tests/scenarios/js/q07_formats.arena:7:9: contract failed: Jobs: POST /jobs?x=1 request: /parent/name must be string
+$ROOT/tests/scenarios/js/q07_formats.arena:8:9: contract failed: Things: PUT /things request: (body) must have required property 'note'
+$ROOT/tests/scenarios/js/q07_formats.arena:8:9: contract failed: Things: PUT /things request: /count must be <= 16
+$ROOT/tests/scenarios/js/q07_formats.arena:8:9: contract failed: Things: PUT /things request: /flag must be boolean
+$ROOT/tests/scenarios/js/q07_formats.arena:8:9: contract failed: Things: PUT /things request: /when must match format "date-time"
+$ROOT/tests/scenarios/js/q07_formats.arena:9:9: contract failed: Unusable: POST /x request: schema cannot be used: can't resolve reference urn:arena:contract:4da878841aae65fd#/components/schemas/Nowhere from id #
+$ROOT/tests/scenarios/js/q07_formats.arena:7:9: contract failed: Jobs: POST /jobs?x=1 response 201: /id must be integer
+$ROOT/tests/scenarios/js/q07_formats.arena:7:9: contract failed: Jobs: GET /jobs/4 response 200: /name must be string
+$ROOT/tests/scenarios/js/q07_formats.arena:9:9: contract failed: Unusable: POST /x answered 201, a status its contract does not document
+
+Coverage
+  Jobs: rules 2/3 fired · never: Put
+    states: Idle ×1
+    contract: 2/2 operations
+  Things: rules 1/3 fired · never: Get, Post
+    states: Idle ×1
+    contract: 1/1 operations
+  Unusable: rules 1/3 fired · never: Get, Put
+    states: Idle ×1
+    contract: 1/1 operations
+Rerun: sarita-arena-runner run tests/scenarios/js/q07_formats.arena --seed 7

@@ -1,0 +1,6 @@
+🔎 Exploring 'Checkout_CancelRace_Naive': seed 42, runs of 00:00:10.000, ties explored
+   natural run: passes, 1 message choice points
+❌ counterexample after 2 runs (schedule 1), 1 changed decision:
+   - reordered: Psp -> Shop: "PAYMENT_SUCCEEDED" at 00:00:00.120, ahead of Customer -> Shop: CANCEL (order)
+   fails at t=00:00:00.120: Examples/CheckoutExample/Scenarios/explore_cancel_race_naive.arena:43:9: invariant failed: ❌ [FAILED] Rule 'always not (((Shared.Coordinator.shipped == true) && (Shared.Coordinator.cancelled == true)));' at 00:00:00.120 (frame #6): Invariant 'not (((Shared.Coordinator.shipped == true) && (Shared.Coordinator.cancelled == true)))' failed at frame 6 (SHARE) (expected always not (((Shared.Coordinator.shipped == true) && (Shared.Coordinator.cancelled == true)));; actual frame #7 Coordinator SHARE Coordinator: {"cancelled":true})
+   saved: $OUT/cli/explore/cancel_naive_ties/cx.json (sarita-arena-runner replay $OUT/cli/explore/cancel_naive_ties/cx.json)

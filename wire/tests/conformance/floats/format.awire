@@ -1,0 +1,9 @@
+// Floats.
+
+protocol "floats" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+message M { x: f32, y: f64 @endian(little) }
+message Constant { ln: f64 = 693147180559945309 / 10^18, third: f32 = 1 / 3, n: u8 }

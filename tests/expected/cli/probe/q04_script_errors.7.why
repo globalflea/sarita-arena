@@ -1,0 +1,1 @@
+The expected output is the Rust tool's own (reviewed 2026-11-17), not the Swift tool's: one message quotes a JSON decoding error: Foundation's text in the Swift tool (it changed from run to run), a located message in the Rust tool.

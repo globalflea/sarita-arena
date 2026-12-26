@@ -1,0 +1,23 @@
+// Self-test case "two-instances-unnamed" (negative control): as "two-instances", but the outer address is written by hand,
+// without the source prefix: both callbacks are taken as the first uut's, so InnerB's expectation must fail.
+// expect: fail
+// detect: InnerB -> Receiver
+scenario "Outer: two instances told apart" {
+    topology {
+        node Tester: "client";
+        node InnerA: "uut";
+        node InnerB: "uut";
+        mock Receiver: "../../mocks/receiver.grl";
+    }
+    rule Task agenda "Init" {
+        at 0ms then
+            emit Tester -> InnerA: "POST" path "/task" payload { "id": 7 };
+            emit Tester -> InnerB: "POST" path "/task" payload { "id": 7 };
+            expect delivery InnerA -> Receiver: POST "/api/report" times 1 within 3s;
+            expect delivery InnerB -> Receiver: POST "/api/report" times 1 within 3s;
+    }
+    invariants {
+        always not (Event.Type == "MOCK_ERROR");
+        always not (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "FAILED");
+    }
+}

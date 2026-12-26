@@ -1,0 +1,5 @@
+// Self-test case "protocols", outer run's environment: the runner under test is started by the scenario's shell
+// actions, so there is no inner run; the mock is only there because a live run binds something.
+environment "outer" {
+    mock Receiver { protocol: "http"; listen: "127.0.0.1:0"; }
+}

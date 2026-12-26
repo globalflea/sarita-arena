@@ -1,0 +1,11 @@
+// Probe q10: TypeScript that esbuild cannot bundle (a syntax error, a missing import) is refused at the
+// mock's declaration; the run goes on.
+scenario "TypeScript errors probe" {
+    topology {
+        node Hub: "client";
+        mock Syntax: "mocks/q10_syntax.machine.ts";
+        mock Missing: "mocks/q09.grl" [script: "mocks/q10_missing.ts"];
+        link Hub <-> Syntax [latency: 1ms];
+    }
+    rule Go { at 10ms then emit Hub -> Syntax: "POST" path "/x" as x; }
+}

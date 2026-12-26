@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Sarita Arena" tests="1" failures="1">
+  <testsuite name="Sarita Arena" tests="1" failures="1">
+    <testcase classname="tests/scenarios/js/q07_formats.arena" name="Contract formats probe">
+      <failure message="$ROOT/tests/scenarios/js/q07_formats.arena:10:9: runtime failed: contract $ROOT/tests/scenarios/js/contracts/q07_broken.yaml of mock Broken: cannot read q07_broken.yaml: line 3 column 6: while parsing a flow mapping, did not find expected &apos;,&apos; or &apos;}&apos;" type="runtime">$ROOT/tests/scenarios/js/q07_formats.arena:10:9: runtime failed: contract $ROOT/tests/scenarios/js/contracts/q07_broken.yaml of mock Broken: cannot read q07_broken.yaml: line 3 column 6: while parsing a flow mapping, did not find expected &apos;,&apos; or &apos;}&apos;
+$ROOT/tests/scenarios/js/q07_formats.arena:7:9: contract failed: Jobs: POST /jobs?x=1 request: /parent/name must be string
+$ROOT/tests/scenarios/js/q07_formats.arena:8:9: contract failed: Things: PUT /things request: (body) must have required property &apos;note&apos;
+$ROOT/tests/scenarios/js/q07_formats.arena:8:9: contract failed: Things: PUT /things request: /count must be &lt;= 16
+$ROOT/tests/scenarios/js/q07_formats.arena:8:9: contract failed: Things: PUT /things request: /flag must be boolean
+$ROOT/tests/scenarios/js/q07_formats.arena:8:9: contract failed: Things: PUT /things request: /when must match format &quot;date-time&quot;
+$ROOT/tests/scenarios/js/q07_formats.arena:9:9: contract failed: Unusable: POST /x request: schema cannot be used: can&apos;t resolve reference urn:arena:contract:4da878841aae65fd#/components/schemas/Nowhere from id #
+$ROOT/tests/scenarios/js/q07_formats.arena:7:9: contract failed: Jobs: POST /jobs?x=1 response 201: /id must be integer
+$ROOT/tests/scenarios/js/q07_formats.arena:7:9: contract failed: Jobs: GET /jobs/4 response 200: /name must be string
+$ROOT/tests/scenarios/js/q07_formats.arena:9:9: contract failed: Unusable: POST /x answered 201, a status its contract does not document</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

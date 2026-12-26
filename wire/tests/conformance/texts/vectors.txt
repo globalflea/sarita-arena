@@ -1,0 +1,46 @@
+# O = 4f, k = 6b. A = 000001, 1 = 49 = 110001, n = 0: 00000111 00010000. n = 6e, e with an acute = c3 a9.
+vector: three encodings
+type: M
+way: both
+bytes: 4f 6b  07 10  6e c3 a9
+value: {"a": "Ok", "s": "A1", "n": 0, "u": "né"}
+
+fail: not ASCII
+type: M
+way: decode
+bytes: 4f 80  07 10  6e c3 a9
+path: a
+at: 1.0
+reason: out_of_range
+
+# 000001 000000: the code 0 has no character; it starts at bit 6 of byte 2.
+fail: a code that the encoding lacks
+type: M
+way: decode
+bytes: 4f 6b  04 00  6e c3 a9
+path: s
+at: 2.6
+reason: out_of_range
+
+# c3 wants another byte after it.
+fail: not UTF-8
+type: M
+way: decode
+bytes: 4f 6b  07 10  6e 6e c3
+path: u
+at: 6.0
+reason: out_of_range
+
+fail: a character that the encoding lacks
+type: M
+way: encode
+value: {"a": "Ok", "s": "a1", "n": 0, "u": "abc"}
+path: s
+reason: malformed
+
+fail: too long
+type: M
+way: encode
+value: {"a": "Oks", "s": "A1", "n": 0, "u": "abc"}
+path: a
+reason: wrong_size

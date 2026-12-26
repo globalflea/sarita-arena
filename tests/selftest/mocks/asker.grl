@@ -1,0 +1,14 @@
+// Self-test, outer run: a mock that asks the inner run's panel with a request of its own, and records the answer.
+
+rule Task "A task from the outer scenario: answer, then ask the inner run" {
+    when request.method == "POST" && request.path == "/task"
+    then
+        Respond(200, {});
+        Request("Inner", "POST", "/api/report", { "done": 7 }, { "x-one": "1", "x-two": "two" }, 100, "inner");
+        Complete();
+}
+
+rule Answered "The inner run answered" {
+    when response.tag == "inner"
+    then Record("INNER_ANSWERED", { "status": response.status, "body": response.body, "reply": response.headers["x-reply"] }); Complete();
+}

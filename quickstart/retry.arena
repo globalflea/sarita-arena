@@ -1,0 +1,30 @@
+// A asks B once, and once more after 1 s when no answer came. The run passes. Losing one message does no harm;
+// losing the request and its retry does, and `explore` finds that.
+scenario "Retry" {
+    topology {
+        node A: "client";
+        node B: "server";
+        link A <-> B [latency: 5ms, loss: 0.01];
+    }
+
+    rule Request "A sends REQ and waits for the ACK" agenda "Init" {
+        at 0ms then
+            emit A -> B: "REQ";
+            expect delivery B -> A: "ACK" within 3s else fail "B acknowledges A's request";
+    }
+
+    rule Answer "B acknowledges every REQ" {
+        when Event.Type == "REQ" then
+            emit B -> A: "ACK";
+    }
+
+    rule Acked "A notes the ACK" {
+        when Event.Type == "ACK" then
+            share { "acked": true } to [Coordinator];
+    }
+
+    rule Retry "A retries once after 1 s without an ACK" {
+        at 1s when Shared["Coordinator"].acked != true then
+            emit A -> B: "REQ";
+    }
+}

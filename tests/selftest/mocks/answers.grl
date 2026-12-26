@@ -1,0 +1,12 @@
+// Self-test, inner run: a panel that answers the outer run's readiness check and every task (for the
+// restart cases, where the inner run itself is stopped and started again by the outer scenario).
+
+rule Health "Readiness check of the outer run" {
+    when request.method == "GET" && request.path == "/health"
+    then Respond(200, { "ready": true }); Complete();
+}
+
+rule Task "A task: answered at once" {
+    when request.method == "POST" && request.path == "/task"
+    then Respond(200, { "accepted": request.body.id }); Complete();
+}

@@ -1,0 +1,8 @@
+// The fields of `bit_fields`, the least significant bit first.
+
+protocol "bit_fields_lsb" {
+    endian: little; bits: lsb_first; transport: udp;
+    message: M;
+}
+
+message M { a: u5, b: i11, c: u1, d: u7, e: bool, f: i3, _: u4 }

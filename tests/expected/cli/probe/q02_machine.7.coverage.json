@@ -1,0 +1,36 @@
+{
+  "mocks" : {
+    "Lift" : {
+      "ruleSources" : {
+        "Idle_A_0" : "q02.machine.mjs:10",
+        "Idle_A_1" : "q02.machine.mjs:11",
+        "Idle_A_2" : "q02.machine.mjs:18",
+        "Idle_A_3" : "q02.machine.mjs:19",
+        "Idle_A_4" : "q02.machine.mjs:20",
+        "Moving_0" : "q02.machine.mjs:25",
+        "Moving_1" : "q02.machine.mjs:26"
+      },
+      "rules" : {
+        "Broken_0" : 0,
+        "Idle_A_0" : 2,
+        "Idle_A_1" : 1,
+        "Idle_A_2" : 1,
+        "Idle_A_3" : 1,
+        "Idle_A_4" : 1,
+        "Moving_0" : 1,
+        "Moving_1" : 1
+      },
+      "states" : {
+        "Broken" : 1,
+        "Idle-A" : 3,
+        "Moving" : 1
+      },
+      "transitions" : {
+        "Idle-A -> Broken" : 1,
+        "Idle-A -> Moving" : 1,
+        "Moving -> Idle-A" : 1
+      },
+      "unhandled" : 1
+    }
+  }
+}

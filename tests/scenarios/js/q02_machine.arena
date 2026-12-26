@@ -1,0 +1,30 @@
+// Probe q02: a defineMachine mock with timers, guards, start, events, sends, handlers, sets, records,
+// arrivals and function delays; two instances; keys mentioned in comments.
+scenario "Machine probe" {
+    topology {
+        node Hub: "client";
+        mock Lift[1..2]: "mocks/q02.machine.mjs" [facts: "mocks/q02.json"];
+        link Hub <-> Lift[*] [latency: 1ms];
+    }
+
+    barrier "up" requires [Lift1] timeout 5s;
+
+    rule Go {
+        at 10ms then
+            emit Hub -> Lift1: "POST" path "/lifts/1/call" payload { "floor": 3 } as call;
+            emit Hub -> Lift2: "POST" path "/lifts/2/call" payload { "floor": 0 } as zero;
+            emit Hub -> Lift1: "POST" path "/lifts/1/call" payload { "floor": 5 } as busy;
+            expect response call within 50ms { status == 202; body.floor == 3; };
+            expect response zero within 50ms { status == 400; };
+            expect response busy within 50ms { status == 409; };
+            expect delivery Lift1 -> Hub: "ARRIVED" where body.floor == 3 within 2s;
+    }
+
+    rule Fault {
+        at 3s then
+            emit Hub -> Lift2: "FAULT" payload { "code": 7 };
+            emit Hub -> Lift1: "GET" path "/lifts/1" as state;
+            emit Hub -> Lift1: "PUT" path "/nowhere" as nowhere;
+            expect response state within 50ms { status == 200; body.state == "Idle-A"; };
+    }
+}

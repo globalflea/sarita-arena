@@ -1,0 +1,13 @@
+// Self-test case "callback", inner run: the panel answers the outer run's task and calls back with `Request`.
+scenario "Inner: a panel that calls back" {
+    topology {
+        node Outer: "uut";
+        mock Panel: "../../mocks/panel.grl";
+    }
+    invariants {
+        always not (Event.Type == "MOCK_ERROR");
+        always not (Event.Type == "LIVE_ERROR");
+        // The panel's rule fired on the outer run's answer, which was the one the outer mock gives as written.
+        eventually within 2s: (Event.Type == "CALLBACK_ANSWERED" && Event.Data.status == 201 && Event.Data.body.stored == true);
+    }
+}

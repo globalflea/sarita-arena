@@ -1,0 +1,15 @@
+// Self-test case "gave-up": the reverse of "held-closed". The inner scenario asks the outer mock, which leaves the
+// request without an answer (`NoAnswer()`); when the inner run ends (2 s) its request is dropped, and the outer run
+// records that its client gave up (`CLIENT_GAVE_UP`, from the inner run, with the time it waited).
+// expect: pass
+scenario "Outer: the inner run gives up on a request left unanswered" {
+    topology { node Inner: "uut"; mock Sink: "../../mocks/sink.grl"; }
+    rule Watch agenda "Init" {
+        at 0ms then
+            expect delivery Inner -> Sink: "CLIENT_GAVE_UP" where body.waitedMs >= 1000 && body.waitedMs <= 2500 && body["path"] == "/ask" times 1 within 4s;
+    }
+    invariants {
+        always not (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "FAILED");
+        eventually within 4s: (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "PASSED");
+    }
+}

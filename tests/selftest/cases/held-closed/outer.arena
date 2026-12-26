@@ -1,0 +1,16 @@
+// Self-test case "held-closed": the inner run's panel leaves the outer scenario's task without an answer
+// (`NoAnswer()`). When the inner run ends (2 s) it closes that connection instead of answering 503, so the outer
+// run's request gets Arena's 599 (no HTTP answer), not a 503.
+// expect: pass
+scenario "Outer: a task left unanswered is closed at the inner run's end" {
+    topology { node Tester: "client"; node Inner: "uut"; }
+    rule Task agenda "Init" {
+        at 0ms then
+            emit Tester -> Inner: "POST" path "/task" payload { "id": 7 } as task;
+            expect response task within 3s { status == 599; };
+    }
+    invariants {
+        always not (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "FAILED");
+        eventually within 4s: (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "PASSED");
+    }
+}

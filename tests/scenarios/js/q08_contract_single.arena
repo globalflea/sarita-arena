@@ -1,0 +1,23 @@
+// Probe q08: q05 with the contract in one file (both tools resolve references in other files against
+// the root document, so q05's POST schemas cannot be used): every kind of violation.
+scenario "Contract probe" {
+    topology {
+        node Client: "client";
+        mock Shop: "mocks/q05.grl" [contract: "contracts/q08_shop_single.yaml"];
+        link Client <-> Shop [latency: 2ms];
+    }
+
+    rule Traffic {
+        at 10ms then
+            emit Client -> Shop: "POST" path "/items" payload { "name": "pen", "price": 2 } as good;
+            emit Client -> Shop: "POST" path "/items" payload { "name": "", "price": 0, "colour": "red" } as invalid;
+            emit Client -> Shop: "POST" path "/items" payload { "name": "bad-response", "price": 1 } as reply;
+            emit Client -> Shop: "POST" path "/items" payload { "name": "teapot", "price": 1 } as teapot;
+            emit Client -> Shop: "GET" path "/items/1?full=yes" as item;
+            emit Client -> Shop: "GET" path "/items/0" as missing;
+            emit Client -> Shop: "GET" path "/items/9" as broken;
+            emit Client -> Shop: "DELETE" path "/items/1" as deleted;
+            emit Client -> Shop: "GET" path "/stock" as stock;
+            expect response good within 50ms { status == 201; };
+    }
+}

@@ -1,0 +1,5 @@
+// Net adapter equivalence (step 5): ../env_exits_early.arena with the protocol end in the net adapter.
+environment "exits-early, through the net adapter" {
+    adapter Net { start: "${ARENA_ADAPTERS}/sarita-arena-net-adapter"; }
+    uut Probe { protocol: "Net"; start: "sh -c 'echo cannot bind port; exit 3'"; readyTimeout: 5s; config { url: "http://127.0.0.1:3952"; ready: "GET /health"; readyTimeout: "5s"; } }
+}

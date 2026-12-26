@@ -1,0 +1,54 @@
+[package]
+name = "sarita-arena-test-adapters"
+version = "0.1.0"
+edition = "2024"
+authors = ["globalflea <globalflea@users.noreply.github.com>"]
+description = "Adapter programs for Sarita Arena's tests: an echo adapter and a deliberately misbehaving one (test-only, never published)"
+license = "Apache-2.0"
+publish = false
+
+# Both programs are built on the adapter library (`adapters/adapter-kit`, sarita-arena-adapter). The echo adapter
+# is an ordinary user of it (the reference template); the misbehaving one serves the protocol through its own gRPC
+# service (build.rs generates it over the library's message types, with a codec that can write garbage) and breaks
+# the session the library runs in one chosen way.
+repository = "https://github.com/globalflea/sarita-arena"
+[lib]
+name = "sarita_arena_test_adapters"
+path = "src/lib.rs"
+
+[[bin]]
+name = "echo-adapter"
+path = "src/bin/echo-adapter.rs"
+
+[[bin]]
+name = "misbehaving-adapter"
+path = "src/bin/misbehaving-adapter.rs"
+
+[[bin]]
+name = "make-test-certs"
+path = "src/bin/make-test-certs.rs"
+
+[[bin]]
+name = "registers-unit"
+path = "src/bin/registers-unit.rs"
+
+[[bin]]
+name = "reports-unit"
+path = "src/bin/reports-unit.rs"
+
+[dependencies]
+sarita-arena-adapter = { path = "../adapter-kit" }
+# The registers unit and the reports unit speak described protocols.
+sarita-arena-wire = { path = "../../wire" }
+serde_json = "1.0"
+tonic = { version = "0.14", default-features = false, features = ["server", "router", "codegen"] }
+tonic-prost = "0.14"
+prost = "0.14"
+tokio = { version = "1.43", features = ["rt-multi-thread", "net", "time", "sync", "macros", "signal"] }
+tokio-stream = { version = "0.1", default-features = false, features = ["net"] }
+# Test certificates for the TLS mode, made at start-up (ring, as the rest of the build).
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+
+[build-dependencies]
+protox = "0.10"
+tonic-prost-build = { version = "0.14", default-features = false }

@@ -1,0 +1,20 @@
+// Self-test case "restart-too-early" (negative control): as "restart-inner", but the outer scenario expects an
+// answer while the inner run is still down. Arena answers 599 itself, so the expectation must fail on that status.
+// expect: fail
+// detect: actual status = 599
+// duration: 4s
+scenario "Outer: asked while the inner run is down" {
+    topology {
+        node Tester: "client";
+        node Inner: "uut";
+    }
+    rule Kill {
+        at 500ms then
+            chaos crash Inner restart after 1s;
+    }
+    rule TooEarly {
+        at 800ms then
+            emit Tester -> Inner: "POST" path "/task" payload { "id": 2 } as early;
+            expect response early within 200ms { status == 200; };
+    }
+}

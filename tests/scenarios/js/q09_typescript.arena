@@ -1,0 +1,28 @@
+// Probe q09: TypeScript mocks bundled with esbuild: a GRL mock with a [script: …] in TypeScript that
+// imports another TypeScript file (types, an enum, a class, a generic), and a defineMachine written in TypeScript.
+// Needs esbuild (node_modules/.bin near the file or the project, or on the PATH); without it both tools refuse the
+// two mocks at their declarations.
+scenario "TypeScript probe" {
+    topology {
+        node Hub: "client";
+        mock T: "mocks/q09.grl" [script: "mocks/q09.ts"];
+        mock M: "mocks/q09.machine.ts";
+        link Hub <-> T [latency: 2ms];
+        link Hub <-> M [latency: 3ms];
+    }
+
+    rule Go {
+        at 10ms then
+            emit Hub -> T: "POST" path "/price" payload { "sku": "A-1", "qty": 3 } as price;
+            emit Hub -> M: "POST" path "/store" payload { "id": "J12" } as store;
+            expect response price within 100ms { status == 200; body.total == 37.5; body.grade == "BULK"; };
+            expect response store within 100ms { status == 202; body.t == 300; };
+            expect delivery T -> Hub: "PRICED" where body.sku == "A-1" within 100ms;
+    }
+
+    rule Again {
+        at 200ms then
+            emit Hub -> M: "POST" path "/store" payload { "id": "J7" } as busy;
+            expect response busy within 100ms { status == 409; };
+    }
+}

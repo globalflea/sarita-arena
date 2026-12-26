@@ -1,0 +1,24 @@
+🔎 Exploring 'Planted retry bug': seed 42, runs of 00:00:05.000
+   natural run: passes, 2 message choice points
+❌ 4 failing schedules after 7 runs, 4 minimal sets of changed messages:
+   set 1: 2 messages, schedule 3
+     - lost: A -> B: REQ @ 00:00:00.000
+     - lost: A -> B: REQ @ 00:00:01.000
+     fails at t=00:00:03.000: tests/fixtures/planted_retry_bug.arena:13:13: expectation failed: B acknowledges A's request: matched 0 time(s), wanted at least 1 within the window (expected delivery B -> A: "ACK" within 3s; actual no matching delivery)
+     likelihood: 1.0e-04 per run
+   set 2: 2 messages, schedule 4
+     - lost: A -> B: REQ @ 00:00:00.000
+     - lost: B -> A: ACK @ 00:00:01.005
+     fails at t=00:00:03.000: tests/fixtures/planted_retry_bug.arena:13:13: expectation failed: B acknowledges A's request: matched 0 time(s), wanted at least 1 within the window (expected delivery B -> A: "ACK" within 3s; actual no matching delivery)
+     likelihood: 1.0e-04 per run
+   set 3: 2 messages, schedule 5
+     - lost: B -> A: ACK @ 00:00:00.005
+     - lost: A -> B: REQ @ 00:00:01.000
+     fails at t=00:00:03.000: tests/fixtures/planted_retry_bug.arena:13:13: expectation failed: B acknowledges A's request: matched 0 time(s), wanted at least 1 within the window (expected delivery B -> A: "ACK" within 3s; actual no matching delivery)
+     likelihood: 1.0e-04 per run
+   set 4: 2 messages, schedule 6
+     - lost: B -> A: ACK @ 00:00:00.005
+     - lost: B -> A: ACK @ 00:00:01.005
+     fails at t=00:00:03.000: tests/fixtures/planted_retry_bug.arena:13:13: expectation failed: B acknowledges A's request: matched 0 time(s), wanted at least 1 within the window (expected delivery B -> A: "ACK" within 3s; actual no matching delivery)
+     likelihood: 1.0e-04 per run
+   saved: 4 files, cx-<schedule>.json (sarita-arena-runner replay $OUT/cli/explore/retry_all/cx-3.json)

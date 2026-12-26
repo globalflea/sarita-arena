@@ -1,0 +1,9 @@
+// Group.
+
+protocol "group" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+struct Point { x: i4, y: i4 }
+message M { h: u4, first: Point, second: Point, t: u4 }

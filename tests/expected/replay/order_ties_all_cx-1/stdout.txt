@@ -1,0 +1,5 @@
+🔁 Replaying $OUT/replay-fixtures/order_ties_all/cx-1.json: 'Planted order bug', schedule 1, 1 logged choices
+   - reordered: B -> C: "CLOSE" at 00:00:00.005, ahead of A -> C: OPEN (order)
+   fails at t=00:00:01.000: tests/fixtures/planted_order_bug.arena:31:13: assertion failed: C ends closed (expected (Shared.Coordinator.closed == true); actual Shared.Coordinator.closed = null, true = true)
+   reproduced: 1 failure(s), first at t=00:00:01.000
+   trace: $OUT/replay/order_ties_all_cx-1/trace.jsonl

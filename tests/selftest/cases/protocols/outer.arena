@@ -1,0 +1,38 @@
+// Self-test case "protocols": `protocols` lists the built-in protocols, the descriptions beside
+// an environment (one with a mistake, so exit code 1) and its adapter, as text and as JSON; a run whose environment
+// asks of a description what no run can do yet, a protocol that contradicts the address, or none, or has a setting of another protocol, is refused with exit code 2 before it starts.
+// expect: pass
+scenario "Outer: the protocols a run can name are listed and checked" {
+    topology {
+        node Tester: "client";
+        mock Receiver: "../../mocks/receiver.grl";
+    }
+    rule Commands {
+        at 100ms then
+            shell "${ARENA_BIN} protocols --env described.arena 2>&1" timeout 3s as text;
+            shell "${ARENA_BIN} protocols --protocols Protocols --json" timeout 3s as list;
+            shell "${ARENA_BIN} run inner.arena --env described.arena 2>&1" timeout 3s as described;
+            shell "${ARENA_BIN} run inner.arena --env contradicted.arena 2>&1" timeout 3s as contradicted;
+            shell "${ARENA_BIN} run inner.arena --env missing.arena 2>&1" timeout 3s as missing;
+            shell "${ARENA_BIN} run inner.arena --env setting.arena 2>&1" timeout 3s as setting;
+    }
+    rule Check {
+        at 3500ms then
+            require that text.exit == 1 && text.output contains "http: built in"
+                && text.output contains "Link: adapter" && text.output contains "points: description, valid"
+                && text.output contains "crooked: description, invalid"
+                && text.output contains "protocol.awire:3:16: the width of `u65` is out of range"
+                && list.exit == 1 && list.json.packs[0].name == "http" && list.json.packs[1].name == "mqtt"
+                && list.json.packs[2].valid == false && list.json.packs[3].messages[0] == "Points"
+                && described.exit == 2 && described.output contains "described.arena:4:44: mock Receiver"
+                && described.output contains "`tls { }` for a described protocol is not built yet"
+                && contradicted.exit == 2
+                && contradicted.output contains "contradicts `listen`, which binds a mock to HTTP"
+                && missing.exit == 2
+                && missing.output contains "missing.arena:3:5: mock Receiver needs `protocol:` (for this `listen`, write"
+                && text.output contains "settings:             mock (none), proxy (none), uut (`ready`, `reset`, `events`)"
+                && list.json.packs[0].settings.uut[0] == "ready" && list.json.packs[3].settings.uut[0] == "receiver" && list.json.packs[3].settings["mock"][0] == "bytes"
+                && setting.exit == 2
+                && setting.output contains "setting.arena:3:62: mock Receiver: `qos` is not a setting of protocol 'http' on a mock";
+    }
+}

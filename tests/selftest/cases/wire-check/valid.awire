@@ -1,0 +1,4 @@
+// Self-test case "wire-check": a valid description, with a type from another file.
+import "point.awire";
+protocol "points" { endian: big; bits: msb_first; transport: udp; message: Points; }
+message Points { count: u8 @count_of(items), items: [Point] }

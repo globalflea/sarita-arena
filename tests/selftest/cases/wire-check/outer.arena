@@ -1,0 +1,26 @@
+// Self-test case "wire-check": `wire check` summarises a valid description (following its
+// import) with exit code 0; of one with two mistakes it reports both, with file, line, column and a caret under the
+// mistake, with exit code 1.
+// expect: pass
+scenario "Outer: descriptions of message formats are checked" {
+    topology {
+        node Tester: "client";
+        mock Receiver: "../../mocks/receiver.grl";
+    }
+    rule Commands {
+        at 100ms then
+            shell "${ARENA_BIN} wire check valid.awire 2>&1" timeout 3s as good;
+            shell "${ARENA_BIN} wire check valid.awire --json" timeout 3s as model;
+            shell "${ARENA_BIN} wire check broken.awire 2>&1" timeout 3s as bad;
+            shell "${ARENA_BIN} wire check broken.awire 2>&1 | sed -n 3p | awk '{ print index($0, \"^\") }'" timeout 3s as caret;
+    }
+    rule Check {
+        at 3500ms then
+            require that good.exit == 0 && good.output contains "'valid.awire' is valid"
+                && good.output contains "messages:  Points" && good.output contains "files: 2"
+                && model.exit == 0 && model.json.name == "points" && model.json.types[1].sizeBits == 32
+                && bad.exit == 1 && bad.output contains "broken.awire:3:54: unknown type `Piont`"
+                && bad.output contains "broken.awire:4:27: the width of `i65` is out of range"
+                && bad.output contains "2 mistakes in 'broken.awire'" && caret.json == 57;
+    }
+}

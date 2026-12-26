@@ -1,0 +1,51 @@
+# 001 1 000, and 0: the chain ends.
+vector: one part
+type: M
+way: both
+bytes: 30 09
+value: {"s": {"kind": "busy", "on": true}, "z": 9}
+
+# 001 1 000 1 | 1010 000 0.
+vector: two parts
+type: M
+way: both
+bytes: 31 a0 09
+value: {"s": {"kind": "busy", "on": true, "q": 10}, "z": 9}
+
+# The last part is two bytes: 000000000000011 0 = 00 06.
+vector: three parts
+type: M
+way: both
+bytes: 31 a1 00 06 09
+value: {"s": {"kind": "busy", "on": true, "q": 10, "far": 3}, "z": 9}
+
+# A part that is there is kept, though all of it is zero.
+vector: a second part of zeros
+type: M
+way: both
+bytes: 01 00 09
+value: {"s": {"kind": "idle", "on": false, "q": 0}, "z": 9}
+
+# 001 1 111 0.
+vector: a spare in a chain
+type: M
+way: decode
+bytes: 3e 09
+value: {"s": {"kind": "busy", "on": true}, "z": 9}
+note: `s._`: byte 0, bit 4: a spare is not zero: 7
+
+# 00 07: the bit after the last part is set. It is bit 7 of byte 3.
+fail: a part too many
+type: M
+way: decode
+bytes: 31 a1 00 07 09
+path: s
+at: 3.7
+reason: out_of_range
+
+fail: a part between is not given
+type: M
+way: encode
+value: {"s": {"kind": "busy", "on": true, "far": 3}, "z": 9}
+path: s.q
+reason: missing

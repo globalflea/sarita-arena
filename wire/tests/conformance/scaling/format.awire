@@ -1,0 +1,9 @@
+// Scaling.
+
+protocol "scaling" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+message M { a: i16 @scale(1 / 128), b: u8 @offset(-40), c: u8 @scale(1 / 10) @offset(1 / 2), d: i8 @scale(2) }
+message Wide { x: u53 @scale(1 / 3) @offset(1000000), _: u3 }

@@ -1,0 +1,8 @@
+// Probe l05: a service that ignores SIGTERM; the run passes and Arena kills it. expect: pass
+scenario "Ignores TERM" {
+    topology { node Tester: "client"; node Probe: "uut"; mock Late: "late.grl"; }
+    rule Order agenda "Init" { at 0ms then
+        emit Tester -> Probe: "POST" path "/orders" payload {} as order;
+        expect response order within 1s { status == 201; };
+    }
+}

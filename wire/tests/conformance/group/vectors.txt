@@ -1,0 +1,28 @@
+# h = 1 = 0001. first = (1, -1) = 0001 1111. second = (-8, 7) = 1000 0111. t = 2 = 0010. In halves: 1 1 f 8 7 2.
+vector: a struct is its fields
+type: M
+way: both
+bytes: 11 f8 72
+value: {"h": 1, "first": {"x": 1, "y": -1}, "second": {"x": -8, "y": 7}, "t": 2}
+
+fail: a field missing inside
+type: M
+way: encode
+value: {"h": 1, "first": {"x": 1}, "second": {"x": 0, "y": 0}, "t": 2}
+path: first.y
+reason: missing
+
+fail: a field that is not there
+type: M
+way: encode
+value: {"h": 1, "first": {"x": 1, "y": 1, "z": 1}, "second": {"x": 0, "y": 0}, "t": 2}
+path: first.z
+reason: no_such_field
+
+fail: cut inside the second
+type: M
+way: decode
+bytes: 11 f8
+path: second.y
+at: 2.0
+reason: ran_out

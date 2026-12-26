@@ -1,0 +1,7 @@
+Usage:
+  sarita-arena-runner contract show  <spec.yaml|json>
+  sarita-arena-runner contract catalogue <spec.yaml|json> [--filter TEXT] [--json]
+  sarita-arena-runner contract draft <run.jsonl> [--node N] [--into spec.yaml] [--out file] [--json] [--title T]
+  sarita-arena-runner contract check <spec.yaml|json> <run.jsonl> [--node N]
+A trace comes from `run … --trace run.jsonl`; OpenAPI 2.0/3.x and AsyncAPI 2.x/3.x, JSON or YAML
+(catalogue: OpenAPI 3.0 and 3.1).

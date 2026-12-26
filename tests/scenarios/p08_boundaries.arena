@@ -1,0 +1,16 @@
+// Boundaries: a delivery exactly at an expectation's deadline (armed before and after the emit), a response
+// deadline exactly at the end of a 1 s run, work due exactly at the end.
+scenario "Probe: boundaries" {
+    topology { node A: "a"; node B: "b"; link A <-> B [latency: 10ms]; }
+    rule ArmFirst { at 0ms then
+        expect delivery A -> B: "X" within 10ms else fail "armed before the emit";
+        emit A -> B: "X";
+    }
+    rule EmitFirst { at 100ms then
+        emit A -> B: "Y";
+        expect delivery A -> B: "Y" within 10ms else fail "armed after the emit";
+    }
+    rule Ping { at 500ms then emit A -> B: "PING"; }
+    rule AtEnd { at 1s then log "at the end"; }
+    invariants { response trigger: (Event.Type == "PING"), response: (Event.Type == "PONG"), within: 500ms; }
+}

@@ -1,0 +1,7 @@
+Body breaks its schema:
+  POST /jobs request: /parent/name must be string
+  POST /jobs response 201: /id must be integer
+  GET /jobs/4 response 200: /name must be string
+✓ GET /jobs/{id} ×1
+✓ POST /jobs ×1
+❌ traffic the contract does not describe

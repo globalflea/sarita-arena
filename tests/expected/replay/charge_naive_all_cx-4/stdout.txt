@@ -1,0 +1,7 @@
+🔁 Replaying $OUT/replay-fixtures/charge_naive_all/cx-4.json: 'Checkout_ChargeRetry_Naive', schedule 4, 5 logged choices
+   - lost: Shop -> Payments: "POST" at 00:00:00.000 (link)
+   - lost: Payments -> Shop: "RESPONSE" at 00:00:02.040 (link)
+   fails at t=00:00:04.040: Examples/CheckoutExample/Scenarios/explore_charge_retry_naive.arena:33:9: invariant failed: ❌ [FAILED] Rule 'always not ((Event.Type == "DOUBLE_CHARGE"));' at 00:00:04.040 (frame #13): Invariant 'not ((Event.Type == "DOUBLE_CHARGE"))' failed at frame 13 (DOUBLE_CHARGE) (expected always not ((Event.Type == "DOUBLE_CHARGE"));; actual frame #14 Payments DOUBLE_CHARGE {"charges":2,"order":"O-1"})
+   likelihood: 1.0e-04 per run
+   reproduced: 1 failure(s), first at t=00:00:04.040
+   trace: $OUT/replay/charge_naive_all_cx-4/trace.jsonl

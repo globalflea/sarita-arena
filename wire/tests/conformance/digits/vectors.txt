@@ -1,0 +1,26 @@
+# 5 1 7 7 = 101 001 111 111 = a7f. b. 00000101 = 05.
+vector: three bases
+type: M
+way: both
+bytes: a7 fb 05
+value: {"a": "5177", "b": "b", "c": "00000101"}
+
+vector: zeros in front stay
+type: M
+way: both
+bytes: 00 10 00
+value: {"a": "0001", "b": "0", "c": "00000000"}
+
+fail: a digit that the base lacks
+type: M
+way: encode
+value: {"a": "5178", "b": "b", "c": "00000101"}
+path: a
+reason: digits
+
+fail: too few digits
+type: M
+way: encode
+value: {"a": "177", "b": "b", "c": "00000101"}
+path: a
+reason: digits

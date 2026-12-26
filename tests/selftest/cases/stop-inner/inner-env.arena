@@ -1,0 +1,14 @@
+// Self-test case "stop-inner", inner run's environment: the panel on the case's first port, and the test service of
+// the live tests on its second port, started by the inner run.
+environment "inner" {
+    uut Service {
+        protocol: "http";
+        url: "http://127.0.0.1:${SELFTEST_PORT_2}";
+        start: "node ../../../scenarios/live/restart/service.mjs";
+        cwd: ".";
+        env { PORT: "${SELFTEST_PORT_2}"; }
+        ready: "GET /health";
+        logs: capture;
+    }
+    mock Panel { protocol: "http"; listen: "127.0.0.1:${SELFTEST_PORT}"; }
+}

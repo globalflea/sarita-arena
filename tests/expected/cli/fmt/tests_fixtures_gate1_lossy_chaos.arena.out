@@ -1,0 +1,33 @@
+scenario "Gate1 lossy" {
+    topology {
+        node A: "a";
+        node B: "b";
+        node C: "c";
+        link A <-> B [latency: 5ms, loss: 0.3, jitter: 2ms];
+        link B <-> C [latency: 3ms, loss: 0.5];
+        link A <-> C [latency: 4ms, jitter: 1ms];
+    }
+
+    rule Tick "A pings" {
+        every 20ms
+        then
+            emit A -> B: "PING";
+            emit A -> C: "PING";
+            emit C -> B: "PING";
+    }
+
+    rule Pong "B answers" {
+        when
+            (Event.Type == "PING")
+        then
+            emit B -> A: "PONG";
+    }
+
+    rule Chaos "drop at B" agenda "Init" {
+        at 300ms
+        then
+            chaos drop on B rate 0.4 for 400ms;
+    }
+
+}
+

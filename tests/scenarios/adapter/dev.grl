@@ -1,0 +1,1 @@
+rule Answer { when request.method == "POST" then Respond(201, { "got": request.body.n, "by": self.id }); Complete(); }

@@ -1,0 +1,15 @@
+// Self-test case "stop-inner", outer run's environment: the inner run, and two plain addresses to look at what it
+// left behind: its panel's port and its service's port (nodes Arena does not start; nothing stops them).
+environment "outer" {
+    uut Inner {
+        protocol: "http";
+        url: "http://127.0.0.1:${SELFTEST_PORT}";
+        start: "${ARENA_BIN} run inner.arena --env inner-env.arena --max-duration 10s";
+        cwd: ".";
+        ready: "GET /health";
+        readyTimeout: 20s;
+        logs: capture;
+    }
+    uut PanelPort { protocol: "http"; url: "http://127.0.0.1:${SELFTEST_PORT}"; }
+    uut ServicePort { protocol: "http"; url: "http://127.0.0.1:${SELFTEST_PORT_2}"; }
+}

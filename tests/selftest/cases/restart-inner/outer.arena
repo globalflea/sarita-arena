@@ -1,0 +1,38 @@
+// Self-test case "restart-inner": the outer scenario kills the inner run (SIGKILL to its
+// process group) and restarts it 1 s later. The inner panel answers before the kill; while it is down the outer
+// scenario's request gets a 599 from Arena itself, without a failure; it answers again after UUT_READY. A killed
+// inner run prints no report, so the checks are on the traffic and the process frames.
+// expect: pass
+// duration: 5s
+scenario "Outer: the inner run is killed and restarted" {
+    topology {
+        node Tester: "client";
+        node Inner: "uut";
+    }
+    rule Before agenda "Init" {
+        at 300ms then
+            emit Tester -> Inner: "POST" path "/task" payload { "id": 1 } as before;
+            expect response before within 1s { status == 200; body.accepted == 1; };
+    }
+    rule Kill {
+        at 1s then
+            chaos crash Inner restart after 1s;
+            expect delivery Inner -> *: "UUT_STOPPED" where body.action == "crash" && body.exitSignal == "SIGKILL" within 1s;
+            expect delivery Inner -> *: "UUT_READY" within 3s;
+    }
+    rule Down {
+        at 1500ms then
+            emit Tester -> Inner: "POST" path "/task" payload { "id": 2 } as down;
+            expect response down within 200ms { status == 599; body.error == "node stopped by the scenario"; };
+    }
+    rule Again "Asked again once it is ready" {
+        when Event.Type == "UUT_READY" && Event.Source == "Inner" then
+            emit Tester -> Inner: "POST" path "/task" payload { "id": 3 } as again;
+            expect response again within 1s { status == 200; body.accepted == 3; };
+    }
+    invariants {
+        always not (Event.Type == "LIVE_ERROR");
+        always not (Event.Type == "UUT_EXITED");
+        eventually within 5s: (Event.Type == "EXPECTATION_MET" && Event.Payload contains "response again");
+    }
+}

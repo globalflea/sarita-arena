@@ -1,0 +1,5 @@
+rule Spin { when event.type == "SPIN" then Record("R", { "v": Spin() }); Complete(); }
+rule Deep { when event.type == "DEEP" then Record("R", { "v": Deep(1) }); Complete(); }
+rule Greedy { when event.type == "GREEDY" then Record("R", { "v": Greedy() }); Complete(); }
+rule Odd { when event.type == "ODD" then Record("R", { "v": Odd() }); Complete(); }
+rule Ok { when request.method == "GET" then Respond(200, { "v": One() }); Complete(); }

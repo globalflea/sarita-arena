@@ -1,0 +1,474 @@
+// Copyright (c) 2026 the Sarita project authors
+//
+// The adapter protocol of Sarita Arena, version 1: the specification for adapter authors.
+//
+// An adapter is a separate program that speaks one protocol on one side and this gRPC service on the other. Arena
+// (the coordinator) owns the run: the scenario, the checks, the faults' decisions and the trace. An adapter carries
+// messages between the run and the outside; it decides nothing about the outcome of a run.
+//
+// The adapter is the gRPC server and Arena the client:
+// - a local adapter is started by Arena with the environment variable ARENA_ADAPTER_SOCKET set to its endpoint: the
+//   path of a Unix domain socket in a directory only the user can enter, or host:port for plain TCP on loopback
+//   (127.0.0.1:50123; a host:port with a numeric port is TCP, anything else a socket path). The adapter listens
+//   there (and only there) and Arena connects once it listens. Its stdout and stderr are its log: Arena records each line in the trace.
+//   Arena stops it as a process group (SIGTERM, then SIGKILL) at the end of the run;
+// - a remote adapter is already running and listens on TCP with TLS (plain TCP only on a loopback address).
+//
+// Limits: messages up to 16 MiB in either direction; liveness by gRPC (HTTP/2) keep-alive pings; Arena bounds every
+// wait (session start, Ready, ResetDone, Bye) and ends the session when a limit passes.
+//
+// Numbers: `seq`, `at_us`, ids and `Value.integer` are 64-bit. In a language whose numbers are doubles (JavaScript)
+// they are exact up to 2^53, which a session's ids and microsecond times never reach (2^53 µs is about 285 years);
+// load the schema with 64-bit fields as plain numbers (`longs: Number` in @grpc/proto-loader).
+//
+// Versioning: the package carries the major version. Within v1, fields and messages are only added, never renumbered
+// or reused, and unknown fields are ignored by both sides, so a newer adapter works with an older Arena.
+// `protocol_minor` tells the other side which additions it knows.
+//
+// One session (Arena's Session call) runs one scenario, in this order:
+//
+//   Arena                         adapter
+//   Hello                  ─▶
+//                          ◀─     Welcome (or Refuse, then the adapter ends the call)
+//   Configure              ─▶
+//                          ◀─     Ready (or Failed with id 0)
+//   Reset (per node)       ─▶                                   only for `reset: true` nodes, capability RESET
+//                          ◀─     ResetDone (or Failed with the Reset's id)
+//   Ping                   ─▶                                   a few at once, then one every 5 s
+//                          ◀─     Pong                          (Arena's estimate of the adapter's clock)
+//   AwaitNode (per node)   ─▶                                   after Arena started its process; capability AWAIT
+//                          ◀─     Reachable (or Failed with the AwaitNode's id)
+//   … the run: Deliver, Reply, Link, Fault ─▶   ◀─ Incoming, Event, Response, Log, Error …
+//   Finish                 ─▶
+//                          ◀─     Bye, then the adapter ends the call
+//
+// Any other message first, or a message out of place, is a protocol error: before Ready the session fails to start
+// (Arena exits with code 2); during a run Arena records a LIVE_ERROR, counts the adapter's nodes as disconnected and
+// lets the run go on to its end.
+
+syntax = "proto3";
+
+package sarita.arena.adapter.v1;
+
+// The service an adapter serves.
+service Adapter {
+  // One long-lived stream per adapter carries everything in both directions, in order. Separate calls could overtake
+  // each other; a stream cannot, and the trace depends on order.
+  rpc Session(stream FromArena) returns (stream FromAdapter);
+  // What the adapter is, without a session: called by `sarita-arena-runner adapter check` (Arena's runs use
+  // Welcome instead). Every adapter should serve it; its answer must match the session's Welcome.
+  rpc Describe(DescribeRequest) returns (Description);
+}
+
+// ─── Envelopes ──────────────────────────────────────────────────────────────────────────────────────────────────
+
+// Everything Arena sends on a session.
+message FromArena {
+  oneof message {
+    Hello hello = 1;
+    Configure configure = 2;
+    Reply reply = 3;
+    Deliver deliver = 4;
+    Link link = 5;
+    // A fault window on traffic the adapter sends to Arena (only to an adapter that declared CAPABILITY_FAULTS).
+    Fault fault = 6;
+    // Clock-offset estimation: a few at the session start, then one every 5 s. Answer with Pong at once.
+    Ping ping = 7;
+    // Arena's answer to an adapter's Ping.
+    Pong pong = 8;
+    Reset reset = 9;
+    Finish finish = 10;
+    // After Arena started a REAL node's process: report when it is reachable (capability AWAIT).
+    AwaitNode await_node = 11;
+  }
+}
+
+// Everything an adapter sends on a session.
+message FromAdapter {
+  // 1 for the first message of the session, then one more for each message: no gaps, no repeats. A gap or a repeat
+  // is a protocol error (a lost or duplicated message).
+  uint64 seq = 1;
+  // The adapter's monotonic clock in microseconds since the session began, read when the message is sent. Arena
+  // maps it to the run's clock with its Ping/Pong estimate and records it on the frame the message causes
+  // (`sourceTime`).
+  uint64 at_us = 2;
+  // How long the adapter held this message because of a Fault before sending it, in microseconds (0: not held).
+  // `at_us - held_us` is when the message reached the adapter.
+  uint64 held_us = 3;
+  oneof message {
+    Welcome welcome = 10;
+    Refuse refuse = 11;
+    Ready ready = 12;
+    Failed failed = 13;
+    Incoming incoming = 14;
+    Event event = 15;
+    Response response = 16;
+    Log log = 17;
+    Error error = 18;
+    // An adapter may send Ping; Arena answers Pong at once.
+    Ping ping = 19;
+    // The answer to Arena's Ping, sent at once (its `at_us` is the adapter's time for the estimate).
+    Pong pong = 20;
+    ResetDone reset_done = 21;
+    Bye bye = 22;
+    // The answer to AwaitNode.
+    Reachable reachable = 23;
+    // The client of an Incoming still waiting for its Reply stopped waiting (capability CLOSE).
+    GaveUp gave_up = 24;
+  }
+}
+
+// ─── Session start ──────────────────────────────────────────────────────────────────────────────────────────────
+
+// Arena's first message.
+message Hello {
+  // The minor version of v1 Arena speaks (0 for this file).
+  uint32 protocol_minor = 1;
+  // The run this session belongs to.
+  Run run = 2;
+  // The shared secret of a remote adapter (`token:` in the environment); empty for a local adapter. The adapter
+  // refuses a wrong one. Arena never writes it to a trace or log.
+  string token = 3;
+}
+
+// The run a session belongs to.
+message Run {
+  // Unique among the runs of one Arena process.
+  string id = 1;
+  // The scenario's name.
+  string scenario = 2;
+  // The run's seed (labels the run; a live run is not reproducible).
+  uint64 seed = 3;
+}
+
+// What an adapter can do. A capability not declared is not used by Arena.
+enum Capability {
+  CAPABILITY_UNSPECIFIED = 0;
+  // It forwards requests from outside to mocks (Incoming) and answers them with Arena's Reply.
+  CAPABILITY_REQUESTS = 1;
+  // It forwards messages from outside that expect no answer (Event).
+  CAPABILITY_EVENTS = 2;
+  // It applies fault windows to the traffic it sends to Arena (Fault; the adapter reports what it held in
+  // FromAdapter.held_us). Without it, every fault is applied at the coordinator, and the run says so once.
+  CAPABILITY_FAULTS = 3;
+  // It can take a node's connection down and up again (Link). Without it, `chaos disconnect` is applied at the
+  // coordinator only: requests to a disconnected mock are answered `unanswered`, and the run says so once.
+  CAPABILITY_DISCONNECT = 4;
+  // It carries raw bytes (Value.binary). Without it, Arena sends a binary value as the object
+  // { "encoding": "base64", "data": "…" }.
+  CAPABILITY_BINARY = 5;
+  // It can reset a real node to a known state between scenarios (Reset). Needed by `reset: true`.
+  CAPABILITY_RESET = 6;
+  // It can tell when a REAL node whose process Arena starts has become reachable (AwaitNode). Without it, such a
+  // node is taken as ready once its process started, and the run says so once.
+  CAPABILITY_AWAIT = 7;
+  // It can end a request from outside without an answer (Reply.close: an HTTP adapter closes the connection) and
+  // tells Arena when a client stops waiting for its answer (GaveUp). Without it, a request a mock leaves open on
+  // purpose is answered `unanswered` (503) at the end of the run, and a mock's CloseConnection() is answered
+  // `unanswered` too; the run says so once.
+  CAPABILITY_CLOSE = 8;
+}
+
+// The adapter accepts the session.
+message Welcome {
+  // The adapter's name, for messages (`opcua-adapter`).
+  string name = 1;
+  // The adapter's version, for messages.
+  string version = 2;
+  repeated Capability capabilities = 3;
+  // The minor version of v1 the adapter speaks.
+  uint32 protocol_minor = 4;
+}
+
+// The adapter refuses the session (a wrong token, an unsupported protocol_minor). It then ends the call.
+message Refuse {
+  string reason = 1;
+}
+
+// A node's part in the run.
+enum Role {
+  ROLE_UNSPECIFIED = 0;
+  // A mock: the run plays it; the adapter receives what the outside sends to it (Incoming, Event) and sends what
+  // the mock sends (Deliver with `from` set to the mock).
+  ROLE_MOCK = 1;
+  // A real node (a system under test or another real system): the run sends it messages (Deliver).
+  ROLE_REAL = 2;
+}
+
+// The nodes this adapter serves in this run. An adapter is given only its own nodes.
+message Configure {
+  repeated Node nodes = 1;
+  // The environment's tolerance in microseconds (how much later than planned a deadline may be met).
+  uint64 tolerance_us = 2;
+}
+
+// One node of Configure.
+message Node {
+  // The node's name in the scenario (`Plc3`: one Configure entry per instance of a mock template).
+  string name = 1;
+  Role role = 2;
+  // The node's `config { … }` block from the environment, as an object (an empty object when there is none), with
+  // `${…}` already replaced. Arena does not interpret it. File contents are sent, never paths on Arena's disk.
+  Value config = 3;
+  // A REAL node whose process Arena starts only after Ready (a `uut` with `start:` in a single run): it is not
+  // expected to be reachable at Configure. Arena asks with AwaitNode once it has started it, and sends its Reset (if
+  // any) after that. False for every other node (a suite starts its processes before the session, so they are
+  // expected to be reachable at Configure). Added in step 5; an older Arena never sets it.
+  bool awaited = 4;
+}
+
+// Every configured node is usable: a REAL node reachable, a MOCK node listening. Sent once, within Arena's limit.
+// The scenario starts a few milliseconds later (after Arena's first Pings): an Incoming or Event sent before that is
+// delivered at the run's time 0, in the order sent, after the scenario's rules at 0 ms (so expectations those rules
+// set up see it). An adapter may produce traffic on its own (a poll, a timer) from here on.
+message Ready {
+  repeated NodeReady nodes = 1;
+}
+
+// The addresses of one node.
+message NodeReady {
+  string name = 1;
+  // Where the node can be reached; the first one is `${Node.url}` in the environment. May be empty.
+  repeated string addresses = 2;
+}
+
+// Configure (id 0), a Reset or an AwaitNode (its id) failed. Before Ready this ends the session start (Arena exits
+// with code 2); for an AwaitNode, the node did not become ready (exit code 2 as well).
+message Failed {
+  // 0 for Configure; the Reset's or AwaitNode's id otherwise.
+  uint64 id = 1;
+  // The node that failed, when one did.
+  string node = 2;
+  string reason = 3;
+}
+
+// ─── During a run ───────────────────────────────────────────────────────────────────────────────────────────────
+
+// A request from outside reached a MOCK node. Arena answers every Incoming with exactly one Reply of the same id.
+message Incoming {
+  // Chosen by the adapter, unique among its Incoming messages still waiting for a Reply.
+  uint64 id = 1;
+  // The mock (one of this adapter's MOCK nodes).
+  string node = 2;
+  // The sender, as the scenario names it (empty: Arena uses the environment's first uut, as for HTTP mocks).
+  string from = 3;
+  string method = 4;
+  // The path, with any query string.
+  string path = 5;
+  map<string, string> headers = 6;
+  Value body = 7;
+}
+
+// The mock's answer to an Incoming.
+message Reply {
+  uint64 id = 1;
+  int32 status = 2;
+  map<string, string> headers = 3;
+  Value body = 4;
+  // The run could not answer (the mock is disconnected by `chaos disconnect`, or the run has ended). The adapter
+  // does what its protocol does for "no answer" (an HTTP adapter: 503). `status` is then 503 and `body` says why.
+  bool unanswered = 5;
+  // End the request without any answer (only to an adapter that declared CAPABILITY_CLOSE): the mock's
+  // CloseConnection(), or a request left open on purpose (NoAnswer(), an answer dropped by a fault) when the run
+  // ends. An HTTP adapter closes the client's connection at once; a protocol with no connection sends nothing.
+  // `status`, `headers` and `body` are then unset, and `unanswered` is false.
+  bool close = 6;
+}
+
+// The client of the Incoming `id` stopped waiting for its Reply (an HTTP client closed its connection). Arena
+// records `CLIENT_GAVE_UP` and sends no Reply for it any more (a Reply already on its way is ignored by the adapter).
+message GaveUp {
+  uint64 id = 1;
+  // How long the request had waited, from its arrival at the adapter, in microseconds.
+  uint64 waited_us = 2;
+}
+
+// A message from outside to a MOCK node that expects no answer.
+message Event {
+  string node = 1;
+  // The sender, as the scenario names it (empty: Arena uses the environment's first uut, as for Incoming).
+  string from = 2;
+  // The message type the scenario matches on.
+  string type = 3;
+  Value body = 4;
+}
+
+// A message of the run for the outside: a message to one of this adapter's REAL nodes (`node`), or a message one of
+// its MOCK nodes sends (`from` is the mock; `node` is the receiver, which may be a node this adapter does not serve).
+message Deliver {
+  // Non-zero when the message is a request and Arena expects exactly one Response with this id; 0 for a message that
+  // expects no answer.
+  uint64 id = 1;
+  // The receiver.
+  string node = 2;
+  // The sender.
+  string from = 3;
+  // The message type (a request's method).
+  string type = 4;
+  // For a request: its method and path (with any query string). Empty otherwise.
+  string method = 5;
+  string path = 6;
+  map<string, string> headers = 7;
+  Value body = 8;
+  // W3C trace context of the exchange (`00-<trace>-<span>-01`), for protocols that can carry it.
+  string traceparent = 9;
+}
+
+// A REAL node's answer to a Deliver with a non-zero id. When the node gave no answer at all (unreachable, timed
+// out), the adapter answers status 599 with a body { "error": "…" }, as Arena's own HTTP client does.
+message Response {
+  uint64 id = 1;
+  int32 status = 2;
+  map<string, string> headers = 3;
+  Value body = 4;
+}
+
+// `chaos disconnect` took a node's connection down (`up` false) or brought it back. Sent only to an adapter that
+// declared CAPABILITY_DISCONNECT.
+message Link {
+  string node = 1;
+  bool up = 2;
+}
+
+// The direction of traffic a fault applies to.
+enum Direction {
+  DIRECTION_UNSPECIFIED = 0;
+  // Traffic from the outside to the node.
+  DIRECTION_INBOUND = 1;
+  // Traffic from the node to the outside.
+  DIRECTION_OUTBOUND = 2;
+  DIRECTION_BOTH = 3;
+}
+
+// A fault window on traffic the adapter sends to Arena, the decision already made by Arena (only to an adapter that
+// declared CAPABILITY_FAULTS). Sent when a `chaos` action starts the fault; it lasts `for_us` from its arrival, or
+// until a Fault of kind `heal` for the same node. Arena decides and records every fault frame itself; the adapter only
+// holds what the window covers and says so in FromAdapter.held_us.
+//
+// Kinds sent (version 1):
+// - `stall` (params { "delayUs": n }): hold each message that reaches the adapter during the window n µs before
+//   sending it. DIRECTION_INBOUND covers traffic from outside to a MOCK node (Incoming, Event with that `node`),
+//   DIRECTION_OUTBOUND traffic from a REAL node (its Response, Event with that `from`).
+// - `heal`: end every window of `node` now (`chaos heal all`).
+// Faults on traffic Arena sends (Deliver, Reply) are applied by Arena before the message leaves, and per-message
+// random faults (drop, duplicate, corrupt, status, reorder) are decided at the coordinator as each message arrives.
+message Fault {
+  // Unique among the session's Fault messages.
+  uint64 id = 1;
+  string node = 2;
+  Direction direction = 3;
+  string kind = 4;
+  Value params = 5;
+  // How long the fault lasts, in microseconds.
+  uint64 for_us = 6;
+}
+
+// A line of the adapter's log about a node (empty: about the adapter), recorded as a UUT_LOG frame.
+message Log {
+  string node = 1;
+  string line = 2;
+}
+
+// Something went wrong outside (empty node: in the adapter), recorded as a LIVE_ERROR frame; the run fails.
+message Error {
+  string node = 1;
+  string message = 2;
+}
+
+// Clock-offset estimation: the receiver answers Pong with the same id at once (the envelope's at_us of the Pong is
+// the adapter's time Arena pairs with the midpoint of the round trip).
+message Ping {
+  uint64 id = 1;
+}
+
+// The answer to a Ping.
+message Pong {
+  uint64 id = 1;
+}
+
+// Between a suite's scenarios (and before every run): reset a REAL node to its known state. Sent only for nodes
+// with `reset: true`, to an adapter that declared CAPABILITY_RESET. Answered by ResetDone or Failed with this id.
+// Sent after Ready; for a node marked `awaited` in Configure, after its AwaitNode was answered Reachable (with the
+// AwaitNode's id), so a node is reset once it is ready, as an HTTP `reset` is called after `ready`.
+message Reset {
+  uint64 id = 1;
+  string node = 2;
+}
+
+// A Reset succeeded.
+message ResetDone {
+  uint64 id = 1;
+}
+
+// A REAL node whose process Arena started after Ready: answer Reachable (with this id) once the node is reachable, or
+// Failed with this id and the reason. Arena waits for the node's readyTimeout. Sent only for nodes with `start:`, to
+// an adapter that declared CAPABILITY_AWAIT.
+message AwaitNode {
+  uint64 id = 1;
+  string node = 2;
+}
+
+// The answer to AwaitNode: the node is reachable.
+message Reachable {
+  uint64 id = 1;
+}
+
+// The run is over: answer what still waits, release ports and connections, send Bye, end the call.
+message Finish {}
+
+// The adapter's last message.
+message Bye {}
+
+// ─── Describe ───────────────────────────────────────────────────────────────────────────────────────────────────
+
+// A request for an adapter's description.
+message DescribeRequest {
+  uint32 protocol_minor = 1;
+  // As Hello's token: a remote adapter answers a wrong one with the gRPC status UNAUTHENTICATED.
+  string token = 2;
+}
+
+// What Welcome would say (the same name, version, capabilities and protocol_minor).
+message Description {
+  string name = 1;
+  string version = 2;
+  repeated Capability capabilities = 3;
+  uint32 protocol_minor = 4;
+}
+
+// ─── Values ─────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// A value of the scenario language. Arena's values tell integers from reals, and its `==` is type-strict, so this
+// is not google.protobuf.Value (which stores every number as a double). Set exactly one member; an adapter in a
+// language with one number type must choose: a whole number sent as `real` (2.0) does not equal the integer 2 in a
+// scenario (the Node example sends whole numbers as `integer`).
+message Value {
+  oneof kind {
+    NullValue null = 1;
+    bool boolean = 2;
+    sint64 integer = 3;
+    double real = 4;
+    string text = 5;
+    ListValue list = 6;
+    ObjectValue object = 7;
+    // Raw bytes, for protocols that carry them. Inside a scenario a binary value is the object
+    // { "encoding": "base64", "data": "<standard base64 with padding>" }; Arena sends such an object as bytes to an
+    // adapter that declared CAPABILITY_BINARY, and as the object to any other.
+    bytes binary = 8;
+  }
+}
+
+// The null value. A Value with no kind set is also null.
+enum NullValue {
+  NULL_VALUE = 0;
+}
+
+// A list of values, in order.
+message ListValue {
+  repeated Value values = 1;
+}
+
+// An object: keys are unique; their order carries no meaning.
+message ObjectValue {
+  map<string, Value> fields = 1;
+}

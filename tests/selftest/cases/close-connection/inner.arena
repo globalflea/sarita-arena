@@ -1,0 +1,8 @@
+// Self-test case "close-connection", inner run: the panel closed one connection (its RESPONSE says `closed`).
+scenario "Inner: a panel that closes a connection" {
+    topology { node Outer: "uut"; mock Panel: "../../mocks/holder.grl"; }
+    invariants {
+        always not (Event.Type == "MOCK_ERROR");
+        eventually within 2s: (Event.Type == "RESPONSE" && Event.Data.closed == true);
+    }
+}

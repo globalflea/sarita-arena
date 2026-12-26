@@ -1,0 +1,8 @@
+// A byte order for each field; also across the middle of bytes.
+
+protocol "byte_orders" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+message M { a: u16, b: u16 @endian(little), c: i24 @endian(little), n: u4, d: u16 @endian(little), m: u4 }

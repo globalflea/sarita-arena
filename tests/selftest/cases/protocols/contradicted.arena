@@ -1,0 +1,4 @@
+// Self-test case "protocols": the protocol and the address do not agree.
+environment "contradicted" {
+    mock Receiver { listen: "127.0.0.1:0"; protocol: "mqtt"; }
+}

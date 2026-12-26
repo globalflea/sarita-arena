@@ -1,0 +1,5 @@
+// Net adapter equivalence (step 5): ../env_never_ready.arena with the protocol end in the net adapter.
+environment "never-ready, through the net adapter" {
+    adapter Net { start: "${ARENA_ADAPTERS}/sarita-arena-net-adapter"; }
+    uut Probe { protocol: "Net"; start: "sleep 30"; readyTimeout: 1s; config { url: "http://127.0.0.1:3952"; ready: "GET /health"; readyTimeout: "1s"; } }
+}

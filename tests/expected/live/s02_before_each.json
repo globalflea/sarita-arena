@@ -1,0 +1,43 @@
+{
+ "exit": "1",
+ "stdout": [
+  "🏟️ Sarita Arena suite 'Before each and a failure'",
+  "==================================================================",
+  "▶ v_pass.arena",
+  "   ▸ beforeEach: shell case \"$ARENA_SCENARIO\" in *v_fail.arena) echo no fixture for $(basename $ARENA_SCENARIO); exit 4;; esac",
+  "   ✅ passed",
+  "▶ v_fail.arena",
+  "   ▸ beforeEach: shell case \"$ARENA_SCENARIO\" in *v_fail.arena) echo no fixture for $(basename $ARENA_SCENARIO); exit 4;; esac",
+  "     $ROOT/tests/scenarios/live/suites/s02_before_each.arena:4:18: beforeEach hook failed: exit status 4; last output:",
+  "  no fixture for v_fail.arena",
+  "   ❌ failed",
+  "▶ v_fail.arena",
+  "   ▸ beforeEach: shell case \"$ARENA_SCENARIO\" in *v_fail.arena) echo no fixture for $(basename $ARENA_SCENARIO); exit 4;; esac",
+  "     $ROOT/tests/scenarios/live/suites/s02_before_each.arena:4:18: beforeEach hook failed: exit status 4; last output:",
+  "  no fixture for v_fail.arena",
+  "   ❌ failed",
+  "▶ v_pass.arena",
+  "   ▸ beforeEach: shell case \"$ARENA_SCENARIO\" in *v_fail.arena) echo no fixture for $(basename $ARENA_SCENARIO); exit 4;; esac",
+  "   ✅ passed",
+  "==================================================================",
+  "📊 4 scenarios: 2 passed, 0 flaky, 2 failed"
+ ],
+ "junit": {
+  "testcases": [
+   "Pass",
+   "v_fail.arena",
+   "v_fail.arena",
+   "Pass"
+  ],
+  "counts": {
+   "failure": 2,
+   "flakyFailure": 0,
+   "rerunFailure": 0,
+   "error": 0
+  },
+  "testsuites": [
+   "<testsuite name=\"Before each and a failure\" tests=\"4\" failures=\"2\">"
+  ]
+ },
+ "leftovers": []
+}

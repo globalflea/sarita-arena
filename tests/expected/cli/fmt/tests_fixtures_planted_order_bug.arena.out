@@ -1,0 +1,38 @@
+scenario "Planted order bug" {
+    topology {
+        node A: "opener";
+        node B: "closer";
+        node C: "door";
+        link A <-> C [latency: 5ms];
+        link B <-> C [latency: 5ms];
+    }
+
+    rule Send "A opens and B closes, at the same time" agenda "Init" {
+        at 0ms
+        then
+            emit A -> C: "OPEN";
+            emit B -> C: "CLOSE";
+    }
+
+    rule Open "C opens" {
+        when
+            (Event.Type == "OPEN")
+        then
+            share { "open": true } to [Coordinator];
+    }
+
+    rule Close "C closes only when open" {
+        when
+            ((Event.Type == "CLOSE") && (Shared.Coordinator.open == true))
+        then
+            share { "closed": true } to [Coordinator];
+    }
+
+    rule Check "C ends closed" {
+        at 1s
+        then
+            assert((Shared.Coordinator.closed == true), "C ends closed");
+    }
+
+}
+

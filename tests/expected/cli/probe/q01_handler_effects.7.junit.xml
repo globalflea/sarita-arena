@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Sarita Arena" tests="1" failures="1">
+  <testsuite name="Sarita Arena" tests="1" failures="1">
+    <testcase classname="tests/scenarios/js/q01_handler_effects.arena" name="Handler effects probe">
+      <failure message="$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: handler bad: unknown effect &apos;teleport&apos;" type="runtime">$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: handler bad: unknown effect &apos;teleport&apos;
+$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: handler bad: send needs a target and a type
+$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: handler bad: startTimer needs a name and a non-negative delay
+$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: handler bad: startTimer delay must be a non-negative number of milliseconds, at most 10000000000 (about 115 days), got 1e+20
+$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: handler bad: send delay must be a non-negative number of milliseconds, at most 10000000000 (about 115 days), got 100000000000.0
+$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: handler bad: cancelTimer needs a name
+$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: handler bad: arrive needs a barrier
+$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: handler bad: cannot set &apos;state&apos; (handlers cannot change state; use a rule or transition)
+$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: handler bad: set needs a fact name
+$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: handler bad: respond needs a status from 100 to 599
+$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: handler bad: unknown effect &apos;&apos;
+$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: H: Error: jammed
+hard (at boom ($ROOT/tests/scenarios/js/mocks/q01.mjs:43:24))
+$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: H: Error: handler &apos;nobody&apos; is not defined in the module
+$ROOT/tests/scenarios/js/q01_handler_effects.arena:6:9: runtime failed: H: Invalid arguments for function &apos;Handle&apos;: usage: Handle(&quot;handlerName&quot;, arguments…)
+$ROOT/tests/scenarios/js/q01_handler_effects.arena:34:13: expectation failed: expect response again within 200ms { (body.seen == 1); }: 1 check(s) failed (expected (body.seen == 1); actual body.seen = null, 1 = 1)</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

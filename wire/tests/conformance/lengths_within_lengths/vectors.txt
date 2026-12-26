@@ -1,0 +1,61 @@
+# a and two bytes: 3; with c: 4.
+vector: two that start together
+type: Nested
+way: both
+bytes: 03 04 01 02 03 04 05
+value: {"a": 1, "b": "0203", "c": 4, "d": "05"}
+
+# The outer one says that c is not in it.
+fail: an outer one as short as the inner one
+type: Nested
+way: decode
+bytes: 03 03 01 02 03 04 05
+path: inner
+at: 0.0
+reason: length
+
+# a and b: 3. b and c: 3.
+vector: two that overlap
+type: Crossing
+way: both
+bytes: 03 03 01 02 03 04 05
+value: {"a": 1, "b": "0203", "c": 4, "d": "05"}
+
+# b and c: 2; a, b, c and two bytes: 5.
+vector: one inside the other
+type: Inside
+way: both
+bytes: 05 02 01 02 03 04 05
+value: {"a": 1, "b": "02", "c": 3, "d": [4, 5]}
+
+# some covers a and the length of the whole: 2. The whole is all four bytes, more than what some covers.
+vector: the length of the whole inside another one
+type: Whole
+way: both
+bytes: 02 01 04 07
+value: {"a": 1, "b": 7}
+
+# all says 3, so that b, at byte 3, is outside.
+fail: the whole shorter than what is in it
+type: Whole
+way: decode
+bytes: 02 01 03 07
+path: all
+at: 2.0
+reason: length
+
+# some covers all and one byte: 2. all covers some, itself and that byte: 3. d is the rest.
+vector: a struct that ends before the message
+type: After
+way: both
+bytes: 02 03 09 0a 0b
+value: {"s": {"b": "09"}, "d": "0a0b"}
+
+# all ends the struct after two bytes; some, which begins with all, says that four bytes from there belong to it.
+fail: the whole ends before what began in it
+type: After
+way: decode
+bytes: 04 02 09 0a 0b
+path: s.some
+at: 0.0
+reason: length

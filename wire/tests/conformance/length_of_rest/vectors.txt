@@ -1,0 +1,28 @@
+# After len come kind and one byte: 2, its low byte first.
+vector: in a header
+type: M
+way: both
+bytes: 01 02 00 07 ff
+value: {"head": {"tag": 1, "kind": 7}, "data": "ff"}
+
+fail: too short
+type: M
+way: decode
+bytes: 01 01 00 07 ff
+path: head.len
+at: 1.0
+reason: length
+
+fail: too long
+type: M
+way: decode
+bytes: 01 03 00 07 ff
+path: head.len
+at: 1.0
+reason: length
+
+vector: a wrong length, on purpose
+type: M
+way: encode
+bytes: 01 09 00 07 ff
+value: {"head": {"tag": 1, "len": 9, "kind": 7}, "data": "ff"}

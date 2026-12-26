@@ -1,0 +1,6 @@
+# a = 5, and 80: another part. b = 0x0102 with its low byte first, the top bit clear: 02 01.
+vector: two parts
+type: M
+way: both
+bytes: 85 02 01
+value: {"s": {"a": 5, "b": 258}}

@@ -1,0 +1,8 @@
+scenario "Adapter faults" {
+    topology { node Line: "uut"; mock Dev[1..2]: "dev.grl"; }
+    rule Go agenda "Init" { at 0ms then
+        chaos duplicate to Dev1 rate 1.0 for 2s;
+        expect delivery Line -> Dev1: "Tick" times 4 within 1s;
+    }
+    rule Cut { at 20ms then chaos disconnect Dev2 for 300ms; }
+}

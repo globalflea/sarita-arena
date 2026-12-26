@@ -1,0 +1,15 @@
+// Self-test case "action-overrun" (negative control): a shell action that outlasts its limit fails the
+// outer run with the hook kind, and its process group is ended.
+// expect: fail
+// detect: hook failed: shell action 'slow' failed: still running after 00:00:00.500 (stopped)
+scenario "Outer: a command over its limit" {
+    topology {
+        node Tester: "client";
+        node Inner: "uut";
+        mock Receiver: "../../mocks/receiver.grl";
+    }
+    rule Task agenda "Init" {
+        at 0ms then emit Tester -> Inner: "POST" path "/task" payload { "id": 7 } as task;
+    }
+    rule Slow { at 500ms then shell "sleep 5" timeout 500ms as slow; }
+}

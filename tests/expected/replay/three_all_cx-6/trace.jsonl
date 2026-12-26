@@ -1,0 +1,10 @@
+{"checksum":513606755,"eventType":"REQ","id":"00000000-0000-4000-8000-000000000001","payload":"REQ","sequenceID":1,"sourceNode":"A","timestamp":{"microseconds":0}}
+{"checksum":875041839,"eventType":"PACKET_BLOCKED","id":"00000000-0000-4000-8000-000000000002","payload":"to:B|REQ|partitioned or lost on link","sequenceID":2,"sourceNode":"A","timestamp":{"microseconds":0}}
+{"checksum":676660481,"eventType":"NOTE","id":"00000000-0000-4000-8000-000000000003","payload":"NOTE","sequenceID":3,"sourceNode":"A","timestamp":{"microseconds":0}}
+{"checksum":1235554915,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000004","payload":"{\"from\":\"A\",\"payload\":\"NOTE\",\"type\":\"NOTE\"}","sequenceID":4,"sourceNode":"B","timestamp":{"microseconds":5000}}
+{"checksum":2311590875,"eventType":"EXPECTATION_MET","id":"00000000-0000-4000-8000-000000000005","payload":"delivery A -> B: \"NOTE\" within 2s","sequenceID":5,"sourceNode":"Expect","timestamp":{"microseconds":5000}}
+{"checksum":863045001,"eventType":"REQ","id":"00000000-0000-4000-8000-000000000006","payload":"REQ","sequenceID":6,"sourceNode":"A","timestamp":{"microseconds":1000000}}
+{"checksum":1233916507,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000007","payload":"{\"from\":\"A\",\"payload\":\"REQ\",\"type\":\"REQ\"}","sequenceID":7,"sourceNode":"B","timestamp":{"microseconds":1005000}}
+{"checksum":856163679,"eventType":"ACK","id":"00000000-0000-4000-8000-000000000008","payload":"ACK","sequenceID":8,"sourceNode":"B","timestamp":{"microseconds":1005000}}
+{"checksum":2051347779,"eventType":"PACKET_BLOCKED","id":"00000000-0000-4000-8000-000000000009","payload":"to:A|ACK|partitioned or lost on link","sequenceID":9,"sourceNode":"B","timestamp":{"microseconds":1005000}}
+{"checksum":240330752,"eventType":"EXPECTATION_FAILED","id":"00000000-0000-4000-8000-00000000000A","payload":"B acknowledges A's request: matched 0 time(s), wanted at least 1 within the window","sequenceID":10,"sourceNode":"Expect","timestamp":{"microseconds":3000000}}

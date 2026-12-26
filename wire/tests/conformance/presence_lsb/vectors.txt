@@ -1,0 +1,12 @@
+# Slot 1 = 01, slot 7 = 40, "another follows" = 80. Slot 8 is the bottom bit of the second byte.
+vector: a second byte
+type: M
+way: both
+bytes: c1 01 01 02 03
+value: {"a": 1, "g": 2, "h": 3}
+
+vector: two bytes without that bit
+type: Plain
+way: both
+bytes: 01 81 01 02 03
+value: {"a": 1, "b": 2, "c": 3}

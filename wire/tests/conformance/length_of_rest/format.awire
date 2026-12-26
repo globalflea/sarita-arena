@@ -1,0 +1,9 @@
+// Everything after the length field to the end of the message, also when the field is in a struct at the start.
+
+protocol "length_of_rest" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+struct Head { tag: u8, len: u16 @length_of(rest) @endian(little), kind: u8 }
+message M { head: Head, data: bytes }

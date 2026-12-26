@@ -1,0 +1,26 @@
+// Self-test case "net-tls": "tls-both-ways" with the inner run's protocol end in the standalone net adapter, set up
+// by its TLS config keys: the inner panel serves HTTPS and requires a client certificate (`tlsCert`, `tlsKey`,
+// `tlsClientCa`, `tlsClientCertificate`), and the inner run reaches the outer mock over HTTPS with the test authority
+// trusted and its client certificate (`tlsCa`, `tlsCert`, `tlsKey`).
+// expect: pass
+scenario "Outer: TLS both ways through the net adapter" {
+    topology {
+        node Tester: "client";
+        node Inner: "uut";
+        mock Receiver: "../../mocks/receiver.grl";
+    }
+    rule Task agenda "Init" {
+        at 0ms then
+            emit Tester -> Inner: "POST" path "/task" payload { "id": 7 } as task;
+            expect response task within 1s { status == 200; body.accepted == 7; };
+            expect delivery Inner -> Receiver: POST "/api/report" where body.done == 7 times 1 within 2s;
+            expect delivery Inner -> Receiver: POST "/seen" where body.status == 201 && body.body.stored == true within 2s;
+    }
+    invariants {
+        always not (Event.Type == "MOCK_ERROR");
+        always not (Event.Type == "LIVE_ERROR");
+        eventually within 3s: (Event.Type == "CALLBACK_OK");
+        always not (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "FAILED");
+        eventually within 4s: (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "PASSED");
+    }
+}

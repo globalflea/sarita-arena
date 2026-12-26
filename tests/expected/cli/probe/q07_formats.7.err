@@ -1,0 +1,13 @@
+🏟️ Sarita Arena: Executing Scenario 'q07_formats.arena'
+==================================================================
+1. Resolving scenario & dependencies...
+   • Scenario Name:  Contract formats probe
+   • Nodes Defined:  1
+   • Links Active:   3
+   • Mocks Defined:  4
+   • Rules Compiled: 1
+2. Performing static semantic validation...
+   • Validation:     PASSED (Zero reference errors)
+3. Compiling virtual simulation plan...
+   • Mesh topology, barriers, and blackboard initialized.
+4. Executing scenario on SimulationClock (limit: 00:00:10.000)...

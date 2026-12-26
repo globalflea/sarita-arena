@@ -1,0 +1,49 @@
+// Probe p11: every kind of fault on mock traffic, with rates, so the oracle's draws are compared.
+scenario "Faults probe" {
+    topology {
+        node Hub: "client";
+        mock D: "mocks/echo.grl" [facts: "mocks/echo.json"];
+        mock E[1..2]: "mocks/echo.grl" [facts: "mocks/echo.json", tags: "line=1, area=A"];
+        link Hub <-> D [latency: 5ms, jitter: 2ms];
+        link Hub <-> E[*] [latency: 4ms, loss: 0.05];
+    }
+
+    rule Poll { every 20ms when Arena.Time <= 2200ms then
+        emit Hub -> D: "POLL" payload { "t": Arena.Time, "s": "text", "o": { "k": 1 } };
+        emit Hub -> E1: "POLL" payload { "t": Arena.Time };
+    }
+    rule Ask { every 50ms when Arena.Time <= 2200ms then
+        emit Hub -> D: "GET" path "/d" as d;
+        emit Hub -> E2: "GET" path "/e" as e;
+    }
+
+    rule F1 { at 105ms then chaos reorder to D window 30ms for 200ms; }
+    rule F2 { at 355ms then chaos corrupt from D rate 0.7 for 200ms; }
+    rule F3 { at 605ms then chaos status from D code 503 rate 0.5 for 150ms; }
+    rule F4 { at 805ms then chaos drop to D rate 0.4 for 150ms; }
+    rule F5 { at 1005ms then chaos duplicate to D rate 0.5 for 100ms; }
+    rule F6 { at 1155ms then chaos stall from D delay 30ms for 100ms; }
+    rule F7 { at 1305ms then chaos disconnect E[*] for 200ms; }
+    rule F8 { at 1355ms then chaos crash D restart after 100ms; }
+    rule F9 { at 1505ms then
+        chaos drop on Hub rate 0.3 for 100ms;
+        chaos latency on D delay 7ms for 100ms;
+    }
+    rule F10 { at 1655ms then chaos partition [Hub] from [E1] for 100ms; }
+    rule F11 { at 1705ms then
+        chaos fault tagged line: "1" code "JAM" for 100ms;
+        chaos fault E2 code "X" for 50ms;
+        chaos fault D code "Y" for 300ms;
+    }
+    rule F12 { at 1765ms then chaos heal all; }
+    rule F13 { at 1805ms then
+        chaos corrupt to E[*] rate 1 for 100ms;
+        chaos status from E[*] code 500 for 100ms;
+        chaos corrupt from E[*] rate 0.5 for 100ms;
+    }
+    rule F14 { at 1955ms then
+        chaos crash E1;
+        chaos disconnect D for 100ms;
+        chaos drop from E[*] rate 1 for 50ms;
+    }
+}

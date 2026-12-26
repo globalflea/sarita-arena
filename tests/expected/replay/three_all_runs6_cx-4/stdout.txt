@@ -1,0 +1,6 @@
+🔁 Replaying $OUT/replay-fixtures/three_all_runs6/cx-4.json: 'Planted retry bug, three messages', schedule 4, 3 logged choices
+   - lost: A -> B: "NOTE" at 00:00:00.000 (link)
+   fails at t=00:00:02.000: tests/fixtures/planted_retry_three_messages.arena:17:13: expectation failed: B gets the note: matched 0 time(s), wanted at least 1 within the window (expected delivery A -> B: "NOTE" within 2s; actual no matching delivery)
+   likelihood: 1.0e-02 per run
+   reproduced: 1 failure(s), first at t=00:00:02.000
+   trace: $OUT/replay/three_all_runs6_cx-4/trace.jsonl

@@ -1,0 +1,72 @@
+# a, two bytes, c: 4. What follows is d.
+vector: a later range
+type: M
+way: both
+bytes: 04 01 02 03 04 05 06
+value: {"a": 1, "b": "0203", "c": 4, "d": "0506"}
+
+# a and c alone are two bytes.
+fail: too short for its fixed fields
+type: M
+way: decode
+bytes: 01 01 02 03
+path: n
+at: 0.0
+reason: length
+
+# The range begins with the length itself: n and two bytes are 3. end is outside.
+vector: a range that includes the length itself
+type: Itself
+way: both
+bytes: 05 03 0a 0b 09
+value: {"tag": 5, "data": "0a0b", "end": 9}
+
+# 2 covers n and 0a; end is then 0b, and 09 is one byte too many.
+fail: that range too short
+type: Itself
+way: decode
+bytes: 05 02 0a 0b 09
+path:
+at: 4.0
+reason: trailing
+
+# 4 covers everything to the end of the message, so nothing is left for end.
+fail: that range too long
+type: Itself
+way: decode
+bytes: 05 04 0a 0b 09
+path: end
+at: 5.0
+reason: ran_out
+
+# n itself is one byte already.
+fail: that range shorter than the length itself
+type: Itself
+way: decode
+bytes: 05 00 09
+path: n
+at: 1.0
+reason: length
+
+# tag, n and two bytes: 4.
+vector: a range that begins before the length
+type: Before
+way: both
+bytes: 05 04 0a 0b
+value: {"tag": 5, "data": "0a0b"}
+
+fail: that one too short
+type: Before
+way: decode
+bytes: 05 03 0a 0b
+path: n
+at: 1.0
+reason: length
+
+fail: that one too long
+type: Before
+way: decode
+bytes: 05 05 0a 0b
+path: n
+at: 1.0
+reason: length

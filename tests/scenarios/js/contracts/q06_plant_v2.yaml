@@ -1,0 +1,20 @@
+# Probe q06: AsyncAPI 2.6 (publish: the plant receives; subscribe: it sends).
+asyncapi: 2.6.0
+info: { title: Plant v2, version: "1" }
+channels:
+  plant/{id}/cmd:
+    publish:
+      operationId: command
+      message: { $ref: "#/components/messages/Command" }
+  plant/{id}/evt:
+    subscribe:
+      message:
+        oneOf:
+          - { name: STATUS, payload: { type: object, required: [ok], properties: { ok: { type: boolean } } } }
+          - name: FAULT
+            payload: { type: object, required: [code], properties: { code: { type: integer, minimum: 1 } } }
+components:
+  messages:
+    Command:
+      name: Command
+      payload: { type: object, required: [op], properties: { op: { enum: [start, stop] } } }

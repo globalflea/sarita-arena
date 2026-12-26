@@ -1,0 +1,9 @@
+{"checksum":513606755,"eventType":"REQ","id":"00000000-0000-4000-8000-000000000001","payload":"REQ","sequenceID":1,"sourceNode":"A","timestamp":{"microseconds":0}}
+{"checksum":675677440,"eventType":"NOTE","id":"00000000-0000-4000-8000-000000000002","payload":"NOTE","sequenceID":2,"sourceNode":"A","timestamp":{"microseconds":0}}
+{"checksum":1185223806,"eventType":"PACKET_BLOCKED","id":"00000000-0000-4000-8000-000000000003","payload":"to:B|NOTE|partitioned or lost on link","sequenceID":3,"sourceNode":"A","timestamp":{"microseconds":0}}
+{"checksum":616501703,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000004","payload":"{\"from\":\"A\",\"payload\":\"REQ\",\"type\":\"REQ\"}","sequenceID":4,"sourceNode":"B","timestamp":{"microseconds":5000}}
+{"checksum":665322699,"eventType":"ACK","id":"00000000-0000-4000-8000-000000000005","payload":"ACK","sequenceID":5,"sourceNode":"B","timestamp":{"microseconds":5000}}
+{"checksum":769331651,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000006","payload":"{\"from\":\"B\",\"payload\":\"ACK\",\"type\":\"ACK\"}","sequenceID":6,"sourceNode":"A","timestamp":{"microseconds":10000}}
+{"checksum":4111799068,"eventType":"SHARE","id":"00000000-0000-4000-8000-000000000007","payload":"Coordinator: {\"acked\":true}","sequenceID":7,"sourceNode":"Coordinator","timestamp":{"microseconds":10000}}
+{"checksum":2160661412,"eventType":"EXPECTATION_MET","id":"00000000-0000-4000-8000-000000000008","payload":"delivery B -> A: \"ACK\" within 3s","sequenceID":8,"sourceNode":"Expect","timestamp":{"microseconds":10000}}
+{"checksum":1091052454,"eventType":"EXPECTATION_FAILED","id":"00000000-0000-4000-8000-000000000009","payload":"B gets the note: matched 0 time(s), wanted at least 1 within the window","sequenceID":9,"sourceNode":"Expect","timestamp":{"microseconds":2000000}}

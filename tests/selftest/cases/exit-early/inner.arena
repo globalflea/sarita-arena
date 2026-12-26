@@ -1,0 +1,11 @@
+// Self-test case "exit-early", inner run: a panel that answers tasks. This run ends after 1 s, before the outer run does;
+// it only answers.
+scenario "Inner: a panel that ends early" {
+    topology {
+        node Outer: "uut";
+        mock Panel: "../../mocks/answers.grl";
+    }
+    invariants {
+        always not (Event.Type == "MOCK_ERROR");
+    }
+}

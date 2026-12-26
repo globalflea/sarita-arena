@@ -1,0 +1,22 @@
+// Self-test case "described-udp": a unit under test that only sends, datagrams of a described
+// protocol. The unit is the test program reports-unit: four datagrams of two messages, the second of them garbage and
+// the third with two bytes too many; the description is Protocols/report-stream.
+// expect: pass
+scenario "Reports over a described protocol" {
+    topology {
+        node Device: "unit under test";
+    }
+    rule Hear "Every message that can be read, and what cannot" agenda "Init" {
+        at 0ms then
+            require delivery Device -> *: "Block" times 6 within 3s;
+            require delivery Device -> *: "Block" where body.category == 4 && body.records[0].position.lat == 45.0 && body.records[0].status.kind == "active" times 2 within 3s;
+            require delivery Device -> *: "MALFORMED" where body.field == "length" && body.bytes == "deadbeef" times 1 within 3s;
+            require delivery Device -> *: "MALFORMED" where body.bytes == "0700" times 1 within 3s;
+            require delivery Device -> *: "MALFORMED" times 2 within 3s;
+            require delivery Device -> *: "UUT_LISTEN" where body.listen.transport == "udp" times 1 within 3s;
+    }
+    invariants {
+        // What the unit sent says where it came from.
+        always (Event.Type != "DELIVERED" || Event.Delivery.type != "Block" || Event.Delivery.origin.address == "127.0.0.1");
+    }
+}

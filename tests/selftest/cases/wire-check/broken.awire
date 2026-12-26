@@ -1,0 +1,4 @@
+// Self-test case "wire-check": two mistakes, an unknown type and a width out of range.
+protocol "points" { endian: big; bits: msb_first; transport: udp; message: Points; }
+message Points { count: u8 @count_of(items), items: [Piont] }
+struct Point { x: i16, y: i65 }

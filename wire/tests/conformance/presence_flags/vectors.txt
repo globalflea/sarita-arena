@@ -1,0 +1,12 @@
+# 1000 0001.
+vector: both
+type: M
+way: both
+bytes: 01 02 81
+value: {"data": "0102", "first": {}, "last": {}}
+
+vector: neither
+type: M
+way: both
+bytes: 00
+value: {"data": ""}

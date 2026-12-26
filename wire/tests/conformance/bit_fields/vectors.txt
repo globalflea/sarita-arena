@@ -1,0 +1,50 @@
+# a = 19 = 10011. b = -700 in 11 bits: 2048 - 700 = 1348 = 1024 + 256 + 64 + 4 = 10101000100. c = 1. d = 5 = 0000101.
+# e = 1. f = -3 = 101. The spare is 0000. In the order written, cut into eights:
+#   10011 101|01000100|1 0000101|1 101 0000  =  9d 44 85 d0
+vector: mixed widths
+type: M
+way: both
+bytes: 9d 44 85 d0
+value: {"a": 19, "b": -700, "c": 1, "d": 5, "e": true, "f": -3}
+
+# Every field at its lowest: b = -1024 = 10000000000, f = -4 = 100.
+#   00000 100|00000000|0 0000000|0 100 0000  =  04 00 00 40
+vector: the lowest values
+type: M
+way: both
+bytes: 04 00 00 40
+value: {"a": 0, "b": -1024, "c": 0, "d": 0, "e": false, "f": -4}
+
+# After two bytes comes c, one bit.
+fail: cut after the second byte
+type: M
+way: decode
+bytes: 9d 44
+path: c
+at: 2.0
+reason: ran_out
+
+# b starts at bit 5 of byte 0 and needs 11 bits.
+fail: cut inside a field
+type: M
+way: decode
+bytes: 9d
+path: b
+at: 0.5
+reason: ran_out
+
+fail: one byte too many
+type: M
+way: decode
+bytes: 9d 44 85 d0 00
+path:
+at: 4.0
+reason: trailing
+
+# i11 ends at 1023.
+fail: a value that does not fit
+type: M
+way: encode
+value: {"a": 0, "b": 1024, "c": 0, "d": 0, "e": false, "f": 0}
+path: b
+reason: does_not_fit

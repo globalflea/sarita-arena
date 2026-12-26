@@ -1,0 +1,16 @@
+// Self-test case "held-answered" (negative control): the outer scenario of "held-closed", but the inner panel
+// answers the task. The outer check for the closed connection (599) must fail.
+// expect: fail
+// detect: status == 599
+scenario "Outer: a task left unanswered is closed at the inner run's end" {
+    topology { node Tester: "client"; node Inner: "uut"; }
+    rule Task agenda "Init" {
+        at 0ms then
+            emit Tester -> Inner: "POST" path "/task" payload { "id": 7 } as task;
+            expect response task within 3s { status == 599; };
+    }
+    invariants {
+        always not (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "FAILED");
+        eventually within 4s: (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "PASSED");
+    }
+}

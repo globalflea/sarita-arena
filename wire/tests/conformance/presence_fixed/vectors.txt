@@ -1,0 +1,50 @@
+# Slots count from the most significant bit: 1 and 3 are 1010 0000 = a0.
+vector: one byte
+type: M
+way: both
+bytes: a0 01 00 02
+value: {"a": 1, "b": 2}
+
+# 1010 0001.
+vector: all of them, in the order of the slots
+type: M
+way: both
+bytes: a1 01 00 02 03
+value: {"a": 1, "b": 2, "c": 3}
+
+vector: none
+type: M
+way: both
+bytes: 00
+value: {}
+
+# Slot 2 is 0100 0000, the bit 1 of byte 0.
+fail: a slot that the description lacks
+type: M
+way: decode
+bytes: 40 01
+path:
+at: 0.1
+reason: out_of_range
+
+fail: a field that is announced but not there
+type: M
+way: decode
+bytes: a0 01 00
+path: b
+at: 2.0
+reason: ran_out
+
+# Slots 1 and 5 are 10001; the first field follows at once, across the bytes: 10001 000|00111 000|01001 101.
+vector: five bits
+type: Five
+way: both
+bytes: 88 38 4d
+value: {"a": 7, "b": 9, "x": 5}
+
+# Slot 9 is the top bit of the second byte, slot 16 its bottom bit.
+vector: two bytes
+type: Two
+way: both
+bytes: 00 81 05 06
+value: {"b": 5, "c": 6}

@@ -1,0 +1,7 @@
+Body breaks its schema:
+  PUT /things request: (body) must have required property 'note'
+  PUT /things request: /count must be <= 16
+  PUT /things request: /flag must be boolean
+  PUT /things request: /when must match format "date-time"
+✓ PUT /things ×2
+❌ traffic the contract does not describe

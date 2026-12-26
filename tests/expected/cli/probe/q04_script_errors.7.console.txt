@@ -1,0 +1,50 @@
+🏟️ Sarita Arena: Executing Scenario 'q04_script_errors.arena'
+==================================================================
+1. Resolving scenario & dependencies...
+   • Scenario Name:  Script errors probe
+   • Nodes Defined:  1
+   • Links Active:   1
+   • Mocks Defined:  6
+   • Rules Compiled: 1
+2. Performing static semantic validation...
+   • Validation:     PASSED (Zero reference errors)
+3. Compiling virtual simulation plan...
+   • Mesh topology, barriers, and blackboard initialized.
+4. Executing scenario on SimulationClock (limit: 00:00:10.000)...
+
+==================================================================
+📊 SCENARIO EXECUTION REPORT
+==================================================================
+   • Status:                 FAILED ❌
+   • Scenario Name:          Script errors probe
+   • Active Scene:           Init
+   • Events Processed:       18
+   • Barriers Satisfied:     true
+   • Runtime Errors:          9
+     - ⚠️ 00:00:00.000: mock Syntax: script q04_syntax.mjs: SyntaxError: Unexpected end of input (at $ROOT/tests/scenarios/js/mocks/q04_syntax.mjs:3:1)
+     - ⚠️ 00:00:00.000: mock Throws: script q04_throws.mjs: TypeError: not today (at <anonymous> ($ROOT/tests/scenarios/js/mocks/q04_throws.mjs:2:11))
+     - ⚠️ 00:00:00.000: mock Missing: script q04_missing.mjs: Error: cannot load module $ROOT/tests/scenarios/js/mocks/q04_nowhere.mjs: The file “q04_nowhere.mjs” couldn’t be opened because there is no such file.
+     - ⚠️ 00:00:00.000: mock Target: defineMachine: A → GET /x: target 'Nowhere' is not in 'states'
+     - ⚠️ 00:00:00.000: mock NotMachine: q04_ok.mjs must export defineMachine(…) to be a mock's rules; a module with functions and handlers goes in [script: …] next to a .grl file
+     - ⚠️ 00:00:00.011: Run: InternalError: interrupted (at Spin ($ROOT/tests/scenarios/js/mocks/q04_ok.mjs:5:1))
+     - ⚠️ 00:00:00.011: Run: RangeError: Maximum call stack size exceeded (at go ($ROOT/tests/scenarios/js/mocks/q04_ok.mjs:6:45))
+     - ⚠️ 00:00:00.011: Run: InternalError: out of memory (at Greedy ($ROOT/tests/scenarios/js/mocks/q04_ok.mjs:7:75))
+     - ⚠️ 00:00:00.011: Run: the script's result is not JSON: invalid JSON at line 1, column 1: expected value at line 1 column 1
+   • Barrier Failures:        0
+   • Assertion Failures:      0
+   • Invariant Violations:    0
+==================================================================
+$ROOT/tests/scenarios/js/q04_script_errors.arena:7:9: runtime failed: mock Syntax: script q04_syntax.mjs: SyntaxError: Unexpected end of input (at $ROOT/tests/scenarios/js/mocks/q04_syntax.mjs:3:1)
+$ROOT/tests/scenarios/js/q04_script_errors.arena:8:9: runtime failed: mock Throws: script q04_throws.mjs: TypeError: not today (at <anonymous> ($ROOT/tests/scenarios/js/mocks/q04_throws.mjs:2:11))
+$ROOT/tests/scenarios/js/q04_script_errors.arena:9:9: runtime failed: mock Missing: script q04_missing.mjs: Error: cannot load module $ROOT/tests/scenarios/js/mocks/q04_nowhere.mjs: The file “q04_nowhere.mjs” couldn’t be opened because there is no such file.
+$ROOT/tests/scenarios/js/q04_script_errors.arena:10:9: runtime failed: mock Target: defineMachine: A → GET /x: target 'Nowhere' is not in 'states'
+$ROOT/tests/scenarios/js/q04_script_errors.arena:11:9: runtime failed: mock NotMachine: q04_ok.mjs must export defineMachine(…) to be a mock's rules; a module with functions and handlers goes in [script: …] next to a .grl file
+$ROOT/tests/scenarios/js/q04_script_errors.arena:12:9: runtime failed: Run: InternalError: interrupted (at Spin ($ROOT/tests/scenarios/js/mocks/q04_ok.mjs:5:1))
+$ROOT/tests/scenarios/js/q04_script_errors.arena:12:9: runtime failed: Run: RangeError: Maximum call stack size exceeded (at go ($ROOT/tests/scenarios/js/mocks/q04_ok.mjs:6:45))
+$ROOT/tests/scenarios/js/q04_script_errors.arena:12:9: runtime failed: Run: InternalError: out of memory (at Greedy ($ROOT/tests/scenarios/js/mocks/q04_ok.mjs:7:75))
+$ROOT/tests/scenarios/js/q04_script_errors.arena:12:9: runtime failed: Run: the script's result is not JSON: invalid JSON at line 1, column 1: expected value at line 1 column 1
+
+Coverage
+  Run: rules 1/5 fired · never: Deep, Greedy, Odd, Spin
+    states: Idle ×1
+Rerun: sarita-arena-runner run tests/scenarios/js/q04_script_errors.arena --seed 7

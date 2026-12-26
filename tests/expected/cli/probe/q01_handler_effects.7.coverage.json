@@ -1,0 +1,27 @@
+{
+  "mocks" : {
+    "H" : {
+      "ruleSources" : {
+
+      },
+      "rules" : {
+        "All" : 2,
+        "Bad" : 1,
+        "Boom" : 0,
+        "Compute" : 1,
+        "NoName" : 0,
+        "Nobody" : 0,
+        "Start" : 1,
+        "Tickle" : 1,
+        "Timer" : 2
+      },
+      "states" : {
+        "Idle" : 1
+      },
+      "transitions" : {
+
+      },
+      "unhandled" : 4
+    }
+  }
+}

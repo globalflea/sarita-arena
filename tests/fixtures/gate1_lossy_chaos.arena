@@ -1,0 +1,26 @@
+// Made-up messages: lossy links with jitter and an active chaos drop, so both drop decisions
+// in route() draw. Its 30 s trace with seed 42 was recorded with the code before ChoiceOracle (FNV-1a in the test).
+scenario "Gate1 lossy" {
+    topology {
+        node A: "a";
+        node B: "b";
+        node C: "c";
+        link A <-> B [latency: 5ms, jitter: 2ms, dropRate: 0.3];
+        link B <-> C [latency: 3ms, dropRate: 0.5];
+        link A <-> C [latency: 4ms, jitter: 1ms];
+    }
+    rule Tick "A pings" {
+        every 20ms then
+            emit A -> B: "PING";
+            emit A -> C: "PING";
+            emit C -> B: "PING";
+    }
+    rule Pong "B answers" {
+        when Event.Type == "PING" then
+            emit B -> A: "PONG";
+    }
+    rule Chaos "drop at B" agenda "Init" {
+        at 300ms then
+            chaos drop on B rate 0.4 for 400ms;
+    }
+}

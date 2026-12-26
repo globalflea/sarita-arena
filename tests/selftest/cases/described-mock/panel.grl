@@ -1,0 +1,17 @@
+// A panel with 100 registers, of which register n holds 10 * n.
+rule Read "two registers there are" salience 10 {
+    when event.type == "ReadHoldingRequest" && event.data.body.address < 100
+    then
+        local first = event.data.body.address * 10;
+        Send(event.source, "ReadHoldingResponse",
+             { "header": { "unit": event.data.header.unit }, "body": { "values": [first, first + 10] } });
+        Complete();
+}
+rule Refuse "a register there is not" salience 10 {
+    when event.type == "ReadHoldingRequest" && event.data.body.address >= 100
+    then
+        Send(event.source, "Refusal",
+             { "header": { "unit": event.data.header.unit }, "function": event.data.function + 128,
+               "body": { "code": "illegal_address" } });
+        Complete();
+}

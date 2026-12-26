@@ -1,0 +1,14 @@
+🔎 Exploring 'Planted retry bug, three messages': seed 42, runs of 00:00:05.000
+   natural run: passes, 3 message choice points
+❌ 3 failing schedules after 6 runs, 2 minimal sets of changed messages:
+   set 1: 1 message, schedules 2, 4
+     - lost: A -> B: NOTE @ 00:00:00.000
+     fails at t=00:00:02.000: tests/fixtures/planted_retry_three_messages.arena:17:13: expectation failed: B gets the note: matched 0 time(s), wanted at least 1 within the window (expected delivery A -> B: "NOTE" within 2s; actual no matching delivery)
+     likelihood: 1.0e-02 per run
+   set 2: 2 messages, schedule 5
+     - lost: A -> B: REQ @ 00:00:00.000
+     - lost: A -> B: REQ @ 00:00:01.000
+     fails at t=00:00:03.000: tests/fixtures/planted_retry_three_messages.arena:16:13: expectation failed: B acknowledges A's request: matched 0 time(s), wanted at least 1 within the window (expected delivery B -> A: "ACK" within 3s; actual no matching delivery)
+     likelihood: 1.0e-04 per run
+⚠️ not complete: every schedule with ≤ 2 deviations at choice indices < 500, not complete: maxRuns 6 reached; the list covers only the schedules run
+   saved: 3 files, cx-<schedule>.json (sarita-arena-runner replay $OUT/cli/explore/three_all_runs6/cx-2.json)

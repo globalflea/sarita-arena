@@ -1,0 +1,4 @@
+// Probe: a service that exits before it is ready.
+environment "exits-early" {
+    uut Probe { protocol: "http"; url: "http://127.0.0.1:3952"; start: "sh -c 'echo cannot bind port; exit 3'"; ready: "GET /health"; readyTimeout: 5s; }
+}

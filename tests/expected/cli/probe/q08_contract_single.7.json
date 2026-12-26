@@ -1,0 +1,241 @@
+{
+  "activeScene" : "Init",
+  "allBarriersSatisfied" : true,
+  "assertionFailures" : [
+
+  ],
+  "barrierFailures" : [
+
+  ],
+  "failures" : [
+    {
+      "frames" : [
+        12,
+        13
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items request: (body) must NOT have additional properties",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena:6:9: contract failed: Shop: POST \/items request: (body) must NOT have additional properties",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        12,
+        14
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items request: \/name must NOT have fewer than 1 characters",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena:6:9: contract failed: Shop: POST \/items request: \/name must NOT have fewer than 1 characters",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        12,
+        15
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items request: \/price must be > 0",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena:6:9: contract failed: Shop: POST \/items request: \/price must be > 0",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        27,
+        28
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena",
+        "line" : 6
+      },
+      "message" : "Shop: DELETE \/items\/1 is not in its contract (Shop)",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena:6:9: contract failed: Shop: DELETE \/items\/1 is not in its contract (Shop)",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        30,
+        31
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena",
+        "line" : 6
+      },
+      "message" : "Shop: GET \/stock is not in its contract (Shop)",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena:6:9: contract failed: Shop: GET \/stock is not in its contract (Shop)",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        44,
+        45
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items response 201: \/name must NOT have fewer than 1 characters",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena:6:9: contract failed: Shop: POST \/items response 201: \/name must NOT have fewer than 1 characters",
+      "timeMicros" : 14000
+    },
+    {
+      "frames" : [
+        44,
+        46
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items response 201: \/price must be > 0",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena:6:9: contract failed: Shop: POST \/items response 201: \/price must be > 0",
+      "timeMicros" : 14000
+    },
+    {
+      "frames" : [
+        47,
+        48
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items response 201: \/id must match pattern \"^I-[0-9]+$\"",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena:6:9: contract failed: Shop: POST \/items response 201: \/id must match pattern \"^I-[0-9]+$\"",
+      "timeMicros" : 14000
+    },
+    {
+      "frames" : [
+        47,
+        49
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items response 201: \/name must NOT have fewer than 1 characters",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena:6:9: contract failed: Shop: POST \/items response 201: \/name must NOT have fewer than 1 characters",
+      "timeMicros" : 14000
+    },
+    {
+      "frames" : [
+        47,
+        50
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items response 201: \/price must be > 0",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena:6:9: contract failed: Shop: POST \/items response 201: \/price must be > 0",
+      "timeMicros" : 14000
+    },
+    {
+      "frames" : [
+        52,
+        53
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena",
+        "line" : 6
+      },
+      "message" : "Shop: GET \/items\/1?full=yes response 200: \/tags must NOT have more than 3 items",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena:6:9: contract failed: Shop: GET \/items\/1?full=yes response 200: \/tags must NOT have more than 3 items",
+      "timeMicros" : 14000
+    },
+    {
+      "frames" : [
+        55,
+        56
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena",
+        "line" : 6
+      },
+      "message" : "Shop: GET \/items\/9 response 404: (body) must have required property 'error'",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q08_contract_single.arena:6:9: contract failed: Shop: GET \/items\/9 response 404: (body) must have required property 'error'",
+      "timeMicros" : 14000
+    }
+  ],
+  "interrupted" : false,
+  "pendingChecks" : [
+
+  ],
+  "runtimeErrors" : [
+
+  ],
+  "scenario" : "Contract probe",
+  "status" : "FAILED",
+  "totalEvents" : 38,
+  "violations" : [
+
+  ]
+}

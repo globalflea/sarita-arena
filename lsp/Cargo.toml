@@ -1,0 +1,24 @@
+[package]
+name = "sarita-arena-lsp"
+version = "0.1.0"
+edition = "2024"
+authors = ["globalflea <globalflea@users.noreply.github.com>"]
+description = "Language Server Protocol (LSP) server for Sarita Arena (.arena and .grl files)"
+license = "Apache-2.0"
+publish = false
+repository = "https://github.com/globalflea/sarita-arena"
+
+[lib]
+name = "sarita_arena_lsp"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sarita-arena-lsp"
+path = "src/main.rs"
+
+[dependencies]
+sarita-arena = { path = ".." }
+sarita-stream = { git = "https://github.com/globalflea/sarita-stream", tag = "v0.1.0", default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"

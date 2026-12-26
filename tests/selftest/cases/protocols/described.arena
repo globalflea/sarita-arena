@@ -1,0 +1,5 @@
+// Self-test case "protocols": names a description for a mock with TLS, which no run can use yet.
+environment "described" {
+    adapter Link { start: "a-program"; }
+    mock Receiver { listen: "127.0.0.1:0"; protocol: "points"; tls { cert: "a.pem"; key: "b.pem"; } }
+}

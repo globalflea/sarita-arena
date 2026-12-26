@@ -1,0 +1,8 @@
+// Self-test case "held-closed", inner run: a panel that leaves tasks unanswered; it checks it got one.
+scenario "Inner: a panel that leaves tasks unanswered" {
+    topology { node Outer: "uut"; mock Panel: "../../mocks/holder.grl"; }
+    invariants {
+        always not (Event.Type == "MOCK_ERROR");
+        eventually within 2s: (Event.Type == "NO_ANSWER");
+    }
+}

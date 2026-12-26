@@ -1,0 +1,9 @@
+// Texts.
+
+protocol "texts" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+encoding Six { 1..=26 => 'A'..='Z', 32 => ' ', 48..=57 => '0'..='9' }
+message M { a: text(2), s: text(2, Six), n: u4, u: text(3, utf8) }

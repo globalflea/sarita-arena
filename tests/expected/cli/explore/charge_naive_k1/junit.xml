@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Sarita Arena" tests="1" failures="1">
+  <testsuite name="Sarita Arena" tests="1" failures="1">
+    <testcase classname="Examples/CheckoutExample/Scenarios/explore_charge_retry_naive.arena" name="Checkout_ChargeRetry_Naive">
+      <failure message="$ROOT/Examples/CheckoutExample/Scenarios/explore_charge_retry_naive.arena:33:9: invariant failed: ❌ [FAILED] Rule &apos;always not ((Event.Type == &quot;DOUBLE_CHARGE&quot;));&apos; at 00:00:02.040 (frame #10): Invariant &apos;not ((Event.Type == &quot;DOUBLE_CHARGE&quot;))&apos; failed at frame 10 (DOUBLE_CHARGE) (expected always not ((Event.Type == &quot;DOUBLE_CHARGE&quot;));; actual frame #11 Payments DOUBLE_CHARGE {&quot;charges&quot;:2,&quot;order&quot;:&quot;O-1&quot;})" type="invariant">$ROOT/Examples/CheckoutExample/Scenarios/explore_charge_retry_naive.arena:33:9: invariant failed: ❌ [FAILED] Rule &apos;always not ((Event.Type == &quot;DOUBLE_CHARGE&quot;));&apos; at 00:00:02.040 (frame #10): Invariant &apos;not ((Event.Type == &quot;DOUBLE_CHARGE&quot;))&apos; failed at frame 10 (DOUBLE_CHARGE) (expected always not ((Event.Type == &quot;DOUBLE_CHARGE&quot;));; actual frame #11 Payments DOUBLE_CHARGE {&quot;charges&quot;:2,&quot;order&quot;:&quot;O-1&quot;})</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

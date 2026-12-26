@@ -1,0 +1,60 @@
+/* Copyright (c) 2026 the Sarita project authors */
+/* Base styles: the page, links, buttons, focus, and the monospace class for anything that comes from a trace. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+}
+a {
+  color: var(--accent);
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.mono {
+  font-family: var(--font-mono);
+}
+.muted {
+  color: var(--muted);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* A bordered button of the usual height. */
+.control {
+  flex: none;
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+.control:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.control[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--selected-ground);
+}

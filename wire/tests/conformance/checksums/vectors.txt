@@ -1,0 +1,59 @@
+# "123456789" is 31 32 … 39. The five CRCs are the published check values of their algorithms: 4b37 (here with its low
+# byte first), 29b1, 31c3, cbf43926, e3069283.
+vector: crc16_modbus
+type: Modbus
+way: both
+bytes: 31 32 33 34 35 36 37 38 39 37 4b
+value: {"d": "313233343536373839"}
+
+vector: crc16_ccitt_false
+type: Ccitt
+way: both
+bytes: 31 32 33 34 35 36 37 38 39 29 b1
+value: {"d": "313233343536373839"}
+
+vector: crc16_xmodem
+type: Xmodem
+way: both
+bytes: 31 32 33 34 35 36 37 38 39 31 c3
+value: {"d": "313233343536373839"}
+
+vector: crc32
+type: Crc32
+way: both
+bytes: 31 32 33 34 35 36 37 38 39 cb f4 39 26
+value: {"d": "313233343536373839"}
+
+vector: crc32c
+type: Crc32c
+way: both
+bytes: 31 32 33 34 35 36 37 38 39 e3 06 92 83
+value: {"d": "313233343536373839"}
+
+# ff + 02 = 101, of which the low byte is 01.
+vector: sum8 wraps
+type: Sum
+way: both
+bytes: ff 02 01
+value: {"d": "ff02"}
+
+# 0f ^ 01 ^ 81 = 0e ^ 81 = 8f, before what it covers.
+vector: xor8 in front
+type: Xor
+way: both
+bytes: 8f 0f 01 81
+value: {"a": 15, "b": "0181"}
+
+fail: a wrong one, at its own field
+type: Sum
+way: decode
+bytes: ff 02 02
+path: c
+at: 2.0
+reason: checksum
+
+vector: a wrong one, on purpose
+type: Sum
+way: encode
+bytes: ff 02 07
+value: {"d": "ff02", "c": 7}

@@ -1,0 +1,26 @@
+# Each field begins where the one before ends, counted from the bottom, so the message is the number
+#   a + b * 2^5 + c * 2^16 + d * 2^17 + e * 2^24 + f * 2^25, its lowest byte first.
+# a = 19 = 0x13; b = 1348 (see bit_fields), 1348 * 32 = 43136 = 0xa880; together 0xa893: bytes 93 a8.
+# c + d * 2 = 1 + 10 = 0x0b. e + f * 2 = 1 + 5 * 2 = 0x0b.
+vector: mixed widths
+type: M
+way: both
+bytes: 93 a8 0b 0b
+value: {"a": 19, "b": -700, "c": 1, "d": 5, "e": true, "f": -3}
+
+# The top four bits of the last byte are the spare: 1 of them is set, the lowest.
+vector: a spare is the top of the byte
+type: M
+way: decode
+bytes: 93 a8 0b 1b
+value: {"a": 19, "b": -700, "c": 1, "d": 5, "e": true, "f": -3}
+note: `_`: byte 3, bit 4: a spare is not zero: 1
+
+# b starts at the sixth bit from the bottom: bit 5 in the order written.
+fail: cut inside a field
+type: M
+way: decode
+bytes: 93
+path: b
+at: 0.5
+reason: ran_out

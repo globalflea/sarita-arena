@@ -1,0 +1,24 @@
+// Probe q07: Swagger 2.0 (JSON, a body parameter by $ref, a self-referencing definition), OpenAPI 3.0
+// (nullable, formats, a vendor JSON media type, a YAML 1.1 hexadecimal), a contract whose schemas cannot be
+// compiled, and one that does not parse.
+scenario "Contract formats probe" {
+    topology {
+        node C: "client";
+        mock Jobs: "mocks/q07.grl" [contract: "contracts/q07_swagger.json"];
+        mock Things: "mocks/q07.grl" [contract: "contracts/q07_openapi30.yaml"];
+        mock Unusable: "mocks/q07.grl" [contract: "contracts/q07_unusable.yaml"];
+        mock Broken: "mocks/q07.grl" [contract: "contracts/q07_broken.yaml"];
+        link C <-> Jobs [latency: 1ms];
+        link C <-> Things [latency: 1ms];
+        link C <-> Unusable [latency: 1ms];
+    }
+
+    rule Go {
+        at 10ms then
+            emit C -> Jobs: "POST" path "/jobs?x=1" payload { "name": "a", "parent": { "name": 1 } };
+            emit C -> Jobs: "GET" path "/jobs/4";
+            emit C -> Things: "PUT" path "/things" payload { "note": null, "when": "2026-11-14T10:00:00Z", "count": 3 };
+            emit C -> Things: "PUT" path "/things" payload { "when": "yesterday", "count": 17, "flag": "yes" };
+            emit C -> Unusable: "POST" path "/x" payload { "a": 1 };
+    }
+}

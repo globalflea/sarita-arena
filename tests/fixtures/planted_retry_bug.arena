@@ -1,0 +1,30 @@
+// A made-up protocol with generic names: A asks B once and retries once after 1 s if no ACK came.
+// The run fails only when the request and the retry are both lost: two losses, likelihood 1e-4 at loss 0.01.
+scenario "Planted retry bug" {
+    topology {
+        node A: "client";
+        node B: "server";
+        link A <-> B [latency: 5ms, loss: 0.01];
+    }
+
+    rule Request "A sends REQ and waits for the ACK" agenda "Init" {
+        at 0ms then
+            emit A -> B: "REQ";
+            expect delivery B -> A: "ACK" within 3s else fail "B acknowledges A's request";
+    }
+
+    rule Answer "B acknowledges every REQ" {
+        when Event.Type == "REQ" then
+            emit B -> A: "ACK";
+    }
+
+    rule Acked "A notes the ACK" {
+        when Event.Type == "ACK" then
+            share { "acked": true } to [Coordinator];
+    }
+
+    rule Retry "A retries once after 1 s without an ACK" {
+        at 1s when Shared["Coordinator"].acked != true then
+            emit A -> B: "REQ";
+    }
+}

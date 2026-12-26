@@ -1,0 +1,44 @@
+# two = 0x123, 0xabc = 12 3a bc. n = 2 items. The tail takes what is left, two bytes each.
+vector: a fixed one, a counted one, and one to the end
+type: M
+way: both
+bytes: 12 3a bc  02  01 02  03 04  00 01  02 01
+value: {"two": [291, 2748], "items": [{"x": 1, "y": 2}, {"x": 3, "y": 4}], "tail": [1, 513]}
+
+vector: none
+type: M
+way: both
+bytes: 00 00 00 00
+value: {"two": [0, 0], "items": [], "tail": []}
+
+# Three items need six bytes; the third has one. The count is what is wrong.
+fail: more counted than there are
+type: M
+way: decode
+bytes: 00 00 00  03  01 02  03 04  05
+path: n
+at: 3.0
+reason: count
+
+# A tail of 3 bytes: tail[1] has 8 bits of 16.
+fail: a last element cut
+type: M
+way: decode
+bytes: 00 00 00  00  00 01  02
+path: tail[1]
+at: 6.0
+reason: ran_out
+
+fail: not as many as the type has
+type: M
+way: encode
+value: {"two": [1], "items": [], "tail": []}
+path: two
+reason: wrong_size
+
+# The count is written as given; four bytes follow.
+vector: a wrong count, on purpose
+type: M
+way: encode
+bytes: 00 00 00  09  01 02
+value: {"two": [0, 0], "n": 9, "items": [{"x": 1, "y": 2}], "tail": []}

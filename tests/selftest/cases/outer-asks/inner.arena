@@ -1,0 +1,13 @@
+// Self-test case "outer-asks", inner run: its panel takes the outer mock's request and answers 201 when it is as
+// written (method, path, headers, body), 400 otherwise.
+scenario "Inner: a panel that is asked" {
+    topology {
+        node Outer: "uut";
+        mock Panel: "../../mocks/panel.grl";
+    }
+    invariants {
+        always not (Event.Type == "MOCK_ERROR");
+        always not (Event.Type == "REPORT_BAD");
+        eventually within 2s: (Event.Type == "REPORT_OK");
+    }
+}

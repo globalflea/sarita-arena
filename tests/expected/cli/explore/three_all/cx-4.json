@@ -1,0 +1,81 @@
+{
+  "changedMessages" : [
+    {
+      "cause" : "link",
+      "dropped" : true,
+      "eventType" : "NOTE",
+      "index" : 1,
+      "source" : "A",
+      "target" : "B",
+      "time" : {
+        "microseconds" : 0
+      }
+    }
+  ],
+  "counterexample" : {
+    "choiceIndex" : 3,
+    "deviations" : [
+      {
+        "index" : 1,
+        "natural" : 0,
+        "outcome" : 1,
+        "point" : {
+          "arity" : 2,
+          "kind" : "meshDrop",
+          "site" : "A->B"
+        },
+        "probability" : 0.01
+      }
+    ],
+    "explanation" : "$ROOT\/tests\/fixtures\/planted_retry_three_messages.arena:17:13: expectation failed: B gets the note: matched 0 time(s), wanted at least 1 within the window (expected delivery A -> B: \"NOTE\" within 2s; actual no matching delivery)",
+    "index" : 0,
+    "likelihood" : 0.01,
+    "log" : {
+      "entries" : [
+        {
+          "outcome" : 0,
+          "point" : {
+            "arity" : 2,
+            "kind" : "meshDrop",
+            "site" : "A->B"
+          }
+        },
+        {
+          "outcome" : 1,
+          "point" : {
+            "arity" : 2,
+            "kind" : "meshDrop",
+            "site" : "A->B"
+          }
+        },
+        {
+          "outcome" : 0,
+          "point" : {
+            "arity" : 2,
+            "kind" : "meshDrop",
+            "site" : "B->A"
+          }
+        }
+      ],
+      "initialState" : {
+        "s0" : 13679457532755275413,
+        "s1" : 2949826092126892291,
+        "s2" : 5139283748462763858,
+        "s3" : 6349198060258255764
+      },
+      "seed" : 42,
+      "version" : 1
+    },
+    "property" : "expectation $ROOT\/tests\/fixtures\/planted_retry_three_messages.arena:17:13: B gets the note: matched 0 time(s), wanted at least 1 within the window",
+    "scenario" : "Planted retry bug, three messages",
+    "schedule" : 4,
+    "seed" : 42,
+    "time" : {
+      "microseconds" : 2000000
+    }
+  },
+  "maxDurationMicros" : 5000000,
+  "scenarioFile" : "$ROOT\/tests\/fixtures\/planted_retry_three_messages.arena",
+  "seed" : 42,
+  "version" : 1
+}

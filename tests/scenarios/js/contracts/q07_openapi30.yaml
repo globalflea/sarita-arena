@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info:
+  title: Nullable things
+  version: '1'
+paths:
+  /things:
+    put:
+      requestBody:
+        content:
+          application/vnd.thing+json:
+            schema:
+              type: object
+              properties:
+                note: { type: string, nullable: true }
+                when: { type: string, format: date-time }
+                count: { type: integer, format: int32, maximum: 0x10 }
+                flag: { type: boolean }
+              required: [note]
+      responses:
+        '200': { description: ok }

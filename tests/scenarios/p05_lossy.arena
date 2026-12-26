@@ -1,0 +1,17 @@
+// Lossy, jittery links: the trace depends on the random stream (drop decisions, then Gaussian jitter).
+scenario "Probe: lossy" {
+    topology {
+        node A: "a";
+        node B: "b";
+        node C: "c";
+        link A <-> B [latency: 20ms, jitter: 5ms, loss: 0.3];
+        mesh [A, C] [latency: 7ms, jitter: 2ms];
+        link B <-> C [latency: 1ms, loss: 1.0];
+    }
+    rule Send { every 10ms when Arena.Time <= 500ms then
+        emit A -> B: "DATA" payload { "t": Arena.Time };
+        emit A -> C: "DATA";
+        emit B -> C: "LOST";
+        expect delivery A -> B: "DATA" within 25ms;
+    }
+}

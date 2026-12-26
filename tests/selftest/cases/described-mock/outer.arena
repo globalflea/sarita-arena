@@ -1,0 +1,28 @@
+// Self-test case "described-mock": Arena as the server of a described protocol. The unit is
+// the test program registers-unit as a client: each `--ask` is one connection, one request (in two parts) and the
+// answer printed as JSON. The description is Protocols/modbus-tcp.
+// expect: pass
+scenario "A panel over a described protocol" {
+    topology {
+        node Client: "unit under test";
+        mock Panel: "panel.grl";
+    }
+    rule Ask "One client reads registers, another one that is not there" {
+        at 100ms then
+            shell "${ARENA_ADAPTERS}/registers-unit --ask ${Panel.url} --read 4 --count 2" timeout 3s as reads;
+            shell "${ARENA_ADAPTERS}/registers-unit --ask ${Panel.url} --read 500" timeout 3s as outside;
+            require delivery Client -> Panel: "ReadHoldingRequest" times 2 within 3s;
+            require delivery Panel -> Client: "ReadHoldingResponse" times 1 within 3s;
+            require delivery Panel -> *: "MOCK_CONNECTED" times 2 within 3s;
+            require delivery Panel -> *: "MOCK_DISCONNECTED" where body.closedBy == "unit" && body.unanswered == 0 times 2 within 3s;
+    }
+    rule Check "What the clients got" {
+        at 3500ms then
+            require that reads.exit == 0 && reads.json.type == "ReadHoldingResponse" && reads.json.value.body.values[1] == 50;
+            require that outside.exit == 0 && outside.json.type == "Refusal" && outside.json.value.body.code == "illegal_address";
+    }
+    invariants {
+        // A request says on which connection it came.
+        always (Event.Type != "DELIVERED" || Event.Delivery.type != "ReadHoldingRequest" || Event.Delivery.origin.connection >= 1);
+    }
+}

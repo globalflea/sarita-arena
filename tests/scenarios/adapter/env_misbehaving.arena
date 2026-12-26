@@ -1,0 +1,6 @@
+// The misbehaving adapter in the mode named by ARENA_ADAPTER_MODE (adapters/test-adapters/src/misbehave.rs).
+environment "misbehaving" {
+    adapter Bad { start: "target/debug/misbehaving-adapter --mode ${ARENA_ADAPTER_MODE}"; cwd: "../../.."; startTimeout: 1s; readyTimeout: 1s; }
+    mock Dev[*] { protocol: "Bad"; }
+    uut Line { protocol: "Bad"; }
+}

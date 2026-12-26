@@ -1,0 +1,6 @@
+{"swagger": "2.0", "info": {"title": "Legacy jobs"}, "paths": {
+  "/jobs": {"post": {"parameters": [{"in": "query", "name": "x"}, {"$ref": "#/parameters/Job"}],
+    "responses": {"201": {"description": "created", "schema": {"type": "object", "required": ["id"], "properties": {"id": {"type": "integer"}}}}}}},
+  "/jobs/{id}": {"get": {"responses": {"200": {"description": "a job", "schema": {"$ref": "#/definitions/Job"}}}}}},
+  "parameters": {"Job": {"in": "body", "name": "job", "schema": {"$ref": "#/definitions/Job"}}},
+  "definitions": {"Job": {"type": "object", "required": ["name"], "properties": {"name": {"type": "string"}, "parent": {"$ref": "#/definitions/Job"}}}}}

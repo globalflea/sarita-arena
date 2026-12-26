@@ -1,0 +1,39 @@
+/* Copyright (c) 2026 the Sarita project authors */
+/* The design tokens: light, dense, plain. Every colour, size and font of the interface comes from here. */
+:root {
+  --ground: #f6f7f9;
+  --surface: #ffffff;
+  --border: #e2e5ea;
+  --text: #16181d;
+  --muted: #5b6270;
+  --topbar: #16181d;
+  --topbar-text: #ffffff;
+  --topbar-muted: #b8bec9;
+  --accent: #1f5fd1;
+  --focus-on-dark: #8fb3ff;
+  --pass: #0b5c39;
+  --fail: #9c1f17;
+  --warn-text: #6b4500;
+  --warn-ground: #fff4d6;
+  --hit-ground: #fff3b8;
+  --selected-ground: #dde8fb;
+  --json-name: #16181d;
+  --json-string: #0b5c39;
+  --json-number: #1f4fb0;
+  --json-boolean: #8a3a00;
+  --json-null: #5b6270;
+
+  --font-text: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-size: 14px;
+  --font-size-small: 12px;
+  --line-height: 1.4;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --radius: 4px;
+  --control-height: 44px;
+  --topbar-height: 48px;
+}

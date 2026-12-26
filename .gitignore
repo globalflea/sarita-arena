@@ -1,0 +1,6 @@
+target/
+ci-out/
+node_modules/
+web/dist/
+__pycache__/
+.DS_Store

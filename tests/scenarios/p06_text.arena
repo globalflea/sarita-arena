@@ -1,0 +1,9 @@
+// Text escaping in traces: slashes, quotes, backslashes, tabs, non-ASCII and a control character.
+scenario "Probe: text / escapes" {
+    topology { node A: "a"; node B: "b"; }
+    rule R { at 0ms then
+        log "a/b \"q\" back\\slash tab\t nl\n é ✓ ctl end";
+        emit A -> B: "T/1" payload { "path": "/x/y", "u": "ü" };
+        assert(false, "fail / here");
+    }
+}

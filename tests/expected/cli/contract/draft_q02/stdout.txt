@@ -1,0 +1,143 @@
+openapi: 3.1.0
+info:
+  title: Observed API
+  version: draft
+paths:
+  /lifts/{liftId}:
+    get:
+      parameters:
+      - name: liftId
+        in: path
+        schema:
+          type: string
+        required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+              examples:
+              - GET
+      responses:
+        "200":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  state:
+                    type: string
+                  trips:
+                    type: integer
+                required:
+                - state
+                - trips
+                examples:
+                - state: Idle-A
+                  trips: 1
+  /lifts/{liftId}/call:
+    post:
+      parameters:
+      - name: liftId
+        in: path
+        schema:
+          type: string
+        required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                floor:
+                  type: integer
+              required:
+              - floor
+              examples:
+              - floor: 3
+      responses:
+        "202":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  floor:
+                    type: integer
+                  lift:
+                    type: string
+                required:
+                - floor
+                - lift
+                examples:
+                - floor: 3
+                  lift: Lift1
+        "400":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                required:
+                - error
+                examples:
+                - error: floor must be positive
+        "409":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                required:
+                - error
+                examples:
+                - error: moving
+  /nowhere:
+    put:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+              examples:
+              - PUT
+      responses:
+        "501":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  input:
+                    type: object
+                    properties:
+                      method:
+                        type: string
+                      path:
+                        type: string
+                    required:
+                    - method
+                    - path
+                  state:
+                    type: string
+                required:
+                - error
+                - input
+                - state
+                examples:
+                - error: unhandled
+                  input:
+                    method: PUT
+                    path: /nowhere
+                  state: Idle-A

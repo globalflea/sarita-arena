@@ -1,0 +1,10 @@
+{"checksum":513606755,"eventType":"REQ","id":"00000000-0000-4000-8000-000000000001","payload":"REQ","sequenceID":1,"sourceNode":"A","timestamp":{"microseconds":0}}
+{"checksum":675677440,"eventType":"NOTE","id":"00000000-0000-4000-8000-000000000002","payload":"NOTE","sequenceID":2,"sourceNode":"A","timestamp":{"microseconds":0}}
+{"checksum":612569542,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000003","payload":"{\"from\":\"A\",\"payload\":\"REQ\",\"type\":\"REQ\"}","sequenceID":3,"sourceNode":"B","timestamp":{"microseconds":5000}}
+{"checksum":664274122,"eventType":"ACK","id":"00000000-0000-4000-8000-000000000004","payload":"ACK","sequenceID":4,"sourceNode":"B","timestamp":{"microseconds":5000}}
+{"checksum":1429607598,"eventType":"PACKET_BLOCKED","id":"00000000-0000-4000-8000-000000000005","payload":"to:A|ACK|partitioned or lost on link","sequenceID":5,"sourceNode":"B","timestamp":{"microseconds":5000}}
+{"checksum":1243681381,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000006","payload":"{\"from\":\"A\",\"payload\":\"NOTE\",\"type\":\"NOTE\"}","sequenceID":6,"sourceNode":"B","timestamp":{"microseconds":5000}}
+{"checksum":2319848413,"eventType":"EXPECTATION_MET","id":"00000000-0000-4000-8000-000000000007","payload":"delivery A -> B: \"NOTE\" within 2s","sequenceID":7,"sourceNode":"Expect","timestamp":{"microseconds":5000}}
+{"checksum":865535371,"eventType":"REQ","id":"00000000-0000-4000-8000-000000000008","payload":"REQ","sequenceID":8,"sourceNode":"A","timestamp":{"microseconds":1000000}}
+{"checksum":2080904535,"eventType":"PACKET_BLOCKED","id":"00000000-0000-4000-8000-000000000009","payload":"to:B|REQ|partitioned or lost on link","sequenceID":9,"sourceNode":"A","timestamp":{"microseconds":1000000}}
+{"checksum":240330752,"eventType":"EXPECTATION_FAILED","id":"00000000-0000-4000-8000-00000000000A","payload":"B acknowledges A's request: matched 0 time(s), wanted at least 1 within the window","sequenceID":10,"sourceNode":"Expect","timestamp":{"microseconds":3000000}}

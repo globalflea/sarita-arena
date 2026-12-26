@@ -1,0 +1,136 @@
+openapi: 3.1.0
+info:
+  title: Observed API
+  version: draft
+paths:
+  /jobs:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                parent:
+                  type: object
+                  properties:
+                    name:
+                      type: integer
+                  required:
+                  - name
+              required:
+              - name
+              - parent
+              examples:
+              - name: a
+                parent:
+                  name: 1
+      responses:
+        "201":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                required:
+                - id
+                examples:
+                - id: J1
+  /jobs/{jobId}:
+    get:
+      parameters:
+      - name: jobId
+        in: path
+        schema:
+          type: string
+        required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+              examples:
+              - GET
+      responses:
+        "200":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name:
+                    type: integer
+                  parent:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                    required:
+                    - name
+                required:
+                - name
+                - parent
+                examples:
+                - name: 5
+                  parent:
+                    name: p
+  /things:
+    put:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                count:
+                  type: integer
+                flag:
+                  type: string
+                note:
+                  type: "null"
+                when:
+                  type: string
+              required:
+              - count
+              - when
+              examples:
+              - count: 3
+                note: null
+                when: 2026-11-14T10:00:00Z
+      responses:
+        "200":
+          description: observed
+  /x:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                a:
+                  type: integer
+              required:
+              - a
+              examples:
+              - a: 1
+      responses:
+        "201":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                required:
+                - id
+                examples:
+                - id: J1

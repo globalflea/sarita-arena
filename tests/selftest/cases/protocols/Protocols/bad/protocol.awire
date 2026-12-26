@@ -1,0 +1,3 @@
+// Self-test case "protocols": a description with a mistake.
+protocol "crooked" { endian: big; bits: msb_first; transport: udp; message: M; }
+message M { x: u65 }

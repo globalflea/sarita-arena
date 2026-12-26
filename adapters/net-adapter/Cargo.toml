@@ -1,0 +1,28 @@
+[package]
+name = "sarita-arena-net-adapter"
+version = "0.1.0"
+edition = "2024"
+authors = ["globalflea <globalflea@users.noreply.github.com>"]
+description = "HTTP and MQTT as a Sarita Arena protocol adapter: the built-in live transports' code in a program of its own, for placing the protocol end of a run on another machine"
+license = "Apache-2.0"
+publish = false
+
+# The protocol side is the live crate's own HTTP listeners,
+# HTTP client and MQTT clients (`sarita_arena_live::net`), built with its `http` and `mqtt` features only: the
+# gRPC client of its `adapter` feature is not in this program, and the adapter library brings the gRPC server. The
+# runner never depends on this crate, and it is not a default member of the workspace.
+repository = "https://github.com/globalflea/sarita-arena"
+[[bin]]
+name = "sarita-arena-net-adapter"
+path = "src/main.rs"
+
+[dependencies]
+sarita-arena-adapter = { path = "../adapter-kit" }
+sarita-arena-live = { path = "../../live", default-features = false, features = ["http", "mqtt"] }
+sarita-arena = { path = "../.." }
+tokio = { version = "1.43", features = ["rt-multi-thread", "net", "time", "sync", "macros", "signal"] }
+
+[dev-dependencies]
+sarita-arena-test-adapters = { path = "../test-adapters" }
+serde_json = "1.0"
+regex = "1.11"

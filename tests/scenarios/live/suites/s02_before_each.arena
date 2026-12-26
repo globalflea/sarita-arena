@@ -1,0 +1,5 @@
+// Probe s02: beforeEach fails for one scenario, another scenario fails on its own: exit 1.
+suite "Before each and a failure" {
+    scenarios: ["v_pass.arena", "v_fail.arena", "v_*.arena"];
+    beforeEach { shell "case \"$ARENA_SCENARIO\" in *v_fail.arena) echo no fixture for $(basename $ARENA_SCENARIO); exit 4;; esac"; }
+}

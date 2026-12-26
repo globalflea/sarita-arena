@@ -1,0 +1,119 @@
+{
+  "changedMessages" : [
+    {
+      "cause" : "link",
+      "dropped" : true,
+      "eventType" : "POST",
+      "index" : 0,
+      "source" : "Shop",
+      "target" : "Payments",
+      "time" : {
+        "microseconds" : 0
+      }
+    },
+    {
+      "cause" : "link",
+      "dropped" : true,
+      "eventType" : "RESPONSE",
+      "index" : 2,
+      "source" : "Payments",
+      "target" : "Shop",
+      "time" : {
+        "microseconds" : 2040000
+      }
+    }
+  ],
+  "counterexample" : {
+    "choiceIndex" : 5,
+    "deviations" : [
+      {
+        "index" : 0,
+        "natural" : 0,
+        "outcome" : 1,
+        "point" : {
+          "arity" : 2,
+          "kind" : "meshDrop",
+          "site" : "Shop->Payments"
+        },
+        "probability" : 0.01
+      },
+      {
+        "index" : 2,
+        "natural" : 0,
+        "outcome" : 1,
+        "point" : {
+          "arity" : 2,
+          "kind" : "meshDrop",
+          "site" : "Payments->Shop"
+        },
+        "probability" : 0.01
+      }
+    ],
+    "explanation" : "$ROOT\/Examples\/CheckoutExample\/Scenarios\/explore_charge_retry_naive.arena:33:9: invariant failed: ❌ [FAILED] Rule 'always not ((Event.Type == \"DOUBLE_CHARGE\"));' at 00:00:04.040 (frame #13): Invariant 'not ((Event.Type == \"DOUBLE_CHARGE\"))' failed at frame 13 (DOUBLE_CHARGE) (expected always not ((Event.Type == \"DOUBLE_CHARGE\"));; actual frame #14 Payments DOUBLE_CHARGE {\"charges\":2,\"order\":\"O-1\"})",
+    "index" : 0,
+    "likelihood" : 0.0001,
+    "log" : {
+      "entries" : [
+        {
+          "outcome" : 1,
+          "point" : {
+            "arity" : 2,
+            "kind" : "meshDrop",
+            "site" : "Shop->Payments"
+          }
+        },
+        {
+          "outcome" : 0,
+          "point" : {
+            "arity" : 2,
+            "kind" : "meshDrop",
+            "site" : "Shop->Payments"
+          }
+        },
+        {
+          "outcome" : 1,
+          "point" : {
+            "arity" : 2,
+            "kind" : "meshDrop",
+            "site" : "Payments->Shop"
+          }
+        },
+        {
+          "outcome" : 0,
+          "point" : {
+            "arity" : 2,
+            "kind" : "meshDrop",
+            "site" : "Shop->Payments"
+          }
+        },
+        {
+          "outcome" : 0,
+          "point" : {
+            "arity" : 2,
+            "kind" : "meshDrop",
+            "site" : "Payments->Shop"
+          }
+        }
+      ],
+      "initialState" : {
+        "s0" : 13679457532755275413,
+        "s1" : 2949826092126892291,
+        "s2" : 5139283748462763858,
+        "s3" : 6349198060258255764
+      },
+      "seed" : 42,
+      "version" : 1
+    },
+    "property" : "invariant $ROOT\/Examples\/CheckoutExample\/Scenarios\/explore_charge_retry_naive.arena:33:9: ❌ [FAILED] Rule 'always not ((Event.Type == \"DOUBLE_CHARGE\"));' at 00:00:04.040 (frame #13): Invariant 'not ((Event.Type == \"DOUBLE_CHARGE\"))' failed at frame 13 (DOUBLE_CHARGE)",
+    "scenario" : "Checkout_ChargeRetry_Naive",
+    "schedule" : 4,
+    "seed" : 42,
+    "time" : {
+      "microseconds" : 4040000
+    }
+  },
+  "maxDurationMicros" : 10000000,
+  "scenarioFile" : "$ROOT\/Examples\/CheckoutExample\/Scenarios\/explore_charge_retry_naive.arena",
+  "seed" : 42,
+  "version" : 1
+}

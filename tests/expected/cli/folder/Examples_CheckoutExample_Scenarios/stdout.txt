@@ -1,0 +1,10 @@
+🏟️ 4 scenarios in Examples/CheckoutExample/Scenarios, seed 42, 4 workers
+✅ explore_cancel_race_fixed.arena
+✅ explore_cancel_race_naive.arena
+✅ explore_charge_retry_idempotent.arena
+✅ explore_charge_retry_naive.arena
+📊 4/4 scenarios passed
+
+Coverage (all runs)
+  Payments: rules 1/3 fired · never: Repeat, SecondCharge
+    states: Ready ×2

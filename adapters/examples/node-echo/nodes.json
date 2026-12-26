@@ -1,0 +1,1 @@
+{ "Line": { "role": "real" }, "Panel": { "role": "mock", "config": { "tickAfterMs": 100 } } }

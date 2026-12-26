@@ -1,0 +1,6 @@
+// Probe s01: a failing beforeAll: no scenario runs, afterAll still runs, exit 2.
+suite "Before all fails" {
+    scenarios: "v_pass.arena";
+    beforeAll { shell "echo cannot start >&2; exit 3"; }
+    afterAll { shell "echo cleaned up"; }
+}

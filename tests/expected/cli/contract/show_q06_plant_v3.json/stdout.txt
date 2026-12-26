@@ -1,0 +1,4 @@
+AsyncAPI 3.0.0: Plant v3
+  receive plant/{id}/cmd  Command  (payload schema)
+  send    plant/{id}/evt  FAULT  (payload schema)
+  send    plant/{id}/evt  STATUS  (payload schema)

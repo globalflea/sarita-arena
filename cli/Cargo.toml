@@ -1,0 +1,42 @@
+[package]
+name = "sarita-arena-cli"
+version = "0.1.0"
+edition = "2024"
+authors = ["globalflea <globalflea@users.noreply.github.com>"]
+description = "The sarita-arena-runner command-line tool: runs (virtual and live), folder runs, sweeps, suites, exploration, replay, fmt, contracts"
+license = "Apache-2.0"
+repository = "https://github.com/globalflea/sarita-arena"
+publish = false
+
+[[bin]]
+name = "sarita-arena-runner"
+path = "src/main.rs"
+
+# `live`: live runs (`run --env`) and suites, through the `sarita-arena-live` crate; `http` and `mqtt`: its
+# protocols (each turns on `live`); `adapter`: protocol adapters reached over gRPC (turns on `live`, does not need
+# `http`); `wire`: described protocols over TCP and UDP (turns on `live`). All on by default. `--no-default-features` builds the virtual-only tool: `run`,
+# `run <folder>`, `sweep`, `explore`, `replay`, `fmt` and `contract`, with no async runtime, sockets or TLS in it.
+[features]
+default = ["http", "mqtt", "adapter", "wire"]
+live = ["dep:sarita-arena-live"]
+http = ["live", "sarita-arena-live/http"]
+mqtt = ["live", "sarita-arena-live/mqtt"]
+adapter = ["live", "sarita-arena-live/adapter"]
+wire = ["live", "sarita-arena-live/wire"]
+# `serve`: serve mode (`serve`, the runner as a local read-only HTTP server; experimental, not default). Without it,
+# `serve` answers that it is not in this build, with exit code 2.
+serve = ["dep:sarita-arena-serve"]
+
+[dependencies]
+sarita-arena = { path = ".." }
+sarita-arena-js = { path = "../js" }
+sarita-arena-wire = { path = "../wire" }
+sarita-arena-live = { path = "../live", default-features = false, optional = true }
+sarita-arena-serve = { path = "../serve", optional = true }
+sarita-sim = { git = "https://github.com/globalflea/sarita-sim", tag = "v0.1.0", default-features = false }
+regex = "1.11"
+serde_json = "1.0"
+thiserror = "2.0"
+
+[dev-dependencies]
+serde_json = "1.0"

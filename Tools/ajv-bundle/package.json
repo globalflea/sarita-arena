@@ -1,0 +1,10 @@
+{
+  "name": "sarita-arena-ajv-bundle",
+  "private": true,
+  "description": "Builds js/resources/ajv-bundle.js (run build.sh); exact versions for a reproducible bundle",
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "esbuild": "0.25.12"
+  }
+}

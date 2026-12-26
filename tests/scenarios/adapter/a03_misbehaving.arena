@@ -1,0 +1,6 @@
+scenario "Adapter misbehaving" {
+    topology { node Tester: "client"; node Line: "uut"; mock Dev[1..1]: "dev.grl"; }
+    rule First agenda "Init" { at 0ms then emit Tester -> Line: "POST" path "/a" payload { "n": 1 } as first; }
+    rule Late { at 700ms then emit Tester -> Line: "POST" path "/b" as late;
+        expect response late within 500ms { status == 599; }; }
+}

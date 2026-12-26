@@ -1,0 +1,40 @@
+scenario "Planted retry bug, three messages" {
+    topology {
+        node A: "client";
+        node B: "server";
+        link A <-> B [latency: 5ms, loss: 0.01];
+    }
+
+    rule Request "A sends REQ and a NOTE" agenda "Init" {
+        at 0ms
+        then
+            emit A -> B: "REQ";
+            emit A -> B: "NOTE";
+            expect delivery B -> A: "ACK" within 3s else fail "B acknowledges A's request";
+            expect delivery A -> B: "NOTE" within 2s else fail "B gets the note";
+    }
+
+    rule Answer "B acknowledges every REQ" {
+        when
+            (Event.Type == "REQ")
+        then
+            emit B -> A: "ACK";
+    }
+
+    rule Acked "A notes the ACK" {
+        when
+            (Event.Type == "ACK")
+        then
+            share { "acked": true } to [Coordinator];
+    }
+
+    rule Retry "A retries once after 1 s without an ACK" {
+        at 1s
+        when
+            (Shared.Coordinator.acked != true)
+        then
+            emit A -> B: "REQ";
+    }
+
+}
+

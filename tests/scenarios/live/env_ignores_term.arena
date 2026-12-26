@@ -1,0 +1,5 @@
+// Probe: a service that ignores SIGTERM (Arena kills it after 5 s).
+environment "ignores-term" {
+    uut Probe { protocol: "http"; url: "http://127.0.0.1:3951"; start: "node probe.mjs"; cwd: "."; env { PORT: "3951"; IGNORE_TERM: "1"; RELAY_URL: "${Late.url}"; } ready: "GET /health"; logs: capture; }
+    mock Late { protocol: "http"; listen: "127.0.0.1:3961"; }
+}

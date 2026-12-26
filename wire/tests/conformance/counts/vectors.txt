@@ -1,0 +1,35 @@
+# Two rows: 001 00000 = 20 with one cell, 000 00000 = 00 without.
+vector: rows of cells
+type: M
+way: both
+bytes: 02  20 00 07  00  09
+value: {"rows": [{"cells": [7]}, {"cells": []}], "last": 9}
+
+# u3 holds 7 at most.
+fail: too many to count
+type: M
+way: encode
+value: {"rows": [{"cells": [1, 2, 3, 4, 5, 6, 7, 8]}], "last": 9}
+path: rows[0].n
+reason: does_not_fit
+
+# The rows end before last, one byte. The first row wants two cells, 0007 and 00.., of which only one byte is left.
+fail: a wrong count inside another
+type: M
+way: decode
+bytes: 02  40 00 07  00  09
+path: rows[0].n
+at: 1.0
+reason: count
+
+vector: no items, so two bytes
+type: Chosen
+way: both
+bytes: 00 01 02
+value: {"items": [], "more": 258}
+
+vector: one item, so one byte
+type: Chosen
+way: both
+bytes: 01 07 09
+value: {"items": [7], "more": 9}

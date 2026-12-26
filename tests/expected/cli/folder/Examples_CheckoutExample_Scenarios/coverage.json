@@ -1,0 +1,21 @@
+{
+  "mocks" : {
+    "Payments" : {
+      "ruleSources" : {
+
+      },
+      "rules" : {
+        "FirstCharge" : 2,
+        "Repeat" : 0,
+        "SecondCharge" : 0
+      },
+      "states" : {
+        "Ready" : 2
+      },
+      "transitions" : {
+
+      },
+      "unhandled" : 0
+    }
+  }
+}

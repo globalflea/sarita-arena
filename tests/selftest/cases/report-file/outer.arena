@@ -1,0 +1,39 @@
+// Self-test case "report-file": the outer run learns the inner run's verdict from the JSON report the inner
+// run wrote to disk (a shell action reads it, and counts the DELIVERED frames of the inner trace), calls the inner
+// run's panel with an http action, and compares the inner run's callback (a named delivery) with the answer to its
+// own request (a named exchange).
+// expect: pass
+// duration: 6s
+scenario "Outer: the inner run's report on disk" {
+    topology {
+        node Tester: "client";
+        node Inner: "uut";
+        mock Receiver: "../../mocks/receiver.grl";
+    }
+    rule Task agenda "Init" {
+        at 0ms then
+            emit Tester -> Inner: "POST" path "/task" payload { "id": 7 } as task;
+            expect response task within 1s { status == 200; body.accepted == 7; };
+            expect delivery Inner -> Receiver: POST "/api/report" as callback within 2s;
+    }
+    rule Health { at 500ms then http GET "${Inner.url}/health" timeout 1s as health; }
+    rule Compare {
+        at 2500ms then
+            require that callback.body.done == task.body.accepted && callback["headers"]["x-two"] == "two"
+                && health.status == 200 && health.body.ready == true;
+    }
+    rule Verdict {
+        at 4s then
+            shell "for i in 1 2 3 4 5 6 7 8 9 10; do [ -s ${SELFTEST_CASE_OUT}/report.json ] && break; sleep 0.2; done; cat ${SELFTEST_CASE_OUT}/report.json" timeout 3s as verdict;
+            shell "grep -c DELIVERED ${SELFTEST_CASE_OUT}/inner.jsonl" timeout 2s as delivered;
+    }
+    rule Check {
+        at 5500ms then
+            require that verdict.exit == 0 && verdict.json.status == "PASSED"
+                && verdict.json["scenario"] == "Inner: a panel that calls back" && delivered.json >= 2;
+    }
+    invariants {
+        always not (Event.Type == "MOCK_ERROR");
+        always not (Event.Type == "CALLBACK_BAD");
+    }
+}

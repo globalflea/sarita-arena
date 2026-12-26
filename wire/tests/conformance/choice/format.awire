@@ -1,0 +1,11 @@
+// Choice.
+
+protocol "choice" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+message A { x: i8 }
+message B { y: u16 }
+message M { k: u8, body: match k { 1 => A, 2..=3 => B, 0x80..=0xff => bytes(1), _ => bytes } }
+message Pair { k: u7, on: bool, body: match (k, on) { (1, true) => A, (1, false) => u8, (2..=5, true) => bytes(2) } }

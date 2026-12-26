@@ -1,0 +1,2 @@
+// Answers long after anyone waits.
+rule Late { when request.method == "POST" then Respond(200, { "late": true }, 10000); Complete(); }

@@ -1,0 +1,37 @@
+{
+  "mocks" : {
+    "M" : {
+      "ruleSources" : {
+        "Idle_0" : "q09.machine.ts:9"
+      },
+      "rules" : {
+        "Busy_0" : 1,
+        "Idle_0" : 1
+      },
+      "states" : {
+        "Busy" : 1,
+        "Idle" : 1
+      },
+      "transitions" : {
+        "Idle -> Busy" : 1
+      },
+      "unhandled" : 0
+    },
+    "T" : {
+      "ruleSources" : {
+
+      },
+      "rules" : {
+        "Price" : 1,
+        "Start" : 1
+      },
+      "states" : {
+        "Idle" : 1
+      },
+      "transitions" : {
+
+      },
+      "unhandled" : 0
+    }
+  }
+}

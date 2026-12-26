@@ -1,0 +1,46 @@
+# 1010 00 1 0 = a2. H = 48, i = 69. c0 de. -2 = ff fe. The spare byte is 00.
+vector: everything as it should be
+type: M
+way: both
+bytes: a2 48 69 c0 de ff fe 00 07
+value: {"x": 7}
+
+vector: a constant may be given
+type: M
+way: encode
+bytes: a2 48 69 c0 de ff fe 00 07
+value: {"k": 10, "h": "C0DE", "x": 7}
+
+# 1010 11 1 1 = af; the spares are 3, one flag, and the byte 09. They are not in the value, so they are noted.
+vector: spares that are not zero
+type: M
+way: decode
+bytes: af 48 69 c0 de ff fe 09 07
+value: {"x": 7}
+note: `_`: byte 0, bit 4: a spare is not zero: 3
+note: `_`: byte 0, bit 7: a spare is not zero: true
+note: `_`: byte 7, bit 0: a spare is not zero: "09"
+
+# 1010 00 0 0: the flag at bit 6 is not set.
+fail: a wrong flag
+type: M
+way: decode
+bytes: a0 48 69 c0 de ff fe 00 07
+path: on
+at: 0.6
+reason: constant
+
+fail: a wrong text
+type: M
+way: decode
+bytes: a2 48 68 c0 de ff fe 00 07
+path: t
+at: 1.0
+reason: constant
+
+fail: a constant given with another value
+type: M
+way: encode
+value: {"n": 2, "x": 7}
+path: n
+reason: constant

@@ -1,0 +1,7 @@
+// Net adapter (step 5): an http hook cannot reach a node behind an adapter; the suite says so. expect: fail
+suite "Hook" {
+    environment: "env_probe_suite.arena";
+    scenarios: ["../suites/l06_order.arena"];
+    timeout: 2s;
+    beforeEach { http Probe: GET "/health" expect 200; }
+}

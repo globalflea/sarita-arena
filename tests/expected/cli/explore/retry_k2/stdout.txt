@@ -1,0 +1,8 @@
+🔎 Exploring 'Planted retry bug': seed 42, runs of 00:00:05.000
+   natural run: passes, 2 message choice points
+❌ counterexample after 4 runs (schedule 3), 2 changed decisions:
+   - lost: A -> B: "REQ" at 00:00:00.000 (link)
+   - lost: A -> B: "REQ" at 00:00:01.000 (link)
+   fails at t=00:00:03.000: tests/fixtures/planted_retry_bug.arena:13:13: expectation failed: B acknowledges A's request: matched 0 time(s), wanted at least 1 within the window (expected delivery B -> A: "ACK" within 3s; actual no matching delivery)
+   likelihood: 1.0e-04 per run
+   saved: $OUT/cli/explore/retry_k2/cx.json (sarita-arena-runner replay $OUT/cli/explore/retry_k2/cx.json)

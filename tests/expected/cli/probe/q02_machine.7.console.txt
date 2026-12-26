@@ -1,0 +1,33 @@
+🏟️ Sarita Arena: Executing Scenario 'q02_machine.arena'
+==================================================================
+1. Resolving scenario & dependencies...
+   • Scenario Name:  Machine probe
+   • Nodes Defined:  1
+   • Links Active:   1
+   • Mocks Defined:  2
+   • Rules Compiled: 2
+2. Performing static semantic validation...
+   • Validation:     PASSED (Zero reference errors)
+3. Compiling virtual simulation plan...
+   • Mesh topology, barriers, and blackboard initialized.
+4. Executing scenario on SimulationClock (limit: 00:00:10.000)...
+
+==================================================================
+📊 SCENARIO EXECUTION REPORT
+==================================================================
+   • Status:                 PASSED ✅
+   • Scenario Name:          Machine probe
+   • Active Scene:           Init
+   • Events Processed:       33
+   • Barriers Satisfied:     true
+   • Runtime Errors:          0
+   • Barrier Failures:        0
+   • Assertion Failures:      0
+   • Invariant Violations:    0
+==================================================================
+
+Coverage
+  Lift: rules 7/8 fired · never: Broken_0
+    states: Broken ×1, Idle-A ×3, Moving ×1
+    transitions: Idle-A -> Broken ×1, Idle-A -> Moving ×1, Moving -> Idle-A ×1
+    unhandled inputs: 1

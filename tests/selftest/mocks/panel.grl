@@ -1,0 +1,35 @@
+// Self-test, inner run: a panel. It answers the outer run's readiness check, answers a task and then calls back to
+// the outer run with a request of its own (`Request`), and tells the outer run what came back. It also takes a
+// report from the outer run (case outer-asks) and answers 201 only when the request is as written.
+
+rule Health "Readiness check of the outer run" {
+    when request.method == "GET" && request.path == "/health"
+    then Respond(200, { "ready": true }); Complete();
+}
+
+rule Task "A task: answer, then call back 200 ms later" {
+    when request.method == "POST" && request.path == "/task"
+    then
+        Respond(200, { "accepted": request.body.id });
+        Request("Outer", "POST", "/api/report", { "done": request.body.id }, { "x-one": "1", "x-two": "two" }, 200, "report");
+        Complete();
+}
+
+rule Answered "The outer run answered the callback: say so, with what came back" {
+    when response.tag == "report"
+    then
+        Record("CALLBACK_ANSWERED", { "status": response.status, "body": response.body });
+        Request("Outer", "POST", "/seen", { "status": response.status, "tag": response.tag, "body": response.body }, nil, 0, "seen");
+        Complete();
+}
+
+rule Report "A report from the outer run, as written" salience 10 {
+    when request.method == "POST" && request.path == "/api/report" && request.headers["x-one"] == "1"
+        && request.headers["x-two"] == "two" && request.body.done == 7
+    then Record("REPORT_OK", request.body); RespondWith(201, { "ok": true }, { "x-reply": "yes" }); Complete();
+}
+
+rule BadReport "A report that is not as written" {
+    when request.method == "POST" && request.path == "/api/report"
+    then Record("REPORT_BAD", { "headers": request.headers, "body": request.body }); Respond(400, { "ok": false }); Complete();
+}

@@ -1,0 +1,43 @@
+# Runs every check (Tools/ci.sh) on Linux.
+#
+# Started by hand only (Actions tab, "Run workflow"). To run it on every change, add `push` and `pull_request` below.
+# There is no MQTT broker, so the tests that need one skip.
+name: CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_TERM_COLOR: never
+      # The runner's disk is small: no incremental builds, less debug information, test programs deleted once they ran.
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: line-tables-only
+      CARGO_PROFILE_TEST_DEBUG: line-tables-only
+      ARENA_CI_PRUNE_TESTS: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install esbuild (TypeScript mocks)
+        run: npm install --global --no-audit --no-fund esbuild@0.25.12
+      - name: Install the Rust toolchain
+        run: |
+          rustup toolchain install 1.98.1 --profile minimal --component clippy,rustfmt
+          rustup default 1.98.1
+      - name: Checks
+        run: Tools/ci.sh
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-out
+          path: ci-out
+          if-no-files-found: ignore

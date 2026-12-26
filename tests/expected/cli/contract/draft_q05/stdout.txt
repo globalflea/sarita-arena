@@ -1,0 +1,178 @@
+openapi: 3.1.0
+info:
+  title: Shop
+  version: draft
+paths:
+  /items:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                colour:
+                  type: string
+                price:
+                  type: integer
+              required:
+              - name
+              - price
+              examples:
+              - name: pen
+                price: 2
+      responses:
+        "201":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name:
+                    type: string
+                  id:
+                    type: string
+                  price:
+                    type: integer
+                required:
+                - id
+                - name
+                - price
+                examples:
+                - name: pen
+                  id: I-1
+                  price: 2
+        "418":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                required:
+                - error
+                examples:
+                - error: short and stout
+  /items/{itemId}:
+    delete:
+      parameters:
+      - name: itemId
+        in: path
+        schema:
+          type: string
+        required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+              examples:
+              - DELETE
+      responses:
+        "204":
+          description: observed
+    get:
+      parameters:
+      - name: itemId
+        in: path
+        schema:
+          type: string
+        required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+              examples:
+              - GET
+      responses:
+        "200":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name:
+                    type: string
+                  id:
+                    type: string
+                  price:
+                    type: number
+                  tags:
+                    type: array
+                    items:
+                      type: string
+                required:
+                - id
+                - name
+                - price
+                - tags
+                examples:
+                - name: pen
+                  id: I-1
+                  price: 2.5
+                  tags:
+                  - a
+                  - b
+                  - c
+                  - d
+        "404":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  reason:
+                    type: integer
+                examples:
+                - error: no such item
+  /stock:
+    get:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+              examples:
+              - GET
+      responses:
+        "200":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name:
+                    type: string
+                  id:
+                    type: string
+                  price:
+                    type: number
+                  tags:
+                    type: array
+                    items:
+                      type: string
+                required:
+                - id
+                - name
+                - price
+                - tags
+                examples:
+                - name: pen
+                  id: I-1
+                  price: 2.5
+                  tags:
+                  - a
+                  - b
+                  - c
+                  - d

@@ -1,0 +1,10 @@
+// Self-test case "trace-where", inner run: the inner scenario runs a command itself (a shell action) and checks its
+// JSON output; its verdict goes to the report file the outer run reads.
+scenario "Inner: a scenario that runs a command" {
+    topology {
+        node Outer: "uut";
+        mock Panel: "../../mocks/panel.grl";
+    }
+    rule Probe { at 200ms then shell "echo '{\"n\": 3}'" timeout 1s as probe; }
+    rule Check { at 1s then require that probe.exit == 0 && probe.json.n == 3; }
+}

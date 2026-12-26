@@ -1,0 +1,33 @@
+// Invariants: always over Shared, response pending and failing, eventually in each scene visit, Event.Data and
+// Event.Delivery, a scope never entered.
+scenario "Probe: invariants" {
+    topology { node A: "a"; node B: "b"; }
+    rule Enter1 { at 100ms then scene "Busy"; }
+    rule Leave1 { at 1s then scene "Idle"; }
+    rule Enter2 { at 1500ms then scene "Busy"; }
+    rule Leave2 { at 2500ms then scene "Idle"; }
+    rule Ready { at 150ms then emit A -> B: "READY"; }
+    rule Ping { at 900ms then emit A -> B: "PING"; }
+    rule Pong { at 1600ms then emit B -> A: "PONG"; }
+    rule Ping2 { at 2900ms then emit A -> B: "PING"; }
+    rule First { at 100ms then emit A -> B: "ORDER" payload { "qty": 3, "item": { "id": "x1" } }; }
+    rule Second { at 200ms then emit A -> B: "ORDER" payload { "qty": 0, "item": { "id": "x2" } }; }
+    rule Count { every 700ms then share { "count": Arena.Time / 1000 } to [Coordinator]; }
+    invariants {
+        always (Shared["Coordinator"].count == null || Shared["Coordinator"].count < 2000);
+        always (Event.Type != "ORDER" || Event.Data.qty > 0);
+        always (Event.Type != "DELIVERED" || Event.Delivery.type != "ORDER"
+                || (Event.Delivery["from"] == "A" && Event.Data.qty > 0 && Event.Data.item.id != null));
+        always (Event.Type != "PING" || Event.Data == "PING");
+        response trigger: (Event.Type == "PING"), response: (Event.Type == "PONG"), within: 1s;
+        eventually within 5s: (Event.Type == "NEVER");
+        scoped (scene: "Busy") {
+            eventually within 300ms: (Event.Type == "READY");
+            response trigger: (Event.Type == "PING"), response: (Event.Type == "PONG"), within: 1s;
+        }
+        scoped (scene: "Nowhere") {
+            always (Event.Type != "X");
+            eventually within 1s: (Event.Type == "X");
+        }
+    }
+}

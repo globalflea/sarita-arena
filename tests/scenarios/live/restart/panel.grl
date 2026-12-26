@@ -1,0 +1,3 @@
+// The mock the restart tests' service reports to: `/hold` is left waiting, the rest answered.
+rule Hold { when request.method == "POST" && request.path == "/hold" then NoAnswer(); Complete(); }
+rule Hello { when request.method == "POST" && request.path != "/hold" then Respond(200, { "ok": true }); Complete(); }

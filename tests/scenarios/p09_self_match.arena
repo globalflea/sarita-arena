@@ -1,0 +1,7 @@
+// A watcher armed by a delivery's event rule also sees that same delivery (it is observed after the rules), so
+// `times 1` is met by the PING that armed it.
+scenario "Probe: self match" {
+    topology { node A: "a"; node B: "b"; link A <-> B [latency: 10ms]; }
+    rule Send { at 0ms then emit A -> B: "PING"; }
+    rule Arm { when Event.Type == "PING" then expect delivery A -> B: "PING" times 1 within 5ms else fail "the PING that armed it counts"; }
+}

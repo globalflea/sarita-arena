@@ -1,0 +1,24 @@
+# First record, id and states: 1100 0000 = c0, id 05, two states: 1 000000 0 = 80; 0 000000 1 = 01 then 0000011 0 = 06.
+#   c0 05 02 80 01 06 (6 bytes)
+# Second, name only (slot 8, the top bit of the second byte): 01 80 48 69 (4 bytes). Third, nothing: 00.
+# Together 11, with tag and len 14 = 0e.
+vector: three records
+type: M
+way: both
+bytes: 07 00 0e  c0 05 02 80 01 06  01 80 48 69  00
+value: {"tag": 7, "records": [{"id": 5, "states": {"items": [{"on": true}, {"on": false, "q": 3}]}}, {"name": "Hi"}, {}]}
+
+vector: no records
+type: M
+way: both
+bytes: 07 00 03
+value: {"tag": 7, "records": []}
+
+# The length, at byte 1, ends inside the text of the second record. What disagrees with the bytes is the length.
+fail: the block ends too early
+type: M
+way: decode
+bytes: 07 00 07  00  01 80 48
+path: len
+at: 1.0
+reason: length

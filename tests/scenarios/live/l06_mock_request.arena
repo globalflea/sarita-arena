@@ -1,0 +1,10 @@
+// Probe l06: a mock's own request to the service (`Request`), and its answer back at the mock. expect: pass
+scenario "Mock request" {
+    topology { node Tester: "client"; node Probe: "uut"; mock Late: "caller.grl"; }
+    rule Task agenda "Init" { at 0ms then
+        emit Tester -> Late: "POST" path "/task" payload { "id": 7 } as task;
+        expect response task within 500ms { status == 200; };
+        expect delivery Probe -> Late: "RESPONSE" where body.status == 202 within 1s;
+    }
+    invariants { eventually within 1500ms: (Event.Type == "ANSWERED" && Event.Data.status == 202); }
+}

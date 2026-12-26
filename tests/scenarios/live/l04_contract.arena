@@ -1,0 +1,8 @@
+// Probe l04: conformance mode, the service answers id as a number where the contract says string. expect: fail
+scenario "Conformance" {
+    topology { node Tester: "client"; node Probe: "uut"; }
+    rule Order agenda "Init" { at 0ms then
+        emit Tester -> Probe: "POST" path "/orders" payload { "item": "lamp" } as order;
+        expect response order within 1s { status == 201; };
+    }
+}

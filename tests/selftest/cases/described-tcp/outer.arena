@@ -1,0 +1,37 @@
+// Self-test case "described-tcp": a unit under test that speaks a described protocol over TCP. The
+// unit is the test program registers-unit (100 registers; reading address 9001 makes it answer with bytes that are no
+// message); the description is Protocols/modbus-tcp.
+// expect: pass
+scenario "Registers over a described protocol" {
+    topology {
+        node Tester: "client";
+        node Other: "gets what nobody asked for";
+        node Device: "unit under test";
+    }
+    rule Write "Write a register and read it back" agenda "Init" {
+        at 0ms then
+            emit Tester -> Device: "WriteSingle" payload { "header": { "unit": 1 }, "body": { "address": 4, "value": 4711 } } as write;
+            require response write within 3s { type == "WriteSingle"; message.body.value == 4711; };
+            emit Tester -> Device: "ReadHoldingRequest" payload { "header": { "unit": 1 }, "body": { "address": 3, "quantity": 2 } } as read;
+            require response read within 3s { type == "ReadHoldingResponse"; message.body.values[0] == 30; message.body.values[1] == 4711; };
+            emit Tester -> Device: "ReadHoldingRequest" payload { "header": { "unit": 1 }, "body": { "address": 500, "quantity": 1 } } as outside;
+            require response outside within 3s { type == "Refusal"; message.body.code == "illegal_address"; };
+            scene "Broken";
+    }
+    rule Break "Get an answer that is no message" agenda "Broken" {
+        at 500ms then
+            emit Tester -> Device: "ReadHoldingRequest" payload { "header": { "unit": 1 }, "body": { "address": 9001, "quantity": 1 } };
+            require delivery Device -> Other: "MALFORMED" where body.field == "header.protocol" && body.bytes == "deadbeef" within 3s;
+            require delivery Device -> *: "UUT_DISCONNECTED" where body.closedBy == "arena" && body.unanswered == 1 && body.origin.connection == 1 within 3s;
+    }
+    rule Again "The next request makes a new connection" agenda "Broken" {
+        when Event.Type == "MALFORMED" then
+            emit Tester -> Device: "ReadHoldingRequest" payload { "header": { "unit": 1 }, "body": { "address": 4, "quantity": 1 } } as again;
+            require response again within 3s { message.body.values[0] == 4711; };
+            require delivery Device -> *: "UUT_CONNECTED" where body.origin.connection == 2 && body.origin.transport == "tcp" within 3s;
+    }
+    invariants {
+        // An answer says on which connection it came.
+        always (Event.Type != "DELIVERED" || Event.Delivery.exchange == null || Event.Delivery["from"] != "Device" || Event.Delivery.origin.connection >= 1);
+    }
+}

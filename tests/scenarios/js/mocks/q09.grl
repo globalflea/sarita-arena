@@ -1,0 +1,2 @@
+rule Price salience 10 { when request.method == "POST" && request.path == "/price" then Handle("price", request.body); Complete(); }
+rule Start { when start == true then Record("TOTAL", { "total": Total(2, 4.25) }); Complete(); }

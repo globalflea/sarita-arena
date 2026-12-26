@@ -1,0 +1,9 @@
+// The last bit of a part is the top bit of its last byte.
+
+protocol "chain_lsb" {
+    endian: little; bits: lsb_first; transport: udp;
+    message: M;
+}
+
+chain State { part { a: u7 } part { b: u15 } }
+message M { s: State }

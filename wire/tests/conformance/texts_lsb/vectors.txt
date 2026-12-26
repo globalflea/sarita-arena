@@ -1,0 +1,6 @@
+# From the bottom up: A + '1' * 2^6 + n * 2^12 = 1 + 49 * 64 + 5 * 4096 = 1 + 3136 + 20480 = 23617 = 0x5c41.
+vector: codes from the bottom up
+type: M
+way: both
+bytes: 41 5c
+value: {"s": "A1", "n": 5}

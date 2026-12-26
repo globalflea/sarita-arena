@@ -1,0 +1,16 @@
+// Self-test case "action-overrun", outer run's environment: the inner run writes its JSON report and its trace to the
+// case's output folder (SELFTEST_CASE_OUT, set by tests/selftest/run.sh), where the outer scenario's shell actions
+// read them.
+environment "outer" {
+    uut Inner {
+        protocol: "http";
+        url: "http://127.0.0.1:${SELFTEST_PORT}";
+        start: "${ARENA_BIN} run inner.arena --env inner-env.arena --max-duration 2s --report json --trace ${SELFTEST_CASE_OUT}/inner.jsonl > ${SELFTEST_CASE_OUT}/report.json";
+        cwd: ".";
+        env { OUTER_URL: "${Receiver.url}"; }
+        ready: "GET /health";
+        readyTimeout: 20s;
+        logs: capture;
+    }
+    mock Receiver { protocol: "http"; listen: "127.0.0.1:0"; }
+}

@@ -1,0 +1,1 @@
+The expected output is the Rust tool's own (reviewed 2026-11-17), not the Swift tool's: a rule engine error: the Swift tool printed a Swift enum dump, the Rust tool plain text.

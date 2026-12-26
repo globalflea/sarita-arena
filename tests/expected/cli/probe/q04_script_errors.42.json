@@ -1,0 +1,186 @@
+{
+  "activeScene" : "Init",
+  "allBarriersSatisfied" : true,
+  "assertionFailures" : [
+
+  ],
+  "barrierFailures" : [
+
+  ],
+  "failures" : [
+    {
+      "frames" : [
+        1
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena",
+        "line" : 7
+      },
+      "message" : "mock Syntax: script q04_syntax.mjs: SyntaxError: Unexpected end of input (at $ROOT\/tests\/scenarios\/js\/mocks\/q04_syntax.mjs:3:1)",
+      "rule" : "mock Syntax",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena:7:9: runtime failed: mock Syntax: script q04_syntax.mjs: SyntaxError: Unexpected end of input (at $ROOT\/tests\/scenarios\/js\/mocks\/q04_syntax.mjs:3:1)",
+      "timeMicros" : 0
+    },
+    {
+      "frames" : [
+        2
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena",
+        "line" : 8
+      },
+      "message" : "mock Throws: script q04_throws.mjs: TypeError: not today (at <anonymous> ($ROOT\/tests\/scenarios\/js\/mocks\/q04_throws.mjs:2:11))",
+      "rule" : "mock Throws",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena:8:9: runtime failed: mock Throws: script q04_throws.mjs: TypeError: not today (at <anonymous> ($ROOT\/tests\/scenarios\/js\/mocks\/q04_throws.mjs:2:11))",
+      "timeMicros" : 0
+    },
+    {
+      "frames" : [
+        3
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena",
+        "line" : 9
+      },
+      "message" : "mock Missing: script q04_missing.mjs: Error: cannot load module $ROOT\/tests\/scenarios\/js\/mocks\/q04_nowhere.mjs: The file “q04_nowhere.mjs” couldn’t be opened because there is no such file.",
+      "rule" : "mock Missing",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena:9:9: runtime failed: mock Missing: script q04_missing.mjs: Error: cannot load module $ROOT\/tests\/scenarios\/js\/mocks\/q04_nowhere.mjs: The file “q04_nowhere.mjs” couldn’t be opened because there is no such file.",
+      "timeMicros" : 0
+    },
+    {
+      "frames" : [
+        4
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena",
+        "line" : 10
+      },
+      "message" : "mock Target: defineMachine: A → GET \/x: target 'Nowhere' is not in 'states'",
+      "rule" : "mock Target",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena:10:9: runtime failed: mock Target: defineMachine: A → GET \/x: target 'Nowhere' is not in 'states'",
+      "timeMicros" : 0
+    },
+    {
+      "frames" : [
+        5
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena",
+        "line" : 11
+      },
+      "message" : "mock NotMachine: q04_ok.mjs must export defineMachine(…) to be a mock's rules; a module with functions and handlers goes in [script: …] next to a .grl file",
+      "rule" : "mock NotMachine",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena:11:9: runtime failed: mock NotMachine: q04_ok.mjs must export defineMachine(…) to be a mock's rules; a module with functions and handlers goes in [script: …] next to a .grl file",
+      "timeMicros" : 0
+    },
+    {
+      "frames" : [
+        12
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena",
+        "line" : 12
+      },
+      "message" : "Run: InternalError: interrupted (at Spin ($ROOT\/tests\/scenarios\/js\/mocks\/q04_ok.mjs:5:1))",
+      "rule" : "mock Run",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena:12:9: runtime failed: Run: InternalError: interrupted (at Spin ($ROOT\/tests\/scenarios\/js\/mocks\/q04_ok.mjs:5:1))",
+      "timeMicros" : 11000
+    },
+    {
+      "frames" : [
+        14
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena",
+        "line" : 12
+      },
+      "message" : "Run: RangeError: Maximum call stack size exceeded (at go ($ROOT\/tests\/scenarios\/js\/mocks\/q04_ok.mjs:6:45))",
+      "rule" : "mock Run",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena:12:9: runtime failed: Run: RangeError: Maximum call stack size exceeded (at go ($ROOT\/tests\/scenarios\/js\/mocks\/q04_ok.mjs:6:45))",
+      "timeMicros" : 11000
+    },
+    {
+      "frames" : [
+        16
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena",
+        "line" : 12
+      },
+      "message" : "Run: InternalError: out of memory (at Greedy ($ROOT\/tests\/scenarios\/js\/mocks\/q04_ok.mjs:7:75))",
+      "rule" : "mock Run",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena:12:9: runtime failed: Run: InternalError: out of memory (at Greedy ($ROOT\/tests\/scenarios\/js\/mocks\/q04_ok.mjs:7:75))",
+      "timeMicros" : 11000
+    },
+    {
+      "frames" : [
+        18
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena",
+        "line" : 12
+      },
+      "message" : "Run: the script's result is not JSON: invalid JSON at line 1, column 1: expected value at line 1 column 1",
+      "rule" : "mock Run",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q04_script_errors.arena:12:9: runtime failed: Run: the script's result is not JSON: invalid JSON at line 1, column 1: expected value at line 1 column 1",
+      "timeMicros" : 11000
+    }
+  ],
+  "interrupted" : false,
+  "pendingChecks" : [
+
+  ],
+  "runtimeErrors" : [
+    "00:00:00.000: mock Syntax: script q04_syntax.mjs: SyntaxError: Unexpected end of input (at $ROOT\/tests\/scenarios\/js\/mocks\/q04_syntax.mjs:3:1)",
+    "00:00:00.000: mock Throws: script q04_throws.mjs: TypeError: not today (at <anonymous> ($ROOT\/tests\/scenarios\/js\/mocks\/q04_throws.mjs:2:11))",
+    "00:00:00.000: mock Missing: script q04_missing.mjs: Error: cannot load module $ROOT\/tests\/scenarios\/js\/mocks\/q04_nowhere.mjs: The file “q04_nowhere.mjs” couldn’t be opened because there is no such file.",
+    "00:00:00.000: mock Target: defineMachine: A → GET \/x: target 'Nowhere' is not in 'states'",
+    "00:00:00.000: mock NotMachine: q04_ok.mjs must export defineMachine(…) to be a mock's rules; a module with functions and handlers goes in [script: …] next to a .grl file",
+    "00:00:00.011: Run: InternalError: interrupted (at Spin ($ROOT\/tests\/scenarios\/js\/mocks\/q04_ok.mjs:5:1))",
+    "00:00:00.011: Run: RangeError: Maximum call stack size exceeded (at go ($ROOT\/tests\/scenarios\/js\/mocks\/q04_ok.mjs:6:45))",
+    "00:00:00.011: Run: InternalError: out of memory (at Greedy ($ROOT\/tests\/scenarios\/js\/mocks\/q04_ok.mjs:7:75))",
+    "00:00:00.011: Run: the script's result is not JSON: invalid JSON at line 1, column 1: expected value at line 1 column 1"
+  ],
+  "scenario" : "Script errors probe",
+  "status" : "FAILED",
+  "totalEvents" : 18,
+  "violations" : [
+
+  ]
+}

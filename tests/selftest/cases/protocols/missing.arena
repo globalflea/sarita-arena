@@ -1,0 +1,4 @@
+// Self-test case "protocols": a component that does not say its protocol.
+environment "missing" {
+    mock Receiver { listen: "127.0.0.1:0"; }
+}

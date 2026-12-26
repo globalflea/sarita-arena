@@ -1,0 +1,10 @@
+// The length counts the whole struct, itself too, also when it is not the first field.
+
+protocol "length_of_self" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+message M { tag: u8, len: u8 @length_of(self), data: bytes }
+struct Inner { len: u8 @length_of(self), data: bytes }
+message Two { a: Inner, b: Inner }

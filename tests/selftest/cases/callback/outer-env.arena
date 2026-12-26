@@ -1,0 +1,15 @@
+// Self-test case "callback", outer run's environment: the unit under test is a second sarita-arena-runner running
+// inner.arena. ARENA_BIN and SELFTEST_PORT (the case's own ports) are set by tests/selftest/run.sh.
+environment "outer" {
+    uut Inner {
+        protocol: "http";
+        url: "http://127.0.0.1:${SELFTEST_PORT}";
+        start: "${ARENA_BIN} run inner.arena --env inner-env.arena --max-duration 2s";
+        cwd: ".";
+        env { OUTER_URL: "${Receiver.url}"; }
+        ready: "GET /health";
+        readyTimeout: 20s;
+        logs: capture;
+    }
+    mock Receiver { protocol: "http"; listen: "127.0.0.1:0"; }
+}

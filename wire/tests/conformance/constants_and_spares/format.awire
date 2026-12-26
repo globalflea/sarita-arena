@@ -1,0 +1,8 @@
+// Constants and spares.
+
+protocol "constants_and_spares" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+message M { k: u4 = 10, _: u2, on: bool = true, _: bool, t: text(2) = "Hi", h: bytes(2) = "c0de", n: i16 = -2, _: bytes(1), x: u8 }

@@ -1,0 +1,4 @@
+⚠️ 'Planted order bug' has no `expect … within`, no `invariants` and no LTL check: a lost message makes it stop early and pass. Add liveness checks such as `expect delivery A -> B: "X" within 30s else fail` before trusting a clean exploration.
+🔎 Exploring 'Planted order bug': seed 42, runs of 00:00:02.000
+   natural run: passes, 0 message choice points
+✅ every run with ≤ 1 lost message among the first 500 message choices: no failure (1 runs)

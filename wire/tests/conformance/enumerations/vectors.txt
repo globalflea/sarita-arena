@@ -1,0 +1,25 @@
+# busy = 3 = 0011, left = -1 = 1111.
+vector: names
+type: M
+way: both
+bytes: 3f
+value: {"kind": "busy", "side": "left"}
+
+vector: numbers for values without a name
+type: M
+way: both
+bytes: 71
+value: {"kind": 7, "side": 1}
+
+vector: a name's number may be given
+type: M
+way: encode
+bytes: 3f
+value: {"kind": 3, "side": -1}
+
+fail: an unknown name
+type: M
+way: encode
+value: {"kind": "asleep", "side": 0}
+path: kind
+reason: unknown_name

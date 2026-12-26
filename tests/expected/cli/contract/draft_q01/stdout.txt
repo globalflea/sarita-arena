@@ -1,0 +1,335 @@
+openapi: 3.1.0
+info:
+  title: H
+  version: draft
+paths:
+  /all:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                "n":
+                  type: integer
+              required:
+              - "n"
+              examples:
+              - "n": 3
+      responses:
+        "201":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  arena:
+                    type: object
+                    properties:
+                      scenario:
+                        type: string
+                      scene:
+                        type: string
+                      seed:
+                        type: integer
+                      time:
+                        type: integer
+                    required:
+                    - scenario
+                    - scene
+                    - seed
+                    - time
+                  label:
+                    type: string
+                  "n":
+                    type: integer
+                  path:
+                    type: string
+                  self:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      index:
+                        type: integer
+                      template:
+                        type: string
+                    required:
+                    - id
+                    - index
+                    - template
+                  state:
+                    type: string
+                required:
+                - arena
+                - label
+                - "n"
+                - path
+                - self
+                - state
+                examples:
+                - arena:
+                    scenario: Handler effects probe
+                    scene: Init
+                    seed: 42
+                    time: 12000
+                  label: probe
+                  "n": 3
+                  path: /all
+                  self:
+                    id: H
+                    index: 1
+                    template: H
+                  state: Idle
+  /bad:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+              examples:
+              - POST
+      responses:
+        "501":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  input:
+                    type: object
+                    properties:
+                      method:
+                        type: string
+                      path:
+                        type: string
+                    required:
+                    - method
+                    - path
+                  state:
+                    type: string
+                required:
+                - error
+                - input
+                - state
+                examples:
+                - error: unhandled
+                  input:
+                    method: POST
+                    path: /bad
+                  state: Idle
+  /boom:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+              examples:
+              - POST
+      responses:
+        "501":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  input:
+                    type: object
+                    properties:
+                      method:
+                        type: string
+                      path:
+                        type: string
+                    required:
+                    - method
+                    - path
+                  state:
+                    type: string
+                required:
+                - error
+                - input
+                - state
+                examples:
+                - error: error
+                  input:
+                    method: POST
+                    path: /boom
+                  state: Idle
+  /compute/{computeId}:
+    get:
+      parameters:
+      - name: computeId
+        in: path
+        schema:
+          type: string
+        required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+              examples:
+              - GET
+      responses:
+        "200":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  draw:
+                    type: number
+                  pair:
+                    type: object
+                    properties:
+                      all:
+                        type: array
+                        items:
+                          type:
+                          - array
+                          - boolean
+                          - "null"
+                          - number
+                          - object
+                          - string
+                          properties:
+                            four:
+                              type: integer
+                          required:
+                          - four
+                          items:
+                            type: integer
+                      count:
+                        type: integer
+                      kinds:
+                        type: array
+                        items:
+                          type: string
+                    required:
+                    - all
+                    - count
+                    - kinds
+                  square:
+                    type: integer
+                  stamp:
+                    type: string
+                required:
+                - draw
+                - pair
+                - square
+                - stamp
+                examples:
+                - draw: 0.6174551888378907
+                  pair:
+                    all:
+                    - 1
+                    - two
+                    - - 3
+                    - four: 4
+                    - null
+                    - true
+                    - 1.5
+                    count: 7
+                    kinds:
+                    - number
+                    - string
+                    - object
+                    - object
+                    - object
+                    - boolean
+                    - number
+                  square: 25
+                  stamp: 1970-01-01T00:00:00.302Z Thu Jan 01 1970 00:00:00 GMT+0000 02/03/2026, 04:05:00 AM
+  /nobody:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+              examples:
+              - POST
+      responses:
+        "501":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  input:
+                    type: object
+                    properties:
+                      method:
+                        type: string
+                      path:
+                        type: string
+                    required:
+                    - method
+                    - path
+                  state:
+                    type: string
+                required:
+                - error
+                - input
+                - state
+                examples:
+                - error: error
+                  input:
+                    method: POST
+                    path: /nobody
+                  state: Idle
+  /noname:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+              examples:
+              - POST
+      responses:
+        "501":
+          description: observed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  input:
+                    type: object
+                    properties:
+                      method:
+                        type: string
+                      path:
+                        type: string
+                    required:
+                    - method
+                    - path
+                  state:
+                    type: string
+                required:
+                - error
+                - input
+                - state
+                examples:
+                - error: error
+                  input:
+                    method: POST
+                    path: /noname
+                  state: Idle

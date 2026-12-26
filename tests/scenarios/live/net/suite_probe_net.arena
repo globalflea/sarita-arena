@@ -1,0 +1,8 @@
+// Net adapter equivalence (step 5): suite_probe.arena through the net adapter. expect: pass
+suite "Probe (live)" {
+    environment: "env_probe_suite.arena";
+    scenarios: ["../suites/l06_order.arena", "../suites/l06_order.arena"];
+    timeout: 2s;
+    beforeEach { shell "echo next scenario"; }
+    afterAll { shell "echo suite finished"; }
+}

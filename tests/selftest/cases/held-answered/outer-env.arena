@@ -1,0 +1,12 @@
+// Self-test case "held-answered", outer run's environment. ARENA_BIN and SELFTEST_PORT are set by tests/selftest/run.sh.
+environment "outer" {
+    uut Inner {
+        protocol: "http";
+        url: "http://127.0.0.1:${SELFTEST_PORT}";
+        start: "${ARENA_BIN} run inner.arena --env inner-env.arena --max-duration 2s";
+        cwd: ".";
+        ready: "GET /health";
+        readyTimeout: 20s;
+        logs: capture;
+    }
+}

@@ -1,0 +1,81 @@
+vector: one value
+type: M
+way: both
+bytes: 01 ff
+value: {"k": 1, "body": {"x": -1}}
+message: A
+
+vector: a range
+type: M
+way: both
+bytes: 03 01 02
+value: {"k": 3, "body": {"y": 258}}
+message: B
+
+vector: the ends of a range
+type: M
+way: both
+bytes: 80 07
+value: {"k": 128, "body": "07"}
+message: M
+
+vector: anything else
+type: M
+way: both
+bytes: 7f 01 02 03
+value: {"k": 127, "body": "010203"}
+message: M
+
+# The message names the arm, and the arm has one value.
+vector: chosen by the message's name
+type: M
+way: encode
+as: A
+bytes: 01 05
+value: {"body": {"x": 5}}
+
+fail: an arm of several values
+type: M
+way: encode
+as: B
+value: {"body": {"y": 5}}
+path: k
+reason: selector
+
+fail: the deciding field missing
+type: M
+way: encode
+value: {"body": {"y": 5}}
+path: k
+reason: selector
+
+# 0000001 1.
+vector: by two fields
+type: Pair
+way: both
+bytes: 03 fe
+value: {"k": 1, "on": true, "body": {"x": -2}}
+message: A
+
+# 0000101 1.
+vector: by two fields, a range
+type: Pair
+way: both
+bytes: 0b 01 02
+value: {"k": 5, "on": true, "body": "0102"}
+
+# 0000101 0: no arm for (5, false).
+fail: no arm
+type: Pair
+way: decode
+bytes: 0a 01 02
+path: body
+at: 1.0
+reason: no_arm
+
+fail: no arm to write
+type: Pair
+way: encode
+value: {"k": 9, "on": true, "body": "0102"}
+path: body
+reason: no_arm

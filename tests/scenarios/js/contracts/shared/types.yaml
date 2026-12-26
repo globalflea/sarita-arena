@@ -1,0 +1,19 @@
+# Probe q05: shared schemas. `#/Money` here resolves against the root document in both tools,
+# so the contract's POST schemas cannot be used.
+Item:
+  type: object
+  required: [id, name, price]
+  properties:
+    id: { type: string, pattern: "^I-[0-9]+$" }
+    name: { type: string, minLength: 1 }
+    price: { $ref: "#/Money" }
+    tags: { type: array, items: { type: string }, maxItems: 3 }
+NewItem:
+  type: object
+  required: [name, price]
+  additionalProperties: false
+  properties:
+    name: { type: string, minLength: 1 }
+    price: { $ref: "#/Money" }
+    tags: { type: array, items: { type: string } }
+Money: { type: number, exclusiveMinimum: 0 }

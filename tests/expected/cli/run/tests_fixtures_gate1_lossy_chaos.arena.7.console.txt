@@ -1,0 +1,27 @@
+🏟️ Sarita Arena: Executing Scenario 'gate1_lossy_chaos.arena'
+==================================================================
+1. Resolving scenario & dependencies...
+   • Scenario Name:  Gate1 lossy
+   • Nodes Defined:  3
+   • Links Active:   3
+   • Mocks Defined:  0
+   • Rules Compiled: 3
+2. Performing static semantic validation...
+   • Validation:     PASSED (Zero reference errors)
+3. Compiling virtual simulation plan...
+   • Mesh topology, barriers, and blackboard initialized.
+4. Executing scenario on SimulationClock (limit: 00:00:10.000)...
+
+==================================================================
+📊 SCENARIO EXECUTION REPORT
+==================================================================
+   • Status:                 PASSED ✅
+   • Scenario Name:          Gate1 lossy
+   • Active Scene:           Init
+   • Events Processed:       4400
+   • Barriers Satisfied:     true
+   • Runtime Errors:          0
+   • Barrier Failures:        0
+   • Assertion Failures:      0
+   • Invariant Violations:    0
+==================================================================

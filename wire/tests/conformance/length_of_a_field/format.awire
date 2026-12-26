@@ -1,0 +1,10 @@
+// Length of a field.
+
+protocol "length_of_a_field" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+struct Item { x: u16 }
+message M { n: u4 @length_of(items), k: u4, items: [Item], z: u8 }
+message Bits { n: u8 @length_of(a), m: u8 @length_of(b), a: [bool], b: [bool] }

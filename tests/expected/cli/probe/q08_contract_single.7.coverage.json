@@ -1,0 +1,29 @@
+{
+  "mocks" : {
+    "Shop" : {
+      "operations" : {
+        "GET \/items\/{id}" : 3,
+        "POST \/items" : 4
+      },
+      "ruleSources" : {
+
+      },
+      "rules" : {
+        "Broken" : 1,
+        "Create" : 1,
+        "Created" : 2,
+        "Get" : 2,
+        "Missing" : 1,
+        "Other" : 1,
+        "Teapot" : 1
+      },
+      "states" : {
+        "Idle" : 1
+      },
+      "transitions" : {
+
+      },
+      "unhandled" : 0
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+ "exit": "0",
+ "status": "PASSED",
+ "failures": [],
+ "frames": [
+  "Tester:POST",
+  "Probe:DELIVERED",
+  "Gateway:DELIVERED",
+  "Probe:DELIVERED",
+  "Expect:EXPECTATION_MET",
+  "Tester:DELIVERED",
+  "Expect:EXPECTATION_MET",
+  "Expect:EXPECTATION_MET"
+ ],
+ "uutLog": false,
+ "junit": {
+  "testcases": [
+   "Through a proxy"
+  ],
+  "counts": {
+   "failure": 0,
+   "flakyFailure": 0,
+   "rerunFailure": 0,
+   "error": 0
+  },
+  "testsuites": [
+   "<testsuite name=\"Sarita Arena\" tests=\"1\" failures=\"0\">"
+  ]
+ },
+ "leftovers": []
+}

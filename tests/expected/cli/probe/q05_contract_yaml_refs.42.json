@@ -1,0 +1,223 @@
+{
+  "activeScene" : "Init",
+  "allBarriersSatisfied" : true,
+  "assertionFailures" : [
+
+  ],
+  "barrierFailures" : [
+
+  ],
+  "failures" : [
+    {
+      "frames" : [
+        10,
+        11
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items request: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena:6:9: contract failed: Shop: POST \/items request: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        13,
+        14
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items request: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena:6:9: contract failed: Shop: POST \/items request: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        16,
+        17
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items request: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena:6:9: contract failed: Shop: POST \/items request: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        19,
+        20
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items request: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena:6:9: contract failed: Shop: POST \/items request: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        28,
+        29
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena",
+        "line" : 6
+      },
+      "message" : "Shop: DELETE \/items\/1 is not in its contract (Shop)",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena:6:9: contract failed: Shop: DELETE \/items\/1 is not in its contract (Shop)",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        31,
+        32
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena",
+        "line" : 6
+      },
+      "message" : "Shop: GET \/stock is not in its contract (Shop)",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena:6:9: contract failed: Shop: GET \/stock is not in its contract (Shop)",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        43,
+        44
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items response 201: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena:6:9: contract failed: Shop: POST \/items response 201: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "timeMicros" : 14000
+    },
+    {
+      "frames" : [
+        46,
+        47
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items response 201: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena:6:9: contract failed: Shop: POST \/items response 201: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "timeMicros" : 14000
+    },
+    {
+      "frames" : [
+        48,
+        49
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena",
+        "line" : 6
+      },
+      "message" : "Shop: POST \/items response 201: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena:6:9: contract failed: Shop: POST \/items response 201: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "timeMicros" : 14000
+    },
+    {
+      "frames" : [
+        51,
+        52
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena",
+        "line" : 6
+      },
+      "message" : "Shop: GET \/items\/1?full=yes response 200: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena:6:9: contract failed: Shop: GET \/items\/1?full=yes response 200: schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#\/Money from id #",
+      "timeMicros" : 14000
+    },
+    {
+      "frames" : [
+        54,
+        55
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena",
+        "line" : 6
+      },
+      "message" : "Shop: GET \/items\/9 response 404: (body) must have required property 'error'",
+      "rule" : "contract Shop",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q05_contract_yaml_refs.arena:6:9: contract failed: Shop: GET \/items\/9 response 404: (body) must have required property 'error'",
+      "timeMicros" : 14000
+    }
+  ],
+  "interrupted" : false,
+  "pendingChecks" : [
+
+  ],
+  "runtimeErrors" : [
+
+  ],
+  "scenario" : "Contract probe",
+  "status" : "FAILED",
+  "totalEvents" : 38,
+  "violations" : [
+
+  ]
+}

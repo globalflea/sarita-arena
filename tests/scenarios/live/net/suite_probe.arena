@@ -1,0 +1,9 @@
+// Net adapter equivalence (step 5): ../suites/s04_live.arena with a shell hook instead of its http hook, with the
+// built-in transports; suite_probe_net.arena is the same suite through the net adapter. expect: pass
+suite "Probe (live)" {
+    environment: "../env_probe.arena";
+    scenarios: ["../suites/l06_order.arena", "../suites/l06_order.arena"];
+    timeout: 2s;
+    beforeEach { shell "echo next scenario"; }
+    afterAll { shell "echo suite finished"; }
+}

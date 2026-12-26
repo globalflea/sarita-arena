@@ -1,0 +1,5 @@
+🔁 Replaying $OUT/replay-fixtures/cancel_naive_ties/cx.json: 'Checkout_CancelRace_Naive', schedule 1, 1 logged choices
+   - reordered: Psp -> Shop: "PAYMENT_SUCCEEDED" at 00:00:00.120, ahead of Customer -> Shop: CANCEL (order)
+   fails at t=00:00:00.120: Examples/CheckoutExample/Scenarios/explore_cancel_race_naive.arena:43:9: invariant failed: ❌ [FAILED] Rule 'always not (((Shared.Coordinator.shipped == true) && (Shared.Coordinator.cancelled == true)));' at 00:00:00.120 (frame #6): Invariant 'not (((Shared.Coordinator.shipped == true) && (Shared.Coordinator.cancelled == true)))' failed at frame 6 (SHARE) (expected always not (((Shared.Coordinator.shipped == true) && (Shared.Coordinator.cancelled == true)));; actual frame #7 Coordinator SHARE Coordinator: {"cancelled":true})
+   reproduced: 1 failure(s), first at t=00:00:00.120
+   trace: $OUT/replay/cancel_naive_ties_cx/trace.jsonl

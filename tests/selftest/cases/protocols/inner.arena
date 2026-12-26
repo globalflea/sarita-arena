@@ -1,0 +1,4 @@
+// Self-test case "protocols": the scenario of the runs that are refused.
+scenario "Inner: never started" {
+    topology { mock Receiver: "../../mocks/receiver.grl"; }
+}

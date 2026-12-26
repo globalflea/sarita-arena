@@ -1,0 +1,8 @@
+// Enumerations.
+
+protocol "enumerations" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+message M { kind: u4 enum { idle = 0, busy = 3 }, side: i4 enum { left = -1 } }

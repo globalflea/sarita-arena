@@ -1,0 +1,25 @@
+// Self-test case "documented-failure", inner run: a documented scenario whose documented check fails.
+
+/// # Panel start-up
+///
+/// The panel must report *ready*.
+scenario "Inner: a documented check that fails" {
+    topology {
+        node Outer: "uut";
+        mock Panel: "../../mocks/panel.grl";
+    }
+    /// Why the rule is here.
+    rule Probe {
+        at 200ms then
+            /**
+             * Never true:
+             *   - the reader learns why it matters.
+             */
+            expect that 1 == 2 else fail "the panel is ready";
+            expect that 1 == 1;
+    }
+    invariants {
+        /// Nothing records this one either.
+        eventually within 1s: (Event.Type == "NOTHING_RECORDS_THIS");
+    }
+}

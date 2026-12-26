@@ -1,0 +1,9 @@
+scenario "Adapter both ways" {
+    topology { node Tester: "client"; node Line: "uut"; mock Dev[1..2]: "dev.grl"; }
+    rule Go agenda "Init" { at 0ms then
+        emit Tester -> Line: "POST" path "/jobs?x=1" payload { "n": 7 } as job;
+        expect response job within 2s { status == 200; body.body.n == 7; body["path"] == "/jobs?x=1"; };
+        expect delivery Line -> Dev[*]: "Tick" times 4 within 2s;
+        expect delivery Line -> Dev[*]: POST "/echo" where body.n == 1 times 2 within 2s;
+    }
+}

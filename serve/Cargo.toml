@@ -1,0 +1,34 @@
+[package]
+name = "sarita-arena-serve"
+version = "0.1.0"
+edition = "2024"
+authors = ["globalflea <globalflea@users.noreply.github.com>"]
+description = "Serve mode of sarita-arena-runner: the tool as a local HTTP server (read-only in this piece)"
+license = "Apache-2.0"
+publish = false
+repository = "https://github.com/globalflea/sarita-arena"
+
+[lib]
+name = "sarita_arena_serve"
+path = "src/lib.rs"
+
+# Every crate below is one the live crate already builds with (the same
+# versions in Cargo.lock): this crate adds no crate to the lock file. It does not depend on the live crate.
+[dependencies]
+sarita-arena = { path = ".." }
+# Descriptions of binary message formats, for the catalogue (synchronous; the core uses it too).
+sarita-arena-wire = { path = "../wire" }
+serde_json = "1.0"
+thiserror = "2.0"
+# One multi-threaded runtime per `serve` command; `signal` for SIGINT/SIGTERM.
+tokio = { version = "1.43", features = ["rt-multi-thread", "net", "time", "sync", "signal", "macros"] }
+# The HTTP server (HTTP/1 only, as the live crate's listeners); no `json` or `query` features: queries are decoded here.
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+# Query decoding (`%XX`); already in the build through axum.
+percent-encoding = "2.3"
+
+[dev-dependencies]
+# The integration tests' HTTP client (plain HTTP on loopback; the live crate's reqwest).
+reqwest = { version = "0.12", default-features = false }
+# Raw requests (a Host header of the test's choosing, an oversized Content-Length).
+tokio = { version = "1.43", features = ["io-util"] }

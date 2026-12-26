@@ -1,0 +1,21 @@
+// Self-test case "net-tls", outer run's environment. The inner panel requires a client certificate, so the outer run
+// presents the test client certificate (its readiness check too).
+environment "outer" {
+    uut Inner {
+        protocol: "http";
+        url: "https://127.0.0.1:${SELFTEST_PORT}";
+        start: "${ARENA_BIN} run inner.arena --env inner-env.arena --max-duration 2s";
+        cwd: ".";
+        env { OUTER_URL: "${Receiver.url}"; }
+        ready: "GET /health";
+        readyTimeout: 20s;
+        logs: capture;
+        tls { ca: "${SELFTEST_CERTS}/ca.pem"; cert: "${SELFTEST_CERTS}/client.pem"; key: "${SELFTEST_CERTS}/client.key"; }
+    }
+    mock Receiver {
+        protocol: "http";
+        listen: "127.0.0.1:0";
+        tls { cert: "${SELFTEST_CERTS}/server.pem"; key: "${SELFTEST_CERTS}/server.key";
+              clientCa: "${SELFTEST_CERTS}/ca.pem"; clientCertificate: required; }
+    }
+}

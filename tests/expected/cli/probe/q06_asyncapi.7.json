@@ -1,0 +1,277 @@
+{
+  "activeScene" : "Init",
+  "allBarriersSatisfied" : true,
+  "assertionFailures" : [
+
+  ],
+  "barrierFailures" : [
+
+  ],
+  "failures" : [
+    {
+      "frames" : [
+        9,
+        10
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena",
+        "line" : 6
+      },
+      "message" : "P2: message on plant\/7\/cmd: \/op must be equal to one of the allowed values",
+      "rule" : "contract P2",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena:6:9: contract failed: P2: message on plant\/7\/cmd: \/op must be equal to one of the allowed values",
+      "timeMicros" : 11000
+    },
+    {
+      "frames" : [
+        12,
+        13
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena",
+        "line" : 6
+      },
+      "message" : "P2: message on plant\/7\/other is not in its contract (Plant v2)",
+      "rule" : "contract P2",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena:6:9: contract failed: P2: message on plant\/7\/other is not in its contract (Plant v2)",
+      "timeMicros" : 11000
+    },
+    {
+      "frames" : [
+        17,
+        18
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena",
+        "line" : 7
+      },
+      "message" : "P3: message on \/plant\/1\/cmd is not in its contract (Plant v3)",
+      "rule" : "contract P3",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena:7:9: contract failed: P3: message on \/plant\/1\/cmd is not in its contract (Plant v3)",
+      "timeMicros" : 11000
+    },
+    {
+      "frames" : [
+        45,
+        46
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena",
+        "line" : 6
+      },
+      "message" : "P2: FAULT message: \/code must be >= 1",
+      "rule" : "contract P2",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena:6:9: contract failed: P2: FAULT message: \/code must be >= 1",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        47,
+        48
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena",
+        "line" : 6
+      },
+      "message" : "P2: sends HEARTBEAT, a message its contract (Plant v2) does not describe",
+      "rule" : "contract P2",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena:6:9: contract failed: P2: sends HEARTBEAT, a message its contract (Plant v2) does not describe",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        51,
+        52
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena",
+        "line" : 6
+      },
+      "message" : "P2: FAULT message: \/code must be >= 1",
+      "rule" : "contract P2",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena:6:9: contract failed: P2: FAULT message: \/code must be >= 1",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        53,
+        54
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena",
+        "line" : 6
+      },
+      "message" : "P2: sends HEARTBEAT, a message its contract (Plant v2) does not describe",
+      "rule" : "contract P2",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena:6:9: contract failed: P2: sends HEARTBEAT, a message its contract (Plant v2) does not describe",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        57,
+        58
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena",
+        "line" : 6
+      },
+      "message" : "P2: FAULT message: \/code must be >= 1",
+      "rule" : "contract P2",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena:6:9: contract failed: P2: FAULT message: \/code must be >= 1",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        59,
+        60
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena",
+        "line" : 6
+      },
+      "message" : "P2: sends HEARTBEAT, a message its contract (Plant v2) does not describe",
+      "rule" : "contract P2",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena:6:9: contract failed: P2: sends HEARTBEAT, a message its contract (Plant v2) does not describe",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        63,
+        64
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena",
+        "line" : 7
+      },
+      "message" : "P3: FAULT message: \/code must be >= 1",
+      "rule" : "contract P3",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena:7:9: contract failed: P3: FAULT message: \/code must be >= 1",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        65,
+        66
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena",
+        "line" : 7
+      },
+      "message" : "P3: sends HEARTBEAT, a message its contract (Plant v3) does not describe",
+      "rule" : "contract P3",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena:7:9: contract failed: P3: sends HEARTBEAT, a message its contract (Plant v3) does not describe",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        69,
+        70
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena",
+        "line" : 7
+      },
+      "message" : "P3: FAULT message: \/code must be >= 1",
+      "rule" : "contract P3",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena:7:9: contract failed: P3: FAULT message: \/code must be >= 1",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        71,
+        72
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena",
+        "line" : 7
+      },
+      "message" : "P3: sends HEARTBEAT, a message its contract (Plant v3) does not describe",
+      "rule" : "contract P3",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena:7:9: contract failed: P3: sends HEARTBEAT, a message its contract (Plant v3) does not describe",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        73,
+        74
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena",
+        "line" : 7
+      },
+      "message" : "P3: STATUS message: \/ok must be boolean",
+      "rule" : "contract P3",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q06_asyncapi.arena:7:9: contract failed: P3: STATUS message: \/ok must be boolean",
+      "timeMicros" : 12000
+    }
+  ],
+  "interrupted" : false,
+  "pendingChecks" : [
+
+  ],
+  "runtimeErrors" : [
+
+  ],
+  "scenario" : "AsyncAPI probe",
+  "status" : "FAILED",
+  "totalEvents" : 41,
+  "violations" : [
+
+  ]
+}

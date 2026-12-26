@@ -1,0 +1,1 @@
+❌ schema cannot be used: can't resolve reference urn:arena:contract:7300a585de8f9ae5#/Money from id #

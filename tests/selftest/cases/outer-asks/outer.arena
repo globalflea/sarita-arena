@@ -1,0 +1,25 @@
+// Self-test case "outer-asks": the mirror of "callback". The outer run's mock answers a task from the outer scenario
+// and then asks the inner run's mock with `Request`; its rule fires on the inner run's answer. The inner run checks
+// the request it got; its verdict must be PASSED.
+// expect: pass
+scenario "Outer: a mock asks the inner run" {
+    topology {
+        node Tester: "client";
+        node Inner: "uut";
+        mock Asker: "../../mocks/asker.grl";
+    }
+    rule Task agenda "Init" {
+        at 0ms then
+            emit Tester -> Asker: "POST" path "/task" as task;
+            expect response task within 100ms { status == 200; };
+            expect delivery Asker -> Inner: POST "/api/report" where body.done == 7 times 1 within 1s;
+            expect delivery Inner -> Asker: "RESPONSE" where body.status == 201 within 2s;
+    }
+    invariants {
+        always not (Event.Type == "MOCK_ERROR");
+        always not (Event.Type == "LIVE_ERROR");
+        eventually within 2s: (Event.Type == "INNER_ANSWERED" && Event.Data.status == 201 && Event.Data.reply == "yes");
+        always not (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "FAILED");
+        eventually within 4s: (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "PASSED");
+    }
+}

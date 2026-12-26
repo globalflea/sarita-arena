@@ -1,0 +1,9 @@
+// Arrays.
+
+protocol "arrays" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+struct Item { x: u8, y: u8 }
+message M { two: [u12; 2], n: u8 @count_of(items), items: [Item], tail: [u16] }

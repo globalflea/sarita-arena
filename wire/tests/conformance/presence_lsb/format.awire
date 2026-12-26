@@ -1,0 +1,9 @@
+// With `lsb_first` the first slot is the bottom bit, as every first field is, and the last bit of a byte is its top one.
+
+protocol "presence_lsb" {
+    endian: little; bits: lsb_first; transport: udp;
+    message: M;
+}
+
+message M { presence(bits: 7, extended) { 1 => a: u8, 7 => g: u8, 8 => h: u8 } }
+struct Plain { presence(bytes: 2) { 1 => a: u8, 9 => b: u8, 16 => c: u8 } }

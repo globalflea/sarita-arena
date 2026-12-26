@@ -1,0 +1,3 @@
+🔎 Exploring 'Planted retry bug': seed 42, runs of 00:00:05.000
+   natural run: passes, 2 message choice points
+✅ every run with ≤ 1 lost message among the first 500 message choices: no failure (3 runs)

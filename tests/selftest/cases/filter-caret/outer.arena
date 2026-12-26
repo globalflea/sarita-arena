@@ -1,0 +1,25 @@
+// Self-test case "filter-caret": a mistake in a filter expression on the command line is an
+// error with exit code 2 that names the line and column and prints the expression with a caret under the mistake;
+// `filter` prints the normal form of a good expression.
+// expect: pass
+// duration: 6s
+scenario "Outer: a bad filter expression is pointed at" {
+    topology {
+        node Tester: "client";
+        node Inner: "uut";
+        mock Receiver: "../../mocks/receiver.grl";
+    }
+    rule Mistakes {
+        at 4s then
+            shell "${ARENA_BIN} trace ${SELFTEST_CASE_OUT}/inner.jsonl --where 'type = ACTION_DONE and typo = 2' 2>&1" timeout 3s as bad;
+            shell "${ARENA_BIN} trace ${SELFTEST_CASE_OUT}/inner.jsonl --where 'type = ACTION_DONE and typo = 2' 2>&1 | tail -1 | awk '{ print index($0, \"^\") }'" timeout 3s as caret;
+            shell "${ARENA_BIN} filter 'SOURCE = Panel' 2>&1" timeout 3s as keyword;
+            shell "${ARENA_BIN} filter 'source=Panel AND (n>1 or n<3)'" timeout 3s as good;
+    }
+    rule Check {
+        at 5500ms then
+            require that bad.exit == 2 && bad.output contains "line 1, column 24: unknown field 'typo'"
+                && caret.json == 27 && keyword.exit == 2 && good.exit == 0
+                && good.output == "source = \"Panel\" and (n > 1 or n < 3)\n";
+    }
+}

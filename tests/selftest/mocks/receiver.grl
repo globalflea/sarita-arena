@@ -1,0 +1,18 @@
+// Self-test, outer run: receives the inner run's callback and checks it is as written (method, path, headers, body).
+
+rule Report "The callback as written" salience 10 {
+    when request.method == "POST" && request.path == "/api/report" && request.headers["x-one"] == "1"
+        && request.headers["x-two"] == "two" && request.headers["content-type"] == "application/json"
+        && request.body.done == 7
+    then Record("CALLBACK_OK", request.body); RespondWith(201, { "stored": true }, { "x-reply": "yes" }); Complete();
+}
+
+rule BadReport "A callback that is not as written" {
+    when request.method == "POST" && request.path == "/api/report"
+    then Record("CALLBACK_BAD", { "headers": request.headers, "body": request.body }); Respond(400, { "stored": false }); Complete();
+}
+
+rule Seen "The inner run tells what came back" {
+    when request.method == "POST" && request.path == "/seen"
+    then Respond(200, {}); Complete();
+}

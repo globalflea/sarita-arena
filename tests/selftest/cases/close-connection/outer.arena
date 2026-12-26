@@ -1,0 +1,16 @@
+// Self-test case "close-connection": the inner run's panel ends the connection of the outer scenario's request
+// without an answer (`CloseConnection()`): the outer run's request gets Arena's 599 at once, well before the inner
+// run ends.
+// expect: pass
+scenario "Outer: the inner panel closes the connection" {
+    topology { node Tester: "client"; node Inner: "uut"; }
+    rule Ask agenda "Init" {
+        at 0ms then
+            emit Tester -> Inner: "POST" path "/close" payload { "id": 7 } as ask;
+            expect response ask within 1s { status == 599; };
+    }
+    invariants {
+        always not (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "FAILED");
+        eventually within 4s: (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "PASSED");
+    }
+}

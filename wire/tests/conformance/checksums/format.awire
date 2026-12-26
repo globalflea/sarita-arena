@@ -1,0 +1,14 @@
+// Each algorithm over open data, so that the checksum trails it.
+
+protocol "checksums" {
+    endian: big; bits: msb_first; transport: udp;
+    message: Modbus;
+}
+
+message Modbus { d: bytes, c: u16 @checksum(crc16_modbus, of: d) @endian(little) }
+message Ccitt { d: bytes, c: u16 @checksum(crc16_ccitt_false, of: d) }
+message Xmodem { d: bytes, c: u16 @checksum(crc16_xmodem, of: d) }
+message Crc32 { d: bytes, c: u32 @checksum(crc32, of: d) }
+message Crc32c { d: bytes, c: u32 @checksum(crc32c, of: d) }
+message Sum { d: bytes, c: u8 @checksum(sum8, of: d) }
+message Xor { c: u8 @checksum(xor8, of: a..b), a: u8, b: bytes }

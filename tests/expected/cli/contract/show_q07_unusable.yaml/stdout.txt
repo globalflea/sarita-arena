@@ -1,0 +1,2 @@
+OpenAPI 3.1.0: Unusable
+  POST    /x  →  200  (JSON body)

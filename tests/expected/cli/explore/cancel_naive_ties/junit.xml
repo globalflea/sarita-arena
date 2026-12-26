@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Sarita Arena" tests="1" failures="1">
+  <testsuite name="Sarita Arena" tests="1" failures="1">
+    <testcase classname="Examples/CheckoutExample/Scenarios/explore_cancel_race_naive.arena" name="Checkout_CancelRace_Naive">
+      <failure message="$ROOT/Examples/CheckoutExample/Scenarios/explore_cancel_race_naive.arena:43:9: invariant failed: ❌ [FAILED] Rule &apos;always not (((Shared.Coordinator.shipped == true) &amp;&amp; (Shared.Coordinator.cancelled == true)));&apos; at 00:00:00.120 (frame #6): Invariant &apos;not (((Shared.Coordinator.shipped == true) &amp;&amp; (Shared.Coordinator.cancelled == true)))&apos; failed at frame 6 (SHARE) (expected always not (((Shared.Coordinator.shipped == true) &amp;&amp; (Shared.Coordinator.cancelled == true)));; actual frame #7 Coordinator SHARE Coordinator: {&quot;cancelled&quot;:true})" type="invariant">$ROOT/Examples/CheckoutExample/Scenarios/explore_cancel_race_naive.arena:43:9: invariant failed: ❌ [FAILED] Rule &apos;always not (((Shared.Coordinator.shipped == true) &amp;&amp; (Shared.Coordinator.cancelled == true)));&apos; at 00:00:00.120 (frame #6): Invariant &apos;not (((Shared.Coordinator.shipped == true) &amp;&amp; (Shared.Coordinator.cancelled == true)))&apos; failed at frame 6 (SHARE) (expected always not (((Shared.Coordinator.shipped == true) &amp;&amp; (Shared.Coordinator.cancelled == true)));; actual frame #7 Coordinator SHARE Coordinator: {&quot;cancelled&quot;:true})</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

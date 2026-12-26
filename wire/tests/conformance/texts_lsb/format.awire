@@ -1,0 +1,9 @@
+// Texts lsb.
+
+protocol "texts_lsb" {
+    endian: little; bits: lsb_first; transport: udp;
+    message: M;
+}
+
+encoding Six { 1..=26 => 'A'..='Z', 32 => ' ', 48..=57 => '0'..='9' }
+message M { s: text(2, Six), n: u4 }

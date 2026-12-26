@@ -1,0 +1,12 @@
+// Self-test case "inner-fails", inner run: everything the outer run sees is right, but the inner run's own check
+// fails (it waits for a frame nothing records).
+scenario "Inner: a panel whose own check fails" {
+    topology {
+        node Outer: "uut";
+        mock Panel: "../../mocks/panel.grl";
+    }
+    invariants {
+        always not (Event.Type == "MOCK_ERROR");
+        eventually within 1s: (Event.Type == "NOTHING_RECORDS_THIS");
+    }
+}

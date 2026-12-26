@@ -1,0 +1,19 @@
+[package]
+name = "sarita-arena-js"
+version = "0.1.0"
+edition = "2024"
+authors = ["globalflea <globalflea@users.noreply.github.com>"]
+description = "JavaScript for Sarita Arena: mock modules (defineMock, defineMachine) and JSON Schema validation (Ajv) in an embedded QuickJS"
+license = "Apache-2.0"
+repository = "https://github.com/globalflea/sarita-arena"
+publish = false
+
+[dependencies]
+# quickjs-ng through a safe API; only the module loader on top of the defaults' `std`.
+rquickjs = { version = "0.14", default-features = false, features = ["std", "loader"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+thiserror = "2.0"
+
+[lib]
+name = "sarita_arena_js"
+path = "src/lib.rs"

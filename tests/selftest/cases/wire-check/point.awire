@@ -1,0 +1,2 @@
+// Self-test case "wire-check": the type valid.awire imports.
+struct Point { x: i16, y: i16 }

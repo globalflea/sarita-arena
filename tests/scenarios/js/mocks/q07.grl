@@ -1,0 +1,3 @@
+rule Post { when request.method == "POST" then Respond(201, { "id": "J1" }); Complete(); }
+rule Get { when request.method == "GET" then Respond(200, { "name": 5, "parent": { "name": "p" } }); Complete(); }
+rule Put { when request.method == "PUT" then Respond(200); Complete(); }

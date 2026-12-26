@@ -1,0 +1,27 @@
+// Probe p13: template instances, template links (Template[*] on one or both ends, overridden by a
+// later link), device faults by tag, disconnect by template.
+scenario "Templates probe" {
+    topology {
+        node Service: "uut";
+        mock C[1..12]: "mocks/echo.grl" [facts: "mocks/echo.json", tags: "area=A"];
+        mock K: "mocks/echo.grl" [facts: "mocks/echo.json", tags: "area=B"];
+        link Service <-> C[*] [latency: 3ms];
+        link C[*] <-> C[*] [latency: 1ms, jitter: 1ms];
+        link Service <-> C3 [latency: 9ms];
+        link Service <-> K [latency: 2ms, loss: 0.2];
+    }
+
+    rule Go { every 100ms when Arena.Time <= 1s then
+        emit Service -> C1: "PING";
+        emit Service -> C3: "PING";
+        emit Service -> C10: "GET" path "/x";
+        emit Service -> K: "PING";
+    }
+    rule Peer { at 50ms then emit C2 -> C5: "PEER"; emit C7 -> C7: "SELF"; }
+    rule Dis { at 305ms then chaos disconnect C[*] for 50ms; }
+    rule Dev { at 505ms then
+        chaos fault tagged area: "A" code "J" for 100ms;
+        expect delivery C[*] -> Service: "ALARM" times 12 within 50ms;
+    }
+    rule Beats { at 700ms then expect delivery C[*] -> Service: "BEAT" atLeast 12 within 150ms; }
+}

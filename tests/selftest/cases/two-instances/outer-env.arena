@@ -1,0 +1,26 @@
+// Self-test case "two-instances", outer run's environment: two inner runs, each on a port of the case
+// (SELFTEST_PORT, SELFTEST_PORT_2, set by tests/selftest/run.sh), each given ${Receiver.url} in OUTER_URL: with
+// two uuts, the value carries /~from/InnerA or /~from/InnerB.
+environment "outer" {
+    uut InnerA {
+        protocol: "http";
+        url: "http://127.0.0.1:${SELFTEST_PORT}";
+        start: "${ARENA_BIN} run inner.arena --env inner-env.arena --max-duration 2s";
+        cwd: ".";
+        env { OUTER_URL: "${Receiver.url}"; PANEL_PORT: "${SELFTEST_PORT}"; }
+        ready: "GET /health";
+        readyTimeout: 20s;
+        logs: capture;
+    }
+    uut InnerB {
+        protocol: "http";
+        url: "http://127.0.0.1:${SELFTEST_PORT_2}";
+        start: "${ARENA_BIN} run inner.arena --env inner-env.arena --max-duration 2s";
+        cwd: ".";
+        env { OUTER_URL: "${Receiver.url}"; PANEL_PORT: "${SELFTEST_PORT_2}"; }
+        ready: "GET /health";
+        readyTimeout: 20s;
+        logs: capture;
+    }
+    mock Receiver { protocol: "http"; listen: "127.0.0.1:0"; }
+}

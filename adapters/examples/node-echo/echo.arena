@@ -1,0 +1,9 @@
+// A request to a real node behind the Node adapter, and a Tick from outside to a mock behind it.
+scenario "Node echo" {
+    topology { node Tester: "client"; node Line: "uut"; mock Panel: "panel.grl"; }
+    rule Ask agenda "Init" { at 0ms then
+        emit Tester -> Line: "POST" path "/jobs" payload { "n": 7 } as job;
+        expect response job within 1s { status == 200; body["node"] == "Line"; body.body.n == 7; };
+        expect delivery Line -> Panel: "Tick" times 1 within 1s;
+    }
+}

@@ -1,0 +1,65 @@
+{
+  "mocks" : {
+    "Jobs" : {
+      "operations" : {
+        "GET \/jobs\/{id}" : 1,
+        "POST \/jobs" : 1
+      },
+      "ruleSources" : {
+
+      },
+      "rules" : {
+        "Get" : 1,
+        "Post" : 1,
+        "Put" : 0
+      },
+      "states" : {
+        "Idle" : 1
+      },
+      "transitions" : {
+
+      },
+      "unhandled" : 0
+    },
+    "Things" : {
+      "operations" : {
+        "PUT \/things" : 2
+      },
+      "ruleSources" : {
+
+      },
+      "rules" : {
+        "Get" : 0,
+        "Post" : 0,
+        "Put" : 2
+      },
+      "states" : {
+        "Idle" : 1
+      },
+      "transitions" : {
+
+      },
+      "unhandled" : 0
+    },
+    "Unusable" : {
+      "operations" : {
+        "POST \/x" : 1
+      },
+      "ruleSources" : {
+
+      },
+      "rules" : {
+        "Get" : 0,
+        "Post" : 1,
+        "Put" : 0
+      },
+      "states" : {
+        "Idle" : 1
+      },
+      "transitions" : {
+
+      },
+      "unhandled" : 0
+    }
+  }
+}

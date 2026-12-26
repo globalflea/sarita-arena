@@ -1,0 +1,295 @@
+{
+  "activeScene" : "Init",
+  "allBarriersSatisfied" : true,
+  "assertionFailures" : [
+
+  ],
+  "barrierFailures" : [
+
+  ],
+  "failures" : [
+    {
+      "frames" : [
+        25
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 6
+      },
+      "message" : "handler bad: unknown effect 'teleport'",
+      "rule" : "mock H",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:6:9: runtime failed: handler bad: unknown effect 'teleport'",
+      "timeMicros" : 302000
+    },
+    {
+      "frames" : [
+        26
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 6
+      },
+      "message" : "handler bad: send needs a target and a type",
+      "rule" : "mock H",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:6:9: runtime failed: handler bad: send needs a target and a type",
+      "timeMicros" : 302000
+    },
+    {
+      "frames" : [
+        27
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 6
+      },
+      "message" : "handler bad: startTimer needs a name and a non-negative delay",
+      "rule" : "mock H",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:6:9: runtime failed: handler bad: startTimer needs a name and a non-negative delay",
+      "timeMicros" : 302000
+    },
+    {
+      "frames" : [
+        28
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 6
+      },
+      "message" : "handler bad: startTimer delay must be a non-negative number of milliseconds, at most 10000000000 (about 115 days), got 1e+20",
+      "rule" : "mock H",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:6:9: runtime failed: handler bad: startTimer delay must be a non-negative number of milliseconds, at most 10000000000 (about 115 days), got 1e+20",
+      "timeMicros" : 302000
+    },
+    {
+      "frames" : [
+        29
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 6
+      },
+      "message" : "handler bad: send delay must be a non-negative number of milliseconds, at most 10000000000 (about 115 days), got 100000000000.0",
+      "rule" : "mock H",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:6:9: runtime failed: handler bad: send delay must be a non-negative number of milliseconds, at most 10000000000 (about 115 days), got 100000000000.0",
+      "timeMicros" : 302000
+    },
+    {
+      "frames" : [
+        30
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 6
+      },
+      "message" : "handler bad: cancelTimer needs a name",
+      "rule" : "mock H",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:6:9: runtime failed: handler bad: cancelTimer needs a name",
+      "timeMicros" : 302000
+    },
+    {
+      "frames" : [
+        31
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 6
+      },
+      "message" : "handler bad: arrive needs a barrier",
+      "rule" : "mock H",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:6:9: runtime failed: handler bad: arrive needs a barrier",
+      "timeMicros" : 302000
+    },
+    {
+      "frames" : [
+        32
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 6
+      },
+      "message" : "handler bad: cannot set 'state' (handlers cannot change state; use a rule or transition)",
+      "rule" : "mock H",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:6:9: runtime failed: handler bad: cannot set 'state' (handlers cannot change state; use a rule or transition)",
+      "timeMicros" : 302000
+    },
+    {
+      "frames" : [
+        33
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 6
+      },
+      "message" : "handler bad: set needs a fact name",
+      "rule" : "mock H",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:6:9: runtime failed: handler bad: set needs a fact name",
+      "timeMicros" : 302000
+    },
+    {
+      "frames" : [
+        34
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 6
+      },
+      "message" : "handler bad: respond needs a status from 100 to 599",
+      "rule" : "mock H",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:6:9: runtime failed: handler bad: respond needs a status from 100 to 599",
+      "timeMicros" : 302000
+    },
+    {
+      "frames" : [
+        35
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 6
+      },
+      "message" : "handler bad: unknown effect ''",
+      "rule" : "mock H",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:6:9: runtime failed: handler bad: unknown effect ''",
+      "timeMicros" : 302000
+    },
+    {
+      "frames" : [
+        38
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 6
+      },
+      "message" : "H: Error: jammed\nhard (at boom ($ROOT\/tests\/scenarios\/js\/mocks\/q01.mjs:43:24))",
+      "rule" : "mock H",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:6:9: runtime failed: H: Error: jammed\nhard (at boom ($ROOT\/tests\/scenarios\/js\/mocks\/q01.mjs:43:24))",
+      "timeMicros" : 302000
+    },
+    {
+      "frames" : [
+        41
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 6
+      },
+      "message" : "H: Error: handler 'nobody' is not defined in the module",
+      "rule" : "mock H",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:6:9: runtime failed: H: Error: handler 'nobody' is not defined in the module",
+      "timeMicros" : 302000
+    },
+    {
+      "frames" : [
+        44
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 6
+      },
+      "message" : "H: Invalid arguments for function 'Handle': usage: Handle(\"handlerName\", arguments…)",
+      "rule" : "mock H",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:6:9: runtime failed: H: Invalid arguments for function 'Handle': usage: Handle(\"handlerName\", arguments…)",
+      "timeMicros" : 302000
+    },
+    {
+      "actual" : "body.seen = null, 1 = 1",
+      "expected" : "(body.seen == 1)",
+      "frames" : [
+        73
+      ],
+      "kind" : "expectation",
+      "location" : {
+        "column" : 13,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena",
+        "line" : 34
+      },
+      "message" : "expect response again within 200ms { (body.seen == 1); }: 1 check(s) failed",
+      "rule" : "Late",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q01_handler_effects.arena:34:13: expectation failed: expect response again within 200ms { (body.seen == 1); }: 1 check(s) failed (expected (body.seen == 1); actual body.seen = null, 1 = 1)",
+      "timeMicros" : 609000
+    }
+  ],
+  "interrupted" : false,
+  "pendingChecks" : [
+
+  ],
+  "runtimeErrors" : [
+    "00:00:00.302: handler bad: unknown effect 'teleport'",
+    "00:00:00.302: handler bad: send needs a target and a type",
+    "00:00:00.302: handler bad: startTimer needs a name and a non-negative delay",
+    "00:00:00.302: handler bad: startTimer delay must be a non-negative number of milliseconds, at most 10000000000 (about 115 days), got 1e+20",
+    "00:00:00.302: handler bad: send delay must be a non-negative number of milliseconds, at most 10000000000 (about 115 days), got 100000000000.0",
+    "00:00:00.302: handler bad: cancelTimer needs a name",
+    "00:00:00.302: handler bad: arrive needs a barrier",
+    "00:00:00.302: handler bad: cannot set 'state' (handlers cannot change state; use a rule or transition)",
+    "00:00:00.302: handler bad: set needs a fact name",
+    "00:00:00.302: handler bad: respond needs a status from 100 to 599",
+    "00:00:00.302: handler bad: unknown effect ''",
+    "00:00:00.302: H: Error: jammed\nhard (at boom ($ROOT\/tests\/scenarios\/js\/mocks\/q01.mjs:43:24))",
+    "00:00:00.302: H: Error: handler 'nobody' is not defined in the module",
+    "00:00:00.302: H: Invalid arguments for function 'Handle': usage: Handle(\"handlerName\", arguments…)"
+  ],
+  "scenario" : "Handler effects probe",
+  "status" : "FAILED",
+  "totalEvents" : 41,
+  "violations" : [
+
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "changedMessages" : [
+    {
+      "cause" : "order",
+      "dropped" : false,
+      "eventType" : "PAYMENT_SUCCEEDED",
+      "index" : 0,
+      "overtook" : [
+        "Customer -> Shop: CANCEL"
+      ],
+      "source" : "Psp",
+      "target" : "Shop",
+      "time" : {
+        "microseconds" : 120000
+      }
+    }
+  ],
+  "counterexample" : {
+    "choiceIndex" : 1,
+    "deviations" : [
+      {
+        "index" : 0,
+        "natural" : 0,
+        "outcome" : 1,
+        "point" : {
+          "arity" : 2,
+          "kind" : "tieBreak",
+          "site" : "t=120000µs\/n=2"
+        }
+      }
+    ],
+    "explanation" : "$ROOT\/Examples\/CheckoutExample\/Scenarios\/explore_cancel_race_naive.arena:43:9: invariant failed: ❌ [FAILED] Rule 'always not (((Shared.Coordinator.shipped == true) && (Shared.Coordinator.cancelled == true)));' at 00:00:00.120 (frame #6): Invariant 'not (((Shared.Coordinator.shipped == true) && (Shared.Coordinator.cancelled == true)))' failed at frame 6 (SHARE) (expected always not (((Shared.Coordinator.shipped == true) && (Shared.Coordinator.cancelled == true)));; actual frame #7 Coordinator SHARE Coordinator: {\"cancelled\":true})",
+    "index" : 0,
+    "log" : {
+      "entries" : [
+        {
+          "outcome" : 1,
+          "point" : {
+            "arity" : 2,
+            "kind" : "tieBreak",
+            "site" : "t=120000µs\/n=2"
+          }
+        }
+      ],
+      "initialState" : {
+        "s0" : 13679457532755275413,
+        "s1" : 2949826092126892291,
+        "s2" : 5139283748462763858,
+        "s3" : 6349198060258255764
+      },
+      "seed" : 42,
+      "version" : 1
+    },
+    "property" : "invariant $ROOT\/Examples\/CheckoutExample\/Scenarios\/explore_cancel_race_naive.arena:43:9: ❌ [FAILED] Rule 'always not (((Shared.Coordinator.shipped == true) && (Shared.Coordinator.cancelled == true)));' at 00:00:00.120 (frame #6): Invariant 'not (((Shared.Coordinator.shipped == true) && (Shared.Coordinator.cancelled == true)))' failed at frame 6 (SHARE)",
+    "scenario" : "Checkout_CancelRace_Naive",
+    "schedule" : 1,
+    "seed" : 42,
+    "time" : {
+      "microseconds" : 120000
+    }
+  },
+  "exploreTies" : true,
+  "maxDurationMicros" : 10000000,
+  "scenarioFile" : "$ROOT\/Examples\/CheckoutExample\/Scenarios\/explore_cancel_race_naive.arena",
+  "seed" : 42,
+  "version" : 1
+}

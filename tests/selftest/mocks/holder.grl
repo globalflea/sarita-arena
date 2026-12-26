@@ -1,0 +1,8 @@
+// Self-test, inner run: a panel that answers the readiness check, leaves every task without an answer
+// (`NoAnswer()`), and closes the connection of a request to /close at once (`CloseConnection()`).
+
+rule Health { when request.method == "GET" && request.path == "/health" then Respond(200, { "ready": true }); Complete(); }
+
+rule Task { when request.method == "POST" && request.path == "/task" then NoAnswer(); Complete(); }
+
+rule Close { when request.method == "POST" && request.path == "/close" then CloseConnection(); Complete(); }

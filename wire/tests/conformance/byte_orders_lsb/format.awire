@@ -1,0 +1,8 @@
+// Big-endian numbers in a file whose bits run from the bottom up.
+
+protocol "byte_orders_lsb" {
+    endian: big; bits: lsb_first; transport: udp;
+    message: M;
+}
+
+message M { a: u4, b: u16, c: u4, d: u16 @endian(little) }

@@ -1,0 +1,26 @@
+// Probe p12: invalid effects, a function refusing its arguments, the engine's cycle limit, mocks that
+// cannot be loaded. Messages that quote an operating-system or JSON-decoder error differ between the tools.
+scenario "Mock errors probe" {
+    topology {
+        node Hub: "client";
+        mock B: "mocks/bad.grl" [facts: "mocks/bad.json", unhandledStatus: 503];
+        mock Res: "mocks/echo.grl" [facts: "mocks/reserved.json"];
+        mock Arr: "mocks/echo.grl" [facts: "mocks/array.json"];
+        link Hub <-> B [latency: 1ms];
+    }
+
+    rule Go {
+        at 10ms then
+            emit Hub -> B: "GET" path "/" as a;
+            emit Hub -> B: "PUT" path "/p" as p;
+            emit Hub -> B: "POST" path "/q" as q;
+            emit Hub -> B: "LATE";
+            emit Hub -> B: "LOOP";
+            emit Hub -> B: "NOREPLY";
+            emit Hub -> B: "OTHER";
+            emit Hub -> Res: "PING";
+            expect response a within 50ms { status == 200; };
+            expect response p within 50ms { status == 503; };
+            expect response q within 50ms { status == 503; };
+    }
+}

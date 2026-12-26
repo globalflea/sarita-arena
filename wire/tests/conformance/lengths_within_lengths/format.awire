@@ -1,0 +1,13 @@
+// Lengths over several fields that share fields.
+
+protocol "lengths_within_lengths" {
+    endian: big; bits: msb_first; transport: udp;
+    message: Nested;
+}
+
+message Nested { inner: u8 @length_of(a..b), outer: u8 @length_of(a..c), a: u8, b: bytes, c: u8, d: bytes }
+message Crossing { one: u8 @length_of(a..b), two: u8 @length_of(b..c), a: u8, b: bytes, c: u8, d: bytes }
+message Whole { some: u8 @length_of(a..all), a: u8, all: u8 @length_of(self), b: u8 }
+struct Short { some: u8 @length_of(all..b), all: u8 @length_of(self), b: bytes }
+message After { s: Short, d: bytes }
+message Inside { all: u8 @length_of(a..d), some: u8 @length_of(b..c), a: u8, b: bytes, c: u8, d: [u8] }

@@ -1,0 +1,60 @@
+{
+  "activeScene" : "Init",
+  "allBarriersSatisfied" : true,
+  "assertionFailures" : [
+
+  ],
+  "barrierFailures" : [
+
+  ],
+  "failures" : [
+    {
+      "frames" : [
+        1
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q10_typescript_errors.arena",
+        "line" : 6
+      },
+      "message" : "mock Syntax: q10_syntax.machine.ts: esbuild failed on q10_syntax.machine.ts:\n✘ [ERROR] Unexpected \";\"\n\n    tests\/scenarios\/js\/mocks\/q10_syntax.machine.ts:2:28:\n      2 │ const broken: number = (1 + ;\n        ╵                             ^\n\n",
+      "rule" : "mock Syntax",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q10_typescript_errors.arena:6:9: runtime failed: mock Syntax: q10_syntax.machine.ts: esbuild failed on q10_syntax.machine.ts:\n✘ [ERROR] Unexpected \";\"\n\n    tests\/scenarios\/js\/mocks\/q10_syntax.machine.ts:2:28:\n      2 │ const broken: number = (1 + ;\n        ╵                             ^\n\n",
+      "timeMicros" : 0
+    },
+    {
+      "frames" : [
+        2
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q10_typescript_errors.arena",
+        "line" : 7
+      },
+      "message" : "mock Missing: script q10_missing.ts: esbuild failed on q10_missing.ts:\n✘ [ERROR] Could not resolve \".\/no_such_file.ts\"\n\n    tests\/scenarios\/js\/mocks\/q10_missing.ts:2:24:\n      2 │ import { nothing } from \".\/no_such_file.ts\";\n        ╵                         ~~~~~~~~~~~~~~~~~~~\n\n",
+      "rule" : "mock Missing",
+      "scene" : "Init",
+      "seed" : 42,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q10_typescript_errors.arena:7:9: runtime failed: mock Missing: script q10_missing.ts: esbuild failed on q10_missing.ts:\n✘ [ERROR] Could not resolve \".\/no_such_file.ts\"\n\n    tests\/scenarios\/js\/mocks\/q10_missing.ts:2:24:\n      2 │ import { nothing } from \".\/no_such_file.ts\";\n        ╵                         ~~~~~~~~~~~~~~~~~~~\n\n",
+      "timeMicros" : 0
+    }
+  ],
+  "interrupted" : false,
+  "pendingChecks" : [
+
+  ],
+  "runtimeErrors" : [
+    "00:00:00.000: mock Syntax: q10_syntax.machine.ts: esbuild failed on q10_syntax.machine.ts:\n✘ [ERROR] Unexpected \";\"\n\n    tests\/scenarios\/js\/mocks\/q10_syntax.machine.ts:2:28:\n      2 │ const broken: number = (1 + ;\n        ╵                             ^\n\n",
+    "00:00:00.000: mock Missing: script q10_missing.ts: esbuild failed on q10_missing.ts:\n✘ [ERROR] Could not resolve \".\/no_such_file.ts\"\n\n    tests\/scenarios\/js\/mocks\/q10_missing.ts:2:24:\n      2 │ import { nothing } from \".\/no_such_file.ts\";\n        ╵                         ~~~~~~~~~~~~~~~~~~~\n\n"
+  ],
+  "scenario" : "TypeScript errors probe",
+  "status" : "FAILED",
+  "totalEvents" : 2,
+  "violations" : [
+
+  ]
+}

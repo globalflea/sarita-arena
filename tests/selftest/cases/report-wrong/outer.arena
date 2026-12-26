@@ -1,0 +1,20 @@
+// Self-test case "report-wrong" (negative control): as "report-file", but the outer scenario expects the
+// wrong verdict in the inner run's report: the shell action's JSON must be read for real, so the check fails.
+// expect: fail
+// detect: verdict.json.status == "FAILED"
+// duration: 6s
+scenario "Outer: a wrong expectation of the inner report" {
+    topology {
+        node Tester: "client";
+        node Inner: "uut";
+        mock Receiver: "../../mocks/receiver.grl";
+    }
+    rule Task agenda "Init" {
+        at 0ms then emit Tester -> Inner: "POST" path "/task" payload { "id": 7 } as task;
+    }
+    rule Verdict {
+        at 4s then
+            shell "for i in 1 2 3 4 5 6 7 8 9 10; do [ -s ${SELFTEST_CASE_OUT}/report.json ] && break; sleep 0.2; done; cat ${SELFTEST_CASE_OUT}/report.json" timeout 3s as verdict;
+    }
+    rule Check { at 5500ms then require that verdict.json.status == "FAILED"; }
+}

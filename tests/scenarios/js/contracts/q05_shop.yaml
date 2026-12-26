@@ -1,0 +1,33 @@
+# Probe q05: an OpenAPI 3.1 contract in YAML whose schemas live partly in another file.
+openapi: 3.1.0
+info: { title: Shop, version: "1" }
+paths:
+  /items/{id}:
+    get:
+      responses:
+        "200":
+          description: an item
+          content:
+            application/json:
+              schema: { $ref: "shared/types.yaml#/Item" }
+        4XX: { $ref: "#/components/responses/Problem" }
+  /items:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "shared/types.yaml#/NewItem" }
+      responses:
+        "201":
+          description: created
+          content:
+            application/json:
+              schema: { $ref: "shared/types.yaml#/Item" }
+        default: { description: anything else }
+components:
+  responses:
+    Problem:
+      description: a problem
+      content:
+        application/problem+json:
+          schema: { type: object, required: [error], properties: { error: { type: string } } }

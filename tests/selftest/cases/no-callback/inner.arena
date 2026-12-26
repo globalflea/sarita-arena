@@ -1,0 +1,8 @@
+// Self-test case "no-callback", inner run: a panel that answers the task but never calls back.
+scenario "Inner: a panel that does not call back" {
+    topology {
+        node Outer: "uut";
+        mock Panel: "../../mocks/quiet-panel.grl";
+    }
+    invariants { always not (Event.Type == "MOCK_ERROR"); }
+}

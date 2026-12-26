@@ -1,0 +1,42 @@
+# 1.5 = 1.1 (binary) * 2^0: sign 0, exponent 127 = 01111111, fraction 1000…: 3f c0 00 00.
+# -2 = -1.0 * 2^1: sign 1, exponent 1024 = 10000000000, fraction 0: c0 00 …, here with its low byte first.
+vector: numbers
+type: M
+way: both
+bytes: 3f c0 00 00  00 00 00 00 00 00 00 c0
+value: {"x": 1.5, "y": -2.0}
+
+# Zero with the sign set. Below: the largest f64 below 1 is 1 - 2^-53: exponent 1022 = 01111111110, fraction all ones.
+vector: minus zero, and every bit of a fraction
+type: M
+way: both
+bytes: 80 00 00 00  ff ff ff ff ff ff ef 3f
+value: {"x": -0.0, "y": 0.9999999999999999}
+
+# The exponent all ones: fraction 0 is infinite; anything else is no number, usually with only its top bit.
+vector: what JSON does not have
+type: M
+way: both
+bytes: ff 80 00 00  00 00 00 00 00 00 f8 7f
+value: {"x": "-Infinity", "y": "NaN"}
+
+vector: no number, with other bits
+type: M
+way: both
+bytes: 7f 80 00 01  01 00 00 00 00 00 f8 ff
+value: {"x": "NaN:7f800001", "y": "NaN:fff8000000000001"}
+
+# The f64 nearest to the natural logarithm of 2 is 3fe62e42fefa39ef (LN2 of every mathematical library).
+# 1/3 = 1.010101… * 2^-2: exponent 125 = 01111101, fraction 0101…01|0101…, rounded up to …011: 3e aa aa ab.
+vector: constants are the nearest numbers
+type: Constant
+way: both
+bytes: 3f e6 2e 42 fe fa 39 ef  3e aa aa ab  07
+value: {"n": 7}
+
+fail: too large
+type: M
+way: encode
+value: {"x": 1e39, "y": 0}
+path: x
+reason: does_not_fit

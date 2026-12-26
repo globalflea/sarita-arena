@@ -1,0 +1,9 @@
+// Slots without a byte of their own are flags, so this map always has the same size and may follow `bytes`.
+
+protocol "presence_flags" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+struct Set {}
+message M { data: bytes, presence(bits: 8) { 1 => first: Set, 8 => last: Set } }

@@ -1,0 +1,30 @@
+// Self-test case "documented-failure": the inner run is a documented scenario with two failing checks. Its
+// JSON report carries the documentation of the scenario, of the failed check and of its rule; its console report shows
+// the texts beside the failures; `fmt` prints the documentation back.
+// expect: pass
+// duration: 6s
+scenario "Outer: documentation in the inner report" {
+    topology {
+        node Tester: "client";
+        node Inner: "uut";
+        mock Receiver: "../../mocks/receiver.grl";
+    }
+    rule Read {
+        at 4s then
+            shell "for i in 1 2 3 4 5 6 7 8 9 10; do [ -s ${SELFTEST_CASE_OUT}/report.json ] && break; sleep 0.2; done; cat ${SELFTEST_CASE_OUT}/report.json" timeout 3s as verdict;
+            shell "${ARENA_BIN} run inner.arena 2>&1" timeout 3s as console;
+            shell "${ARENA_BIN} fmt inner.arena" timeout 3s as printed;
+    }
+    rule Check {
+        at 5500ms then
+            require that verdict.json.status == "FAILED"
+                && verdict.json.documentation == "# Panel start-up\n\nThe panel must report *ready*.";
+            require that verdict.json.failures[0].documentation == "Never true:\n  - the reader learns why it matters."
+                && verdict.json.failures[0].ruleDocumentation == "Why the rule is here."
+                && verdict.json.failures[1].documentation == "Nothing records this one either.";
+            require that console.exit == 1 && console.output contains "\n       # Panel start-up\n\n"
+                && console.output contains "\n    Never true:\n      - the reader learns why it matters.\n";
+            require that printed.exit == 0
+                && printed.output contains "\n            ///   - the reader learns why it matters.\n            expect that";
+    }
+}

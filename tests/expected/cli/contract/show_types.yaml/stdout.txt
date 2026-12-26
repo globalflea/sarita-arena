@@ -1,0 +1,1 @@
+❌ types.yaml has no 'openapi', 'swagger' or 'asyncapi' version

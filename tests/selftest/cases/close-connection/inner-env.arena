@@ -1,0 +1,5 @@
+// Self-test case "close-connection", inner run's environment.
+environment "inner" {
+    uut Outer { protocol: "http"; url: "http://127.0.0.1:1"; }
+    mock Panel { protocol: "http"; listen: "127.0.0.1:${SELFTEST_PORT}"; }
+}

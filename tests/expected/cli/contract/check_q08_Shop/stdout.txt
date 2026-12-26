@@ -1,0 +1,17 @@
+Not in the contract:
+  DELETE /items/1
+  GET /stock
+Body breaks its schema:
+  POST /items request: (body) must NOT have additional properties
+  POST /items request: /name must NOT have fewer than 1 characters
+  POST /items request: /price must be > 0
+  POST /items response 201: /name must NOT have fewer than 1 characters
+  POST /items response 201: /price must be > 0
+  POST /items response 201: /id must match pattern "^I-[0-9]+$"
+  POST /items response 201: /name must NOT have fewer than 1 characters
+  POST /items response 201: /price must be > 0
+  GET /items/1 response 200: /tags must NOT have more than 3 items
+  GET /items/9 response 404: (body) must have required property 'error'
+✓ GET /items/{id} ×3
+✓ POST /items ×4
+❌ traffic the contract does not describe

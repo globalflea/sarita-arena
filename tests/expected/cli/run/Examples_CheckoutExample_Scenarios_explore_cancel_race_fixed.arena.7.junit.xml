@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Sarita Arena" tests="1" failures="0">
+  <testsuite name="Sarita Arena" tests="1" failures="0">
+    <testcase classname="Examples/CheckoutExample/Scenarios/explore_cancel_race_fixed.arena" name="Checkout_CancelRace_Fixed"/>
+  </testsuite>
+</testsuites>

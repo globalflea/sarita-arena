@@ -1,0 +1,20 @@
+// Self-test case "net-tls", inner run's environment: the panel and the outer run's mock are reached through the net
+// adapter, configured by its TLS keys (files made for this run, SELFTEST_CERTS).
+environment "inner" {
+    adapter Net { start: "${ARENA_ADAPTERS}/sarita-arena-net-adapter"; }
+    uut Outer {
+        protocol: "Net";
+        config {
+            url: "${OUTER_URL}";
+            tlsCa: "${SELFTEST_CERTS}/ca.pem"; tlsCert: "${SELFTEST_CERTS}/client.pem"; tlsKey: "${SELFTEST_CERTS}/client.key";
+        }
+    }
+    mock Panel {
+        protocol: "Net";
+        config {
+            listen: "127.0.0.1:${SELFTEST_PORT}";
+            tlsCert: "${SELFTEST_CERTS}/server.pem"; tlsKey: "${SELFTEST_CERTS}/server.key";
+            tlsClientCa: "${SELFTEST_CERTS}/ca.pem"; tlsClientCertificate: required;
+        }
+    }
+}

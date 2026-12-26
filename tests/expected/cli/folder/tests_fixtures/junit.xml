@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="run fixtures" tests="4" failures="0">
+  <testsuite name="run fixtures" tests="4" failures="0">
+    <testcase classname="gate1_lossy_chaos.arena" name="Gate1 lossy"/>
+    <testcase classname="planted_order_bug.arena" name="Planted order bug"/>
+    <testcase classname="planted_retry_bug.arena" name="Planted retry bug"/>
+    <testcase classname="planted_retry_three_messages.arena" name="Planted retry bug, three messages"/>
+  </testsuite>
+</testsuites>

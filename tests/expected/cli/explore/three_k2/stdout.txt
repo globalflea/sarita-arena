@@ -1,0 +1,7 @@
+🔎 Exploring 'Planted retry bug, three messages': seed 42, runs of 00:00:05.000
+   natural run: passes, 3 message choice points
+❌ counterexample after 3 runs (schedule 2), 1 changed decision:
+   - lost: A -> B: "NOTE" at 00:00:00.000 (link)
+   fails at t=00:00:02.000: tests/fixtures/planted_retry_three_messages.arena:17:13: expectation failed: B gets the note: matched 0 time(s), wanted at least 1 within the window (expected delivery A -> B: "NOTE" within 2s; actual no matching delivery)
+   likelihood: 1.0e-02 per run
+   saved: $OUT/cli/explore/three_k2/cx.json (sarita-arena-runner replay $OUT/cli/explore/three_k2/cx.json)

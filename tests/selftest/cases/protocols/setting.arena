@@ -1,0 +1,4 @@
+// Self-test case "protocols": a setting of another protocol.
+environment "setting" {
+    mock Receiver { protocol: "http"; listen: "127.0.0.1:0"; qos: 1; }
+}

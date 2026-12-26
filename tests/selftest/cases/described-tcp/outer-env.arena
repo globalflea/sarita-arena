@@ -1,0 +1,10 @@
+// Self-test case "described-tcp": the unit starts late on purpose; it is ready when it accepts a connection.
+environment "described-tcp" {
+    uut Device {
+        protocol: "modbus-tcp";
+        url: "tcp://127.0.0.1:${SELFTEST_PORT}";
+        start: "${ARENA_ADAPTERS}/registers-unit --port ${SELFTEST_PORT} --after 300";
+        receiver: Other;
+        readyTimeout: 10s;
+    }
+}

@@ -1,0 +1,11 @@
+// A presence map inside a repetition inside a length-bounded region; a chain inside an array inside it.
+
+protocol "records_in_a_block" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+chain State { part { on: bool, _: u6 } part { q: u7 } }
+struct Record { presence(bits: 7, extended) { 1 => id: u8, 2 => states: States, 8 => name: text(2) } }
+struct States { n: u8 @count_of(items), items: [State] }
+message M { tag: u8, len: u16 @length_of(self), records: [Record] }

@@ -1,0 +1,6 @@
+🏟️ 4 scenarios in tests/fixtures, seed 42, 4 workers
+✅ gate1_lossy_chaos.arena
+✅ planted_order_bug.arena
+✅ planted_retry_bug.arena
+✅ planted_retry_three_messages.arena
+📊 4/4 scenarios passed

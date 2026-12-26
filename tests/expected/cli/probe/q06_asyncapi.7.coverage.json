@@ -1,0 +1,46 @@
+{
+  "mocks" : {
+    "P2" : {
+      "operations" : {
+        "receive Command" : 2,
+        "send FAULT" : 3,
+        "send STATUS" : 3
+      },
+      "ruleSources" : {
+
+      },
+      "rules" : {
+        "Command" : 3,
+        "Poke" : 0
+      },
+      "states" : {
+        "Idle" : 1
+      },
+      "transitions" : {
+
+      },
+      "unhandled" : 0
+    },
+    "P3" : {
+      "operations" : {
+        "receive Command" : 1,
+        "send FAULT" : 2,
+        "send STATUS" : 3
+      },
+      "ruleSources" : {
+
+      },
+      "rules" : {
+        "Command" : 2,
+        "Poke" : 1
+      },
+      "states" : {
+        "Idle" : 1
+      },
+      "transitions" : {
+
+      },
+      "unhandled" : 0
+    }
+  }
+}

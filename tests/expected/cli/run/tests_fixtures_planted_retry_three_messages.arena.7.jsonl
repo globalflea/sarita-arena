@@ -1,0 +1,9 @@
+{"checksum":513606755,"eventType":"REQ","id":"00000000-0000-4000-8000-000000000001","payload":"REQ","sequenceID":1,"sourceNode":"A","timestamp":{"microseconds":0}}
+{"checksum":675677440,"eventType":"NOTE","id":"00000000-0000-4000-8000-000000000002","payload":"NOTE","sequenceID":2,"sourceNode":"A","timestamp":{"microseconds":0}}
+{"checksum":612569542,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000003","payload":"{\"from\":\"A\",\"payload\":\"REQ\",\"type\":\"REQ\"}","sequenceID":3,"sourceNode":"B","timestamp":{"microseconds":5000}}
+{"checksum":664274122,"eventType":"ACK","id":"00000000-0000-4000-8000-000000000004","payload":"ACK","sequenceID":4,"sourceNode":"B","timestamp":{"microseconds":5000}}
+{"checksum":1239618148,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000005","payload":"{\"from\":\"A\",\"payload\":\"NOTE\",\"type\":\"NOTE\"}","sequenceID":5,"sourceNode":"B","timestamp":{"microseconds":5000}}
+{"checksum":2315719644,"eventType":"EXPECTATION_MET","id":"00000000-0000-4000-8000-000000000006","payload":"delivery A -> B: \"NOTE\" within 2s","sequenceID":6,"sourceNode":"Expect","timestamp":{"microseconds":5000}}
+{"checksum":773329348,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000007","payload":"{\"from\":\"B\",\"payload\":\"ACK\",\"type\":\"ACK\"}","sequenceID":7,"sourceNode":"A","timestamp":{"microseconds":10000}}
+{"checksum":4115272477,"eventType":"SHARE","id":"00000000-0000-4000-8000-000000000008","payload":"Coordinator: {\"acked\":true}","sequenceID":8,"sourceNode":"Coordinator","timestamp":{"microseconds":10000}}
+{"checksum":2164790181,"eventType":"EXPECTATION_MET","id":"00000000-0000-4000-8000-000000000009","payload":"delivery B -> A: \"ACK\" within 3s","sequenceID":9,"sourceNode":"Expect","timestamp":{"microseconds":10000}}

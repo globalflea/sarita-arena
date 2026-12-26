@@ -1,0 +1,8 @@
+// Digits.
+
+protocol "digits" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+message M { a: u12 @digits(octal, 4), b: u4 @digits(hex, 1), c: u8 @digits(binary, 8) }

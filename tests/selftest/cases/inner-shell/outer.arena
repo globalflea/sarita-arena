@@ -1,0 +1,22 @@
+// Self-test case "inner-shell": the tool running the tool running a command. The inner scenario runs a
+// shell action and checks its output; the outer run reads the inner run's report and trace from disk with shell
+// actions of its own and checks the verdict and the inner ACTION_DONE frame.
+// expect: pass
+// duration: 6s
+scenario "Outer: the inner run ran a command" {
+    topology {
+        node Tester: "client";
+        node Inner: "uut";
+        mock Receiver: "../../mocks/receiver.grl";
+    }
+    rule Verdict {
+        at 4s then
+            shell "for i in 1 2 3 4 5 6 7 8 9 10; do [ -s ${SELFTEST_CASE_OUT}/report.json ] && break; sleep 0.2; done; cat ${SELFTEST_CASE_OUT}/report.json" timeout 3s as verdict;
+            shell "grep -c ACTION_DONE ${SELFTEST_CASE_OUT}/inner.jsonl" timeout 2s as done;
+    }
+    rule Check {
+        at 5500ms then
+            require that verdict.exit == 0 && verdict.json.status == "PASSED"
+                && verdict.json["scenario"] == "Inner: a scenario that runs a command" && done.json == 1;
+    }
+}

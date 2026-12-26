@@ -1,0 +1,9 @@
+// A choice inside an optional field, and lengths that share a byte with other fields.
+
+protocol "choice_in_a_presence_map" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+struct Part { kind: u4, n: u4 @length_of(body), body: match kind { 1 => u16, 2 => [u8], _ => bytes } }
+message M { h: u4, presence(bits: 8) { 1 => left: Part, 2 => right: Part }, t: u4 }

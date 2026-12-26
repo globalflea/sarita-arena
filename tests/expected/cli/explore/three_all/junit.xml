@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Sarita Arena" tests="1" failures="1">
+  <testsuite name="Sarita Arena" tests="1" failures="1">
+    <testcase classname="tests/fixtures/planted_retry_three_messages.arena" name="Planted retry bug, three messages">
+      <failure message="$ROOT/tests/fixtures/planted_retry_three_messages.arena:17:13: expectation failed: B gets the note: matched 0 time(s), wanted at least 1 within the window (expected delivery A -&gt; B: &quot;NOTE&quot; within 2s; actual no matching delivery)" type="expectation">$ROOT/tests/fixtures/planted_retry_three_messages.arena:17:13: expectation failed: B gets the note: matched 0 time(s), wanted at least 1 within the window (expected delivery A -&gt; B: &quot;NOTE&quot; within 2s; actual no matching delivery)</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

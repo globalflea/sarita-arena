@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Sarita Arena" tests="1" failures="1">
+  <testsuite name="Sarita Arena" tests="1" failures="1">
+    <testcase classname="tests/fixtures/planted_retry_bug.arena" name="Planted retry bug">
+      <failure message="$ROOT/tests/fixtures/planted_retry_bug.arena:13:13: expectation failed: B acknowledges A&apos;s request: matched 0 time(s), wanted at least 1 within the window (expected delivery B -&gt; A: &quot;ACK&quot; within 3s; actual no matching delivery)" type="expectation">$ROOT/tests/fixtures/planted_retry_bug.arena:13:13: expectation failed: B acknowledges A&apos;s request: matched 0 time(s), wanted at least 1 within the window (expected delivery B -&gt; A: &quot;ACK&quot; within 3s; actual no matching delivery)</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,14 @@
+# After len come k, two bytes and part: 4. part = 02 ^ 04 = 06. all = 04 + 01 + 02 + 04 + 06 = 17 = 11.
+vector: in the right order
+type: M
+way: both
+bytes: 11 04 01 02 04 06
+value: {"head": {"k": 1}, "data": "0204"}
+
+fail: the inner one wrong, the outer one sees it
+type: M
+way: decode
+bytes: 11 04 01 02 04 07
+path: all
+at: 0.0
+reason: checksum

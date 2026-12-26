@@ -1,0 +1,10 @@
+// Length of a range.
+
+protocol "length_of_a_range" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+message M { n: u8 @length_of(a..c), a: u8, b: bytes, c: u8, d: bytes }
+message Itself { tag: u8, n: u8 @length_of(n..data), data: bytes, end: u8 }
+message Before { tag: u8, n: u8 @length_of(tag..data), data: bytes(2) }

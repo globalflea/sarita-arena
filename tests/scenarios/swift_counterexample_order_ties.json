@@ -1,0 +1,67 @@
+{
+  "changedMessages" : [
+    {
+      "cause" : "order",
+      "dropped" : false,
+      "eventType" : "CLOSE",
+      "index" : 0,
+      "overtook" : [
+        "A -> C: OPEN"
+      ],
+      "source" : "B",
+      "target" : "C",
+      "time" : {
+        "microseconds" : 5000
+      }
+    }
+  ],
+  "counterexample" : {
+    "choiceIndex" : 1,
+    "deviations" : [
+      {
+        "index" : 0,
+        "natural" : 0,
+        "outcome" : 1,
+        "point" : {
+          "arity" : 2,
+          "kind" : "tieBreak",
+          "site" : "t=5000µs\/n=2"
+        }
+      }
+    ],
+    "explanation" : "\/x\/planted_order_bug.arena:31:13: assertion failed: C ends closed (expected (Shared.Coordinator.closed == true); actual Shared.Coordinator.closed = null, true = true)",
+    "index" : 0,
+    "log" : {
+      "entries" : [
+        {
+          "outcome" : 1,
+          "point" : {
+            "arity" : 2,
+            "kind" : "tieBreak",
+            "site" : "t=5000µs\/n=2"
+          }
+        }
+      ],
+      "initialState" : {
+        "s0" : 13679457532755275413,
+        "s1" : 2949826092126892291,
+        "s2" : 5139283748462763858,
+        "s3" : 6349198060258255764
+      },
+      "seed" : 42,
+      "version" : 1
+    },
+    "property" : "assertion \/x\/planted_order_bug.arena:31:13: C ends closed",
+    "scenario" : "Planted order bug",
+    "schedule" : 1,
+    "seed" : 42,
+    "time" : {
+      "microseconds" : 1000000
+    }
+  },
+  "exploreTies" : true,
+  "maxDurationMicros" : 2000000,
+  "scenarioFile" : "\/x\/planted_order_bug.arena",
+  "seed" : 42,
+  "version" : 1
+}

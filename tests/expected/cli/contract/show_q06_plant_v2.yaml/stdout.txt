@@ -1,0 +1,4 @@
+AsyncAPI 2.6.0: Plant v2
+  receive plant/{id}/cmd  Command  (payload schema)
+  send    plant/{id}/evt  STATUS  (payload schema)
+  send    plant/{id}/evt  FAULT  (payload schema)

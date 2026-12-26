@@ -1,0 +1,9 @@
+// A checksum that covers a length and another checksum is computed after both, wherever it stands.
+
+protocol "checksum_over_lengths" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+struct Head { len: u8 @length_of(rest), k: u8 }
+message M { all: u8 @checksum(sum8, of: head..part), head: Head, data: bytes, part: u8 @checksum(xor8, of: data) }

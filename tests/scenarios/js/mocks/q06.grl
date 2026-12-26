@@ -1,0 +1,2 @@
+rule Command { when request.method == "PUBLISH" then Respond(200, { "ack": true }); Send("Hub", "STATUS", { "ok": request.body.op == "start" }); Send("Hub", "FAULT", { "code": 0 }); Send("Hub", "HEARTBEAT", {}); Complete(); }
+rule Poke { when event.type == "POKE" then Send("Hub", "STATUS", { "ok": "yes" }); Complete(); }

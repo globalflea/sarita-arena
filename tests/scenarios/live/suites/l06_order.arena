@@ -1,0 +1,8 @@
+// An order against the probe service (suite s04).
+scenario "Order" {
+    topology { node Tester: "client"; node Probe: "uut"; mock Late: "../late.grl"; }
+    rule Order agenda "Init" { at 0ms then
+        emit Tester -> Probe: "POST" path "/orders" payload {} as order;
+        expect response order within 1s { status == 201; };
+    }
+}

@@ -1,0 +1,24 @@
+// Self-test case "two-instances": two inner runs of the same scenario and environment are two instances of one
+// service (`InnerA`, `InnerB`), each given the outer mock's address in the same variable. Each calls back once; the
+// outer run tells them apart by the source prefix in the address each was given, so the two `expect delivery`
+// lines count separately.
+// expect: pass
+scenario "Outer: two instances told apart" {
+    topology {
+        node Tester: "client";
+        node InnerA: "uut";
+        node InnerB: "uut";
+        mock Receiver: "../../mocks/receiver.grl";
+    }
+    rule Task agenda "Init" {
+        at 0ms then
+            emit Tester -> InnerA: "POST" path "/task" payload { "id": 7 };
+            emit Tester -> InnerB: "POST" path "/task" payload { "id": 7 };
+            expect delivery InnerA -> Receiver: POST "/api/report" times 1 within 3s;
+            expect delivery InnerB -> Receiver: POST "/api/report" times 1 within 3s;
+    }
+    invariants {
+        always not (Event.Type == "MOCK_ERROR");
+        always not (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "FAILED");
+    }
+}

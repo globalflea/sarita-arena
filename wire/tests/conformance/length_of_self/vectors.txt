@@ -1,0 +1,52 @@
+# tag, len and two bytes: 4.
+vector: the message
+type: M
+way: both
+bytes: 05 04 0a 0b
+value: {"tag": 5, "data": "0a0b"}
+
+vector: nothing in it
+type: M
+way: both
+bytes: 05 02
+value: {"tag": 5, "data": ""}
+
+fail: one too many
+type: M
+way: decode
+bytes: 05 05 0a 0b
+path: len
+at: 1.0
+reason: length
+
+fail: one too few
+type: M
+way: decode
+bytes: 05 03 0a 0b
+path: len
+at: 1.0
+reason: length
+
+# Two bytes are read already: tag and len.
+fail: less than what comes before
+type: M
+way: decode
+bytes: 05 01
+path: len
+at: 1.0
+reason: length
+
+# Each counts its own byte: 1 + 2, 1 + 0.
+vector: structs one after the other
+type: Two
+way: both
+bytes: 03 0a 0b 01
+value: {"a": {"data": "0a0b"}, "b": {"data": ""}}
+
+fail: an inner one that says 0
+type: Two
+way: decode
+bytes: 03 0a 0b 00
+path: b.len
+at: 3.0
+reason: length

@@ -1,0 +1,6 @@
+// Net adapter equivalence (step 5): ../env_ignores_term.arena with the protocol end in the net adapter.
+environment "ignores-term, through the net adapter" {
+    adapter Net { start: "${ARENA_ADAPTERS}/sarita-arena-net-adapter"; }
+    uut Probe { protocol: "Net"; start: "node probe.mjs"; cwd: ".."; env { PORT: "3951"; IGNORE_TERM: "1"; RELAY_URL: "${Late.url}"; } logs: capture; config { url: "http://127.0.0.1:3951"; ready: "GET /health"; } }
+    mock Late { protocol: "Net"; config { listen: "127.0.0.1:3961"; } }
+}

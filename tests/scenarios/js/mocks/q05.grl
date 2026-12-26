@@ -1,0 +1,7 @@
+rule Create salience 10 { when request.method == "POST" && request.body.name == "bad-response" then Respond(201, { "id": "X", "name": "", "price": -1 }); Complete(); }
+rule Teapot salience 10 { when request.method == "POST" && request.body.name == "teapot" then Respond(418, { "error": "short and stout" }); Complete(); }
+rule Created { when request.method == "POST" then Respond(201, { "id": "I-1", "name": request.body.name, "price": request.body.price }); Complete(); }
+rule Missing salience 10 { when request.method == "GET" && request.path == "/items/0" then Respond(404, { "error": "no such item" }); Complete(); }
+rule Broken salience 10 { when request.method == "GET" && request.path == "/items/9" then Respond(404, { "reason": 9 }); Complete(); }
+rule Get { when request.method == "GET" then Respond(200, { "id": "I-1", "name": "pen", "price": 2.5, "tags": ["a", "b", "c", "d"] }); Complete(); }
+rule Other { when request.method == "DELETE" then Respond(204); Complete(); }

@@ -1,0 +1,39 @@
+Sarita Arena
+Copyright 2026 the Sarita project authors
+
+The rule language of mocks is the one defined by the Grule Rule Engine
+(https://github.com/hyperjumptech/grule-rule-engine), Copyright 2019 hyperjump.tech, Apache-2.0. The rule engine is the
+crate sarita-stream, whose NOTICE names the parts that derive from it. The Grule Rule Engine is a separate project; it does
+not endorse this one.
+
+js/resources/ajv-bundle.js bundles ajv, ajv-formats, fast-deep-equal and json-schema-traverse (MIT) and fast-uri
+(BSD-3-Clause). Their licences are in js/resources/THIRD_PARTY_LICENSES.txt.
+
+The writer of YAML text in src/contract/yaml_emit.rs and src/contract/yaml_analysis.rs:
+Derived from libyaml, src/emitter.c (https://github.com/yaml/libyaml),
+Copyright (c) 2017-2020 Ingy döt Net
+Copyright (c) 2006-2016 Kirill Simonov
+MIT (LICENSES/libyaml.txt).
+Changed: ported from C to Rust, only the parts that a contract draft needs.
+
+The patterns and the conversion of numbers in src/contract/yaml_scalar.rs:
+Derived from Yams, its resolver and its constructors of scalars (https://github.com/jpsim/Yams),
+Copyright (c) 2016 JP Simard.
+MIT (LICENSES/yams.txt).
+Changed: ported from Swift to Rust; booleans are true and false only, dates stay text, too large numbers too.
+
+The same patterns in src/contract/yaml_scalar.rs, by way of Yams, which has them from PyYAML:
+Derived from PyYAML, lib/yaml/resolver.py (https://github.com/yaml/pyyaml),
+Copyright (c) 2017-2021 Ingy döt Net
+Copyright (c) 2006-2016 Kirill Simonov
+MIT (LICENSES/pyyaml.txt).
+Changed: ported from Python to Swift by Yams, and from Swift to Rust here.
+
+The function normalize in js/src/loader.rs:
+Derived from QuickJS (quickjs-ng), the function js_default_module_normalize_name in quickjs.c (https://github.com/quickjs-ng/quickjs),
+Copyright (c) 2017-2026 Fabrice Bellard
+Copyright (c) 2017-2024 Charlie Gordon
+Copyright (c) 2023-2026 Ben Noordhuis
+Copyright (c) 2023-2026 Saúl Ibarra Corretgé
+MIT (LICENSES/quickjs.txt).
+Changed: normalize was ported from C to Rust.

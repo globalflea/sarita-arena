@@ -1,0 +1,6 @@
+// Self-test case "restart-too-early", inner run's environment: its panel listens on the case's own fixed port; the
+// outer run is its real node (Arena attributes the readiness checks to it; nothing is sent to it).
+environment "inner" {
+    uut Outer { protocol: "http"; url: "http://127.0.0.1:${SELFTEST_PORT_3}"; }
+    mock Panel { protocol: "http"; listen: "127.0.0.1:${SELFTEST_PORT}"; }
+}

@@ -1,0 +1,16 @@
+// Self-test case "exit-early" (negative control): the inner run ends by itself while the
+// outer run goes on; with `exit: fail;` the outer run must fail, naming the inner run and how it ended.
+// expect: fail
+// detect: Inner exited by itself (exit status 0)
+// duration: 3s
+scenario "Outer: the inner run ends too early" {
+    topology {
+        node Tester: "client";
+        node Inner: "uut";
+    }
+    rule Task agenda "Init" {
+        at 200ms then
+            emit Tester -> Inner: "POST" path "/task" payload { "id": 1 } as task;
+            expect response task within 1s { status == 200; };
+    }
+}

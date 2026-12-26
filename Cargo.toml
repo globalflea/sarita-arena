@@ -1,0 +1,83 @@
+[workspace]
+# The root package is the synchronous core; `cli/` is the `sarita-arena-runner` tool; `js/` runs JavaScript
+# (mock modules, schema validation) in an embedded QuickJS; `live/` runs scenarios against real systems (Tokio, Axum,
+# reqwest, rumqttc, child processes), the only place with async code, sockets and the wall clock.
+# `wire/` is the description language for binary message formats (`.awire`):
+# synchronous, no dependency on another member.
+# `adapters/adapter-kit` is the library adapter authors write Rust adapters with (`sarita-arena-adapter`);
+# `adapters/test-adapters` holds the adapter programs the tests run, built on it (never published);
+# `adapters/net-adapter` is `sarita-arena-net-adapter`, HTTP and MQTT as an adapter program (the live crate's own
+# protocol code, for placing a run's protocol end on another machine). None is a default member: a plain
+# `cargo build` in this folder leaves them out (and the runner never depends on them); `--workspace` includes them.
+# `serve/` is `sarita-arena-serve`, serve mode (the runner as a local HTTP server),
+# reached only through the CLI's `serve` feature (off by default); not a default member either.
+# `lsp/` is `sarita-arena-lsp`, the Language Server Protocol server over stdio for `.arena` and `.grl` files.
+members = [".", "cli", "js", "live", "wire", "serve", "lsp", "adapters/adapter-kit", "adapters/test-adapters", "adapters/net-adapter"]
+default-members = [".", "cli", "js", "live", "wire"]
+resolver = "3"
+
+[package]
+name = "sarita-arena"
+version = "0.1.0"
+edition = "2024"
+authors = ["globalflea <globalflea@users.noreply.github.com>"]
+description = "Deterministic test tool for distributed systems: scenarios, mocks, faults and live runs"
+license = "Apache-2.0"
+# `Examples/` holds scenario examples (data for the User Guide and the tests), not Cargo examples; on a
+# case-insensitive file system it is the same folder as `examples/`, so Cargo's example is declared below.
+autoexamples = false
+repository = "https://github.com/globalflea/sarita-arena"
+readme = "README.md"
+publish = false
+
+[[example]]
+# An earlier harness (`run <file>` with JSON on stdout); the CLI supersedes it.
+name = "run_scenario"
+path = "harness/run_scenario.rs"
+
+[[example]]
+# The User Guide's chapter 23 (using Arena from Rust), shown there in full; `tests/test_user_guide.rs` keeps them equal.
+name = "guide_run"
+path = "harness/guide_run.rs"
+
+[dependencies]
+serde = "1.0"
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+thiserror = "2.0"
+# `matches` in scenario expressions; Sarita Stream already depends on the same crate.
+regex = "1.11"
+# Filter expressions: the position of a mistake inside a pattern (the parser under `regex`; the same version).
+regex-syntax = "0.8"
+# Only the synchronous parts of the Sarita crates (`default-features = false`): no Tokio, Axum, Tower or Hyper in the
+# core's build graph. sarita-core: the generator and Adler-32; sarita-sim: without its WAL re-exports.
+sarita-core = { git = "https://github.com/globalflea/sarita-core", tag = "v0.1.0", default-features = false }
+sarita-sim = { git = "https://github.com/globalflea/sarita-sim", tag = "v0.1.0", default-features = false }
+# The rule engine of mocks (GRL): only its parser, engine, functions and data model; its server, gRPC and Tokio parts
+# are features left off (and so are sarita-spatial's, under it).
+sarita-stream = { git = "https://github.com/globalflea/sarita-stream", tag = "v0.1.0", default-features = false }
+# JavaScript mocks and JSON Schema validation (QuickJS); a member crate below the core.
+sarita-arena-js = { path = "js" }
+# Descriptions of binary message formats, whose messages the catalogue lists (`contract::Catalogue`); a member crate below
+# the core, synchronous, with no crate the core does not have.
+sarita-arena-wire = { path = "wire" }
+# YAML contracts: an event parser (maintained successor of yaml-rust2), typed and bounded by Arena itself.
+saphyr-parser = "0.3"
+
+[lib]
+name = "sarita_arena"
+path = "src/lib.rs"
+
+# QuickJS is C: compiled with optimisation even in debug builds, so its stack frames are small (Ajv compiling a
+# schema recurses deeply) and test runs are fast.
+[profile.dev.package.rquickjs-sys]
+opt-level = 2
+
+# A size-oriented release build: `cargo build --profile small -p sarita-arena-cli`, the
+# binary in `target/small/`. The default release profile stays as it is. No `panic = "abort"`: it would skip the
+# clean-up that stops the processes Arena started when something panics.
+[profile.small]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = true

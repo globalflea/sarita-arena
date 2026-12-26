@@ -1,0 +1,5 @@
+Not in the contract:
+  PUBLISH /mqtt
+  PUBLISH /mqtt
+  PUBLISH /mqtt
+❌ traffic the contract does not describe

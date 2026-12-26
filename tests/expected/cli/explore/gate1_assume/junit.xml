@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Sarita Arena" tests="1" failures="1">
+  <testsuite name="Sarita Arena" tests="1" failures="1">
+    <testcase classname="tests/fixtures/gate1_lossy_chaos.arena" name="Gate1 lossy">
+      <failure message="exploration not complete: every schedule with ≤ 1 deviation at choice indices &lt; 500, not complete: maxRuns 30 reached" type="failure">exploration not complete: every schedule with ≤ 1 deviation at choice indices &lt; 500, not complete: maxRuns 30 reached</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,13 @@
+// Self-test case "restart-inner", outer run's environment: the inner run is a process Arena starts, so the outer
+// scenario can kill it and start it again (the same command, folder and environment).
+environment "outer" {
+    uut Inner {
+        protocol: "http";
+        url: "http://127.0.0.1:${SELFTEST_PORT}";
+        start: "${ARENA_BIN} run inner.arena --env inner-env.arena --max-duration 10s";
+        cwd: ".";
+        ready: "GET /health";
+        readyTimeout: 20s;
+        logs: capture;
+    }
+}

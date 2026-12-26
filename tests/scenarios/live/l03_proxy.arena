@@ -1,0 +1,10 @@
+// Probe l03: traffic through a proxy is recorded and matched; a fault on the proxied node delays it. expect: pass
+scenario "Through a proxy" {
+    topology { node Tester: "client"; node Probe: "uut"; node Gateway: "gateway"; }
+    rule Relay agenda "Init" { at 100ms then
+        emit Tester -> Probe: "POST" path "/relay" payload { "x": 2 } as relay;
+        expect response relay within 2s { status == 200; body.relayed == 200; };
+        expect delivery Probe -> Gateway: POST "/echo" where body.x == 2 times 1 within 1s;
+        expect delivery Gateway -> Probe: "RESPONSE" within 1s;
+    }
+}

@@ -1,0 +1,71 @@
+# Slot 1 is the top bit.
+vector: one byte
+type: M
+way: both
+bytes: 80 01
+value: {"a": 1}
+
+# Slot 7 is the bit above the last one: 0000 0010.
+vector: the last slot of a byte
+type: M
+way: both
+bytes: 02 01
+value: {"g": 1}
+
+# Nothing in the first byte but "another follows" = 01. Slot 8 is the top bit of the second.
+vector: a second byte
+type: M
+way: both
+bytes: 01 80 05
+value: {"h": 5}
+
+# 1000 0011 | 1000 0010.
+vector: the ends of two bytes
+type: M
+way: both
+bytes: 83 82 01 02 03 04
+value: {"a": 1, "g": 2, "h": 3, "n": 4}
+
+# Slots 15 to 21 are in the third byte, which needs both before it.
+vector: a third byte
+type: M
+way: both
+bytes: 01 01 80 01 02
+value: {"o": 258}
+
+# 1000 0001 | 0000 0011 | 1000 0000.
+vector: all three
+type: M
+way: both
+bytes: 81 03 80 01 02 00 03
+value: {"a": 1, "n": 2, "o": 3}
+
+vector: nothing at all is still one byte
+type: M
+way: both
+bytes: 00
+value: {}
+
+vector: a byte that was not needed
+type: M
+way: decode
+bytes: 81 00 01
+value: {"a": 1}
+note: byte 1, bit 0: the presence map is longer than needed
+
+fail: the next byte is missing
+type: M
+way: decode
+bytes: 81
+path:
+at: 1.0
+reason: ran_out
+
+# Slot 16 is the second bit of the third byte.
+fail: a slot that the description lacks
+type: M
+way: decode
+bytes: 01 01 40 00
+path:
+at: 2.1
+reason: out_of_range

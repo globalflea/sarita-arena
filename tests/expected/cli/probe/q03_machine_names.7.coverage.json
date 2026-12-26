@@ -1,0 +1,22 @@
+{
+  "mocks" : {
+    "M" : {
+      "ruleSources" : {
+
+      },
+      "rules" : {
+        "Idle_A_0" : 1,
+        "Idle_A_2_0" : 1
+      },
+      "states" : {
+        "Idle-A" : 2,
+        "Idle_A" : 1
+      },
+      "transitions" : {
+        "Idle-A -> Idle_A" : 1,
+        "Idle_A -> Idle-A" : 1
+      },
+      "unhandled" : 0
+    }
+  }
+}

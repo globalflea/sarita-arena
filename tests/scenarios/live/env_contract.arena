@@ -1,0 +1,4 @@
+// Probe: conformance mode, the probe's answers checked against a contract it violates.
+environment "contract" {
+    uut Probe { protocol: "http"; url: "http://127.0.0.1:3951"; start: "node probe.mjs"; cwd: "."; env { PORT: "3951"; RELAY_URL: "http://127.0.0.1:1"; } ready: "GET /health"; contract: "probe.yaml"; }
+}

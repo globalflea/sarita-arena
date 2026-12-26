@@ -1,0 +1,8 @@
+// Self-test case "described-mock": Arena serves the panel on a port that the system picks; `${Panel.url}` names it.
+environment "described-mock" {
+    mock Panel {
+        protocol: "modbus-tcp";
+        listen: "tcp://127.0.0.1:0";
+        source: Client;
+    }
+}

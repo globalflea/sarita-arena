@@ -1,0 +1,10 @@
+// Presence fixed.
+
+protocol "presence_fixed" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+message M { presence(bits: 8) { 1 => a: u8, 3 => b: u16, 8 => c: u8 } }
+message Five { presence(bits: 5) { 1 => a: u8, 5 => b: u8 }, x: u3 }
+message Two { presence(bytes: 2) { 1 => a: u8, 9 => b: u8, 16 => c: u8 } }

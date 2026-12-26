@@ -1,0 +1,5 @@
+// Probe: the service relays to a "gateway" through a proxy; the gateway is the service's own /echo.
+environment "proxy" {
+    uut Probe { protocol: "http"; url: "http://127.0.0.1:3951"; start: "node probe.mjs"; cwd: "."; env { PORT: "3951"; RELAY_URL: "${Gateway.url}"; } ready: "GET /health"; }
+    proxy Gateway { protocol: "http"; listen: "127.0.0.1:3962"; upstream: "http://127.0.0.1:3951"; }
+}

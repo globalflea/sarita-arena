@@ -1,0 +1,4 @@
+// Probe: a service that never becomes ready (it never listens).
+environment "never-ready" {
+    uut Probe { protocol: "http"; url: "http://127.0.0.1:3952"; start: "sleep 30"; ready: "GET /health"; readyTimeout: 1s; }
+}

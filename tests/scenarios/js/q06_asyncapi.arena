@@ -1,0 +1,21 @@
+// Probe q06: AsyncAPI 2.6 (YAML) and 3.0 (JSON) contracts on mocks: messages received on a topic,
+// messages sent (described, invalid, not described), and message coverage.
+scenario "AsyncAPI probe" {
+    topology {
+        node Hub: "client";
+        mock P2: "mocks/q06.grl" [contract: "contracts/q06_plant_v2.yaml"];
+        mock P3: "mocks/q06.grl" [contract: "contracts/q06_plant_v3.json"];
+        link Hub <-> P2 [latency: 1ms];
+        link Hub <-> P3 [latency: 1ms];
+    }
+
+    rule Commands {
+        at 10ms then
+            emit Hub -> P2: "PUBLISH" path "/mqtt" headers { "mqtt-topic": "plant/7/cmd" } payload { "op": "start" };
+            emit Hub -> P2: "PUBLISH" path "/mqtt" headers { "mqtt-topic": "plant/7/cmd" } payload { "op": "dance" };
+            emit Hub -> P2: "PUBLISH" path "/mqtt" headers { "mqtt-topic": "plant/7/other" } payload { "op": "stop" };
+            emit Hub -> P3: "PUBLISH" path "/mqtt" headers { "mqtt-topic": "plant/1/cmd" } payload { "op": "start" };
+            emit Hub -> P3: "PUBLISH" path "/plant/1/cmd" payload { "nope": 1 };
+            emit Hub -> P3: "POKE";
+    }
+}

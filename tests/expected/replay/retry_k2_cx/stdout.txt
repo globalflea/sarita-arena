@@ -1,0 +1,7 @@
+🔁 Replaying $OUT/replay-fixtures/retry_k2/cx.json: 'Planted retry bug', schedule 3, 2 logged choices
+   - lost: A -> B: "REQ" at 00:00:00.000 (link)
+   - lost: A -> B: "REQ" at 00:00:01.000 (link)
+   fails at t=00:00:03.000: tests/fixtures/planted_retry_bug.arena:13:13: expectation failed: B acknowledges A's request: matched 0 time(s), wanted at least 1 within the window (expected delivery B -> A: "ACK" within 3s; actual no matching delivery)
+   likelihood: 1.0e-04 per run
+   reproduced: 1 failure(s), first at t=00:00:03.000
+   trace: $OUT/replay/retry_k2_cx/trace.jsonl

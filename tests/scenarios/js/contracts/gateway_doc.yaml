@@ -1,0 +1,29 @@
+openapi: 3.1.0
+info: { title: Device gateway, version: "1.0" }
+paths:
+  /devices/{id}/store:
+    post:
+      operationId: store
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Job" }
+      responses:
+        "202": { $ref: "#/components/responses/Accepted" }
+        4XX: { description: rejected }
+  /devices/{id}:
+    get:
+      responses:
+        "200":
+          description: ok
+          content: { application/json: { schema: { type: object } } }
+components:
+  schemas:
+    Job:
+      type: object
+      required: [id, bay]
+      properties: { id: { type: string }, bay: { type: integer }, next: { $ref: "#/components/schemas/Job" } }
+  responses:
+    Accepted:
+      description: accepted
+      content: { application/json: { schema: { type: object, properties: { job: { type: string } } } } }

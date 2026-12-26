@@ -1,0 +1,19 @@
+{
+  "asyncapi": "3.0.0",
+  "info": { "title": "Plant v3", "version": "1" },
+  "channels": {
+    "evt": {
+      "address": "plant/{id}/evt",
+      "messages": {
+        "status": { "name": "STATUS", "payload": { "type": "object", "required": ["ok"], "properties": { "ok": { "type": "boolean" } } } },
+        "fault": { "name": "FAULT", "payload": { "$ref": "#/components/schemas/Fault" } }
+      }
+    },
+    "cmd": { "address": "plant/{id}/cmd", "messages": { "command": { "name": "Command", "payload": { "type": "object", "required": ["op"] } } } }
+  },
+  "operations": {
+    "report": { "action": "send", "channel": { "$ref": "#/channels/evt" } },
+    "obey": { "action": "receive", "channel": { "$ref": "#/channels/cmd" }, "messages": [{ "$ref": "#/channels/cmd/messages/command" }] }
+  },
+  "components": { "schemas": { "Fault": { "type": "object", "required": ["code"], "properties": { "code": { "type": "integer", "minimum": 1 } } } } }
+}

@@ -1,0 +1,35 @@
+// Checkout with an idempotency key: the same retry as explore_charge_retry_naive.arena, but every attempt carries
+// the key "O-1/pay", so the provider answers a repeat with the first charge. No combination of up to two lost
+// messages charges twice or leaves the order unpaid:
+//   sarita-arena-runner explore Examples/CheckoutExample/Scenarios/explore_charge_retry_idempotent.arena --max-losses 2
+scenario "Checkout_ChargeRetry_Idempotent" {
+    description: "A checkout charges a card over a lossy link and retries without an answer"
+
+    topology {
+        node Shop: "checkout service";
+        mock Payments: "mocks/payments.grl" [initialState: "Ready", facts: "fixtures/payments.json"];
+        link Shop <-> Payments [latency: 40ms, loss: 0.01];
+    }
+
+    rule PlaceOrder "The customer pays for order O-1" agenda "Init" {
+        at 0ms then
+            emit Shop -> Payments: "POST" path "/charges" payload { "order": "O-1", "amount": 4200, "key": "O-1/pay" };
+            share { "chargeSentAt": Arena.Time } to [Coordinator];
+    }
+
+    rule Paid "The shop sees a successful charge" {
+        when Event.Type == "RESPONSE" && Event.Data.status < 300 then
+            share { "paid": true } to [Coordinator];
+    }
+
+    rule Retry "No answer within 2 s: try again" {
+        every 100ms when Shared["Coordinator"].paid != true && Arena.Time - Shared["Coordinator"].chargeSentAt >= 2000ms then
+            emit Shop -> Payments: "POST" path "/charges" payload { "order": "O-1", "amount": 4200, "key": "O-1/pay" };
+            share { "chargeSentAt": Arena.Time } to [Coordinator];
+    }
+
+    invariants {
+        eventually within 10s: (Shared["Coordinator"].paid == true);
+        always not (Event.Type == "DOUBLE_CHARGE");
+    }
+}

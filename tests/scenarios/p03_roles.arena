@@ -1,0 +1,30 @@
+// Role rules on delivery, shares under the cast node, event rules on agendas, edge-triggered conditions.
+scenario "Probe: roles" {
+    topology {
+        role DeviceRole {
+            speed: "2.5m/s";
+            rule HandleRetrieve "Start retrieving" agenda "EquipmentSM" salience 5 {
+                when Event.Type == "RETRIEVE_COMMAND" then
+                    share { "status": "RETRIEVING", "item": Event.Data } to [Coordinator];
+                    arrive Device at "busy";
+                    emit Device -> Service: "ACK" payload { "for": Event.Source };
+            }
+            rule Log "Log every input" {
+                when true then
+                    log "device input";
+            }
+        }
+        node Service: "service";
+        cast Device plays DeviceRole;
+        link Device <-> Service [latency: 3ms];
+    }
+    barrier "busy" requires [Device] timeout 5s;
+
+    rule Dispatch agenda "Init" { when Arena.Time >= 0ms then emit Service -> Device: "RETRIEVE_COMMAND" payload "Item-100"; }
+    rule Acked { when Event.Type == "ACK" then scene "Working"; share { "acks": 1 } to [Coordinator]; }
+    rule OnlyWorking agenda "Working" { when Event.Type == "ACK" then log "never: the scene changes during this delivery"; }
+    rule Again agenda "Working" { when Shared["Device"].status == "RETRIEVING" then emit Service -> Device: "STOW"; }
+    rule Late { when Arena.Time > 120ms then log "late"; }
+    rule Late2 { when Arena.Time > 120ms && Shared["Coordinator"].acks == 1 then log "late2"; }
+    invariants { always (Shared["Device"].status == null || Shared["Device"].item == "Item-100"); }
+}

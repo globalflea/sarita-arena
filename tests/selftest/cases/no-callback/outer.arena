@@ -1,0 +1,26 @@
+// Self-test case "no-callback" (negative control): the same outer scenario as "callback", but the inner run's mock
+// never calls back. The outer run must fail, on the missing callback.
+// expect: fail
+// detect: "/api/report" where (body.done == 7) times 1 within 2s: matched 0 time(s)
+scenario "Outer: the inner run never calls back" {
+    topology {
+        node Tester: "client";
+        node Inner: "uut";
+        mock Receiver: "../../mocks/receiver.grl";
+    }
+    rule Task agenda "Init" {
+        at 0ms then
+            emit Tester -> Inner: "POST" path "/task" payload { "id": 7 } as task;
+            expect response task within 1s { status == 200; body.accepted == 7; };
+            expect delivery Inner -> Receiver: POST "/api/report" where body.done == 7 times 1 within 2s;
+            expect delivery Inner -> Receiver: POST "/seen" where body.status == 201 && body.tag == "report" && body.body.stored == true within 2s;
+    }
+    invariants {
+        always not (Event.Type == "MOCK_ERROR");
+        always not (Event.Type == "CALLBACK_BAD");
+        eventually within 3s: (Event.Type == "CALLBACK_OK");
+        // The inner run's verdict, from its report on its standard output (captured as UUT_LOG frames).
+        always not (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "FAILED");
+        eventually within 4s: (Event.Type == "UUT_LOG" && Event.Payload contains "Status:" && Event.Payload contains "PASSED");
+    }
+}

@@ -1,0 +1,17 @@
+// Probe q03: states whose names give the same rule identifier (`Idle-A`, `Idle_A`). Swift compiles both
+// to rules `Idle_A_0`, …; the Rust tool names the second `Idle_A_2_0` (a fixed defect: expect a difference).
+scenario "Machine names probe" {
+    topology {
+        node Hub: "client";
+        mock M: "mocks/q03.machine.mjs";
+        link Hub <-> M [latency: 1ms];
+    }
+
+    rule Go {
+        at 10ms then
+            emit Hub -> M: "POST" path "/a" as a;
+            emit Hub -> M: "POST" path "/b" as b;
+            expect response a within 50ms { status == 200; };
+            expect response b within 50ms { status == 201; };
+    }
+}

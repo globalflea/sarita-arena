@@ -1,0 +1,60 @@
+// Probe p12: a mock that does everything wrong.
+rule Twice "answers twice, sends to nobody" salience 50 {
+    when
+        request.method == "GET"
+    then
+        Respond(200);
+        Respond(201);
+        Send("Nobody", "X");
+        Complete();
+}
+
+rule BadStatus "a status out of range" salience 50 {
+    when
+        request.method == "PUT"
+    then
+        Respond(42);
+        Complete();
+}
+
+rule BadDelay "a delay that is not a number" salience 50 {
+    when
+        request.method == "POST"
+    then
+        Respond(200, { "ok": true }, "soon");
+        Complete();
+}
+
+rule Late "delays out of bounds, one at the bound" salience 50 {
+    when
+        event.type == "LATE"
+    then
+        Send("Hub", "L", {}, big);
+        StartTimer("t", -5);
+        StartTimer("ok", 10000000000);
+        Complete();
+}
+
+rule Runaway "never completes and keeps changing what it reads" salience 50 {
+    when
+        event.type == "LOOP" && n >= 0
+    then
+        n = n + 1;
+}
+
+rule NoReply "answers an event" salience 50 {
+    when
+        event.type == "NOREPLY"
+    then
+        Respond(200);
+        Complete();
+}
+
+rule Fake "records a frame named like Arena's own" salience 100 {
+    when
+        start == true
+    then
+        Record("RULE_FIRED", { "rule": "Ghost" });
+        Record("UNHANDLED_INPUT", { "input": "fake" });
+        Complete();
+}

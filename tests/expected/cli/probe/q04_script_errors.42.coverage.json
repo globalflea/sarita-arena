@@ -1,0 +1,23 @@
+{
+  "mocks" : {
+    "Run" : {
+      "ruleSources" : {
+
+      },
+      "rules" : {
+        "Deep" : 0,
+        "Greedy" : 0,
+        "Odd" : 0,
+        "Ok" : 1,
+        "Spin" : 0
+      },
+      "states" : {
+        "Idle" : 1
+      },
+      "transitions" : {
+
+      },
+      "unhandled" : 0
+    }
+  }
+}

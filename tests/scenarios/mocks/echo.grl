@@ -1,0 +1,51 @@
+// Probes p11 and p13: answers requests, echoes events, beats every 100 ms, reacts to device faults.
+rule Boot "start" salience 100 {
+    when
+        start == true
+    then
+        StartTimer("beat", 100);
+        Complete();
+}
+
+rule Answer "requests" salience 50 {
+    when
+        request.method != nil
+    then
+        Respond(200, { "a": 1, "b": "x", "c": [1, 2], "path": request.path }, 0);
+        Complete();
+}
+
+rule Fault "device fault" salience 60 {
+    when
+        event.type == "FAULT"
+    then
+        state = "Faulted";
+        Send("Hub", "ALARM", { "code": event.data.code });
+        Complete();
+}
+
+rule Clear "device fault cleared" salience 60 {
+    when
+        event.type == "FAULT_CLEARED"
+    then
+        state = "Idle";
+        Complete();
+}
+
+rule Echo "events" salience 40 {
+    when
+        event.type != nil && event.type != "RESPONSE"
+    then
+        Send(event.source, "ECHO", event.data);
+        Complete();
+}
+
+rule Beat "heartbeat" salience 30 {
+    when
+        timer.name == "beat"
+    then
+        beats = beats + 1;
+        Send("Hub", "BEAT", { "state": state, "beats": beats });
+        StartTimer("beat", 100);
+        Complete();
+}

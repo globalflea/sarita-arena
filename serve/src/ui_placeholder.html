@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sarita Arena: interface not built</title>
+  </head>
+  <body>
+    <h1>The web interface was not built into this binary</h1>
+    <p>
+      This <code>sarita-arena-runner</code> was compiled before the web interface was built, so it serves this page
+      instead. The HTTP interface works as usual under <code>/api/v1</code> (for example <a href="/api/v1/info">/api/v1/info</a>).
+    </p>
+    <p>To build the interface into the runner, run in the workspace folder:</p>
+    <pre><code>(cd web &amp;&amp; npm ci &amp;&amp; npm run build)
+cargo build -p sarita-arena-cli --features serve</code></pre>
+    <p>Building needs Node; running the built runner does not.</p>
+  </body>
+</html>

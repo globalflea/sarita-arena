@@ -1,0 +1,8 @@
+{"checksum":125439166,"eventType":"CANCEL","id":"00000000-0000-4000-8000-000000000001","payload":"{\"order\":\"O-1\"}","sequenceID":1,"sourceNode":"Customer","timestamp":{"microseconds":100000}}
+{"checksum":1229393404,"eventType":"PAYMENT_SUCCEEDED","id":"00000000-0000-4000-8000-000000000002","payload":"{\"order\":\"O-1\"}","sequenceID":2,"sourceNode":"Psp","timestamp":{"microseconds":100000}}
+{"checksum":2405309090,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000003","payload":"{\"from\":\"Customer\",\"payload\":{\"order\":\"O-1\"},\"type\":\"CANCEL\"}","sequenceID":3,"sourceNode":"Shop","timestamp":{"microseconds":120000}}
+{"checksum":1372329198,"eventType":"SHARE","id":"00000000-0000-4000-8000-000000000004","payload":"Coordinator: {\"cancelled\":true}","sequenceID":4,"sourceNode":"Coordinator","timestamp":{"microseconds":120000}}
+{"checksum":389946337,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000005","payload":"{\"from\":\"Psp\",\"payload\":{\"order\":\"O-1\"},\"type\":\"PAYMENT_SUCCEEDED\"}","sequenceID":5,"sourceNode":"Shop","timestamp":{"microseconds":120000}}
+{"checksum":3480029995,"eventType":"REFUND","id":"00000000-0000-4000-8000-000000000006","payload":"{\"order\":\"O-1\"}","sequenceID":6,"sourceNode":"Shop","timestamp":{"microseconds":120000}}
+{"checksum":1052447907,"eventType":"SHARE","id":"00000000-0000-4000-8000-000000000007","payload":"Coordinator: {\"refunded\":true}","sequenceID":7,"sourceNode":"Coordinator","timestamp":{"microseconds":120000}}
+{"checksum":4088273064,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000008","payload":"{\"from\":\"Shop\",\"payload\":{\"order\":\"O-1\"},\"type\":\"REFUND\"}","sequenceID":8,"sourceNode":"Psp","timestamp":{"microseconds":140000}}

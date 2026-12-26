@@ -1,0 +1,47 @@
+# Two items of two bytes: 4 = 0100; k = 1.
+vector: an array measured in bytes
+type: M
+way: both
+bytes: 41 00 01 00 02 09
+value: {"k": 1, "items": [{"x": 1}, {"x": 2}], "z": 9}
+
+# 3 bytes hold one item and half of the next.
+fail: ends inside an element
+type: M
+way: decode
+bytes: 31 00 01 00 02 09
+path: n
+at: 0.0
+reason: length
+
+# Five bytes follow at most.
+fail: more than there are
+type: M
+way: decode
+bytes: 71 00 01 00 02 09
+path: n
+at: 0.0
+reason: length
+
+# 16 bytes do not fit four bits.
+fail: a length that does not fit
+type: M
+way: encode
+value: {"k": 1, "items": [{"x":0},{"x":0},{"x":0},{"x":0},{"x":0},{"x":0},{"x":0},{"x":0}], "z": 9}
+path: n
+reason: does_not_fit
+
+# 10000001 and 00000000 11111111.
+vector: flags that fill whole bytes
+type: Bits
+way: both
+bytes: 01 01 81 0f
+value: {"a": [true,false,false,false,false,false,false,true], "b": [false,false,false,false,true,true,true,true]}
+
+# Three flags and five flags are a byte together, but no length in bytes says where the first three end.
+fail: a length of a part of a byte
+type: Bits
+way: encode
+value: {"a": [true, true, true], "b": [false, false, false, false, false]}
+path: n
+reason: not_whole

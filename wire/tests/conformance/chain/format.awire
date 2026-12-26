@@ -1,0 +1,9 @@
+// Chain.
+
+protocol "chain" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+chain State { part { kind: u3 enum { idle = 0, busy = 1 }, on: bool, _: u3 } part { q: u4, _: u3 } part { far: u15 } }
+message M { s: State, z: u8 }

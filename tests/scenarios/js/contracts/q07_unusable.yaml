@@ -1,0 +1,11 @@
+openapi: 3.1.0
+info: { title: Unusable }
+paths:
+  /x:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Nowhere" }
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { type: object, minProperties: "two" } } } }

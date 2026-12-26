@@ -1,0 +1,6 @@
+// Net adapter equivalence (step 5): env_bad_reset.arena through the net adapter (the reset is sent once the node is
+// reachable, after AwaitNode, and fails with the same words).
+environment "bad reset, through the net adapter" {
+    adapter Net { start: "${ARENA_ADAPTERS}/sarita-arena-net-adapter"; }
+    uut Probe { protocol: "Net"; start: "node probe.mjs"; cwd: ".."; env { PORT: "3951"; RELAY_URL: "http://127.0.0.1:1"; } reset: true; config { url: "http://127.0.0.1:3951"; ready: "GET /health"; reset: "POST /nope"; } }
+}

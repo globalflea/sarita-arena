@@ -1,0 +1,26 @@
+{
+  "activeScene" : "Init",
+  "allBarriersSatisfied" : true,
+  "assertionFailures" : [
+
+  ],
+  "barrierFailures" : [
+
+  ],
+  "failures" : [
+
+  ],
+  "interrupted" : false,
+  "pendingChecks" : [
+
+  ],
+  "runtimeErrors" : [
+
+  ],
+  "scenario" : "Machine probe",
+  "status" : "PASSED",
+  "totalEvents" : 33,
+  "violations" : [
+
+  ]
+}

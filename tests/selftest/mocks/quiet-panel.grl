@@ -1,0 +1,5 @@
+// Self-test, inner run (negative control): a panel that answers the task but never calls back.
+
+rule Health { when request.method == "GET" && request.path == "/health" then Respond(200, { "ready": true }); Complete(); }
+
+rule Task { when request.method == "POST" && request.path == "/task" then Respond(200, { "accepted": request.body.id }); Complete(); }

@@ -1,0 +1,5 @@
+// Self-test case "held-answered", inner run: a panel that answers every task (no NoAnswer).
+scenario "Inner: a panel that answers" {
+    topology { node Outer: "uut"; mock Panel: "../../mocks/quiet-panel.grl"; }
+    invariants { always not (Event.Type == "MOCK_ERROR"); }
+}

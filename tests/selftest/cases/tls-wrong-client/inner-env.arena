@@ -1,0 +1,10 @@
+// Self-test case "tls-wrong-client", inner run's environment: its panel serves HTTPS; it reaches the outer mock (an
+// https:// address, from the uut's env) with the test authority trusted and its client certificate.
+environment "inner" {
+    uut Outer {
+        protocol: "http";
+        url: "${OUTER_URL}";
+        tls { ca: "${SELFTEST_CERTS}/ca.pem"; cert: "${SELFTEST_CERTS}/stranger.pem"; key: "${SELFTEST_CERTS}/stranger.key"; }
+    }
+    mock Panel { protocol: "http"; listen: "127.0.0.1:${SELFTEST_PORT}"; tls { cert: "${SELFTEST_CERTS}/server.pem"; key: "${SELFTEST_CERTS}/server.key"; } }
+}

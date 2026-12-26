@@ -1,0 +1,7 @@
+// Two event rules answering each other over a zero-latency link: an event storm at one instant.
+scenario "Probe: storm" {
+    topology { node A: "a"; node B: "b"; link A <-> B [latency: 0ms]; }
+    rule Start { at 5ms then emit A -> B: "PING"; }
+    rule Ping { when Event.Type == "PING" then emit B -> A: "PONG"; }
+    rule Pong { when Event.Type == "PONG" then emit A -> B: "PING"; }
+}

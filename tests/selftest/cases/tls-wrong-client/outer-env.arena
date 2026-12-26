@@ -1,0 +1,21 @@
+// Self-test case "tls-wrong-client", outer run's environment. ARENA_BIN, SELFTEST_PORT and SELFTEST_CERTS (the test
+// certificates made for this run) are set by tests/selftest/run.sh.
+environment "outer" {
+    uut Inner {
+        protocol: "http";
+        url: "https://127.0.0.1:${SELFTEST_PORT}";
+        start: "${ARENA_BIN} run inner.arena --env inner-env.arena --max-duration 2s";
+        cwd: ".";
+        env { OUTER_URL: "${Receiver.url}"; }
+        ready: "GET /health";
+        readyTimeout: 20s;
+        logs: capture;
+        tls { ca: "${SELFTEST_CERTS}/ca.pem"; }
+    }
+    mock Receiver {
+        protocol: "http";
+        listen: "127.0.0.1:0";
+        tls { cert: "${SELFTEST_CERTS}/server.pem"; key: "${SELFTEST_CERTS}/server.key";
+              clientCa: "${SELFTEST_CERTS}/ca.pem"; clientCertificate: required; }
+    }
+}

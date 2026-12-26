@@ -1,0 +1,204 @@
+{
+  "activeScene" : "Init",
+  "allBarriersSatisfied" : true,
+  "assertionFailures" : [
+
+  ],
+  "barrierFailures" : [
+
+  ],
+  "failures" : [
+    {
+      "frames" : [
+        1
+      ],
+      "kind" : "runtime",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena",
+        "line" : 10
+      },
+      "message" : "contract $ROOT\/tests\/scenarios\/js\/contracts\/q07_broken.yaml of mock Broken: cannot read q07_broken.yaml: line 3 column 6: while parsing a flow mapping, did not find expected ',' or '}'",
+      "rule" : "mock Broken",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena:10:9: runtime failed: contract $ROOT\/tests\/scenarios\/js\/contracts\/q07_broken.yaml of mock Broken: cannot read q07_broken.yaml: line 3 column 6: while parsing a flow mapping, did not find expected ',' or '}'",
+      "timeMicros" : 0
+    },
+    {
+      "frames" : [
+        7,
+        8
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena",
+        "line" : 7
+      },
+      "message" : "Jobs: POST \/jobs?x=1 request: \/parent\/name must be string",
+      "rule" : "contract Jobs",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena:7:9: contract failed: Jobs: POST \/jobs?x=1 request: \/parent\/name must be string",
+      "timeMicros" : 11000
+    },
+    {
+      "frames" : [
+        14,
+        15
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena",
+        "line" : 8
+      },
+      "message" : "Things: PUT \/things request: (body) must have required property 'note'",
+      "rule" : "contract Things",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena:8:9: contract failed: Things: PUT \/things request: (body) must have required property 'note'",
+      "timeMicros" : 11000
+    },
+    {
+      "frames" : [
+        14,
+        16
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena",
+        "line" : 8
+      },
+      "message" : "Things: PUT \/things request: \/count must be <= 16",
+      "rule" : "contract Things",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena:8:9: contract failed: Things: PUT \/things request: \/count must be <= 16",
+      "timeMicros" : 11000
+    },
+    {
+      "frames" : [
+        14,
+        17
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena",
+        "line" : 8
+      },
+      "message" : "Things: PUT \/things request: \/flag must be boolean",
+      "rule" : "contract Things",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena:8:9: contract failed: Things: PUT \/things request: \/flag must be boolean",
+      "timeMicros" : 11000
+    },
+    {
+      "frames" : [
+        14,
+        18
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena",
+        "line" : 8
+      },
+      "message" : "Things: PUT \/things request: \/when must match format \"date-time\"",
+      "rule" : "contract Things",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena:8:9: contract failed: Things: PUT \/things request: \/when must match format \"date-time\"",
+      "timeMicros" : 11000
+    },
+    {
+      "frames" : [
+        20,
+        21
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena",
+        "line" : 9
+      },
+      "message" : "Unusable: POST \/x request: schema cannot be used: can't resolve reference urn:arena:contract:4da878841aae65fd#\/components\/schemas\/Nowhere from id #",
+      "rule" : "contract Unusable",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena:9:9: contract failed: Unusable: POST \/x request: schema cannot be used: can't resolve reference urn:arena:contract:4da878841aae65fd#\/components\/schemas\/Nowhere from id #",
+      "timeMicros" : 11000
+    },
+    {
+      "frames" : [
+        28,
+        29
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena",
+        "line" : 7
+      },
+      "message" : "Jobs: POST \/jobs?x=1 response 201: \/id must be integer",
+      "rule" : "contract Jobs",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena:7:9: contract failed: Jobs: POST \/jobs?x=1 response 201: \/id must be integer",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        30,
+        31
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena",
+        "line" : 7
+      },
+      "message" : "Jobs: GET \/jobs\/4 response 200: \/name must be string",
+      "rule" : "contract Jobs",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena:7:9: contract failed: Jobs: GET \/jobs\/4 response 200: \/name must be string",
+      "timeMicros" : 12000
+    },
+    {
+      "frames" : [
+        34,
+        35
+      ],
+      "kind" : "contract",
+      "location" : {
+        "column" : 9,
+        "file" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena",
+        "line" : 9
+      },
+      "message" : "Unusable: POST \/x answered 201, a status its contract does not document",
+      "rule" : "contract Unusable",
+      "scene" : "Init",
+      "seed" : 7,
+      "summary" : "$ROOT\/tests\/scenarios\/js\/q07_formats.arena:9:9: contract failed: Unusable: POST \/x answered 201, a status its contract does not document",
+      "timeMicros" : 12000
+    }
+  ],
+  "interrupted" : false,
+  "pendingChecks" : [
+
+  ],
+  "runtimeErrors" : [
+    "00:00:00.000: contract $ROOT\/tests\/scenarios\/js\/contracts\/q07_broken.yaml of mock Broken: cannot read q07_broken.yaml: line 3 column 6: while parsing a flow mapping, did not find expected ',' or '}'"
+  ],
+  "scenario" : "Contract formats probe",
+  "status" : "FAILED",
+  "totalEvents" : 23,
+  "violations" : [
+
+  ]
+}

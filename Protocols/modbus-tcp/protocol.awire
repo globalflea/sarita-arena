@@ -1,0 +1,43 @@
+// Copyright (c) 2026 the Sarita project authors
+
+// Worked example A of the description language: request and answer
+// over TCP, the shape of Modbus TCP. Not a complete model of the standard.
+
+protocol "modbus-tcp" {
+    endian: big; bits: msb_first; transport: tcp;
+    request: Request; response: Response;
+    pair by transaction;
+}
+
+struct Header {
+    transaction: u16 @pairs,
+    protocol:    u16 = 0,
+    length:      u16 @length_of(rest),
+    unit:        u8,
+}
+
+struct Request {
+    header: Header,
+    function: u8,
+    body: match function {
+        3 => ReadHoldingRequest,
+        6 => WriteSingle,
+        _ => bytes,
+    }
+}
+
+struct Response {
+    header: Header,
+    function: u8,
+    body: match function {
+        3           => ReadHoldingResponse,
+        6           => WriteSingle,
+        0x80..=0xFF => Refusal,
+        _           => bytes,
+    }
+}
+
+message ReadHoldingRequest  { address: u16, quantity: u16 }
+message ReadHoldingResponse { size: u8 @length_of(values), values: [u16] }
+message WriteSingle         { address: u16, value: u16 }
+message Refusal             { code: u8 enum { illegal_function = 1, illegal_address = 2, illegal_value = 3, device_failure = 4 } }

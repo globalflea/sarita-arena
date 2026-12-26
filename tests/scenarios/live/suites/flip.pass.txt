@@ -1,0 +1,1 @@
+scenario "Pass" { topology { node A: "a"; } rule Go { at 10ms then expect that 1 == 1; } }

@@ -1,0 +1,32 @@
+{
+ "exit": "0",
+ "stdout": [
+  "🏟️ Sarita Arena suite 'Probe (live)'",
+  "==================================================================",
+  "▶ l06_order.arena",
+  "   ▸ beforeEach: http Probe: GET /health",
+  "   ✅ passed",
+  "▶ l06_order.arena",
+  "   ▸ beforeEach: http Probe: GET /health",
+  "   ✅ passed",
+  "   ▸ afterAll: shell echo suite finished",
+  "==================================================================",
+  "📊 2 scenarios: 2 passed, 0 flaky, 0 failed"
+ ],
+ "junit": {
+  "testcases": [
+   "Order",
+   "Order"
+  ],
+  "counts": {
+   "failure": 0,
+   "flakyFailure": 0,
+   "rerunFailure": 0,
+   "error": 0
+  },
+  "testsuites": [
+   "<testsuite name=\"Probe (live)\" tests=\"2\" failures=\"0\">"
+  ]
+ },
+ "leftovers": []
+}

@@ -1,0 +1,7 @@
+// Probe s03: fails, then passes on the retry (flaky).
+suite "Flaky" {
+    scenarios: "flip.arena";
+    retries: 1;
+    beforeEach { shell "if [ -f tried ]; then cp flip.pass.txt flip.arena; else touch tried; cp flip.fail.txt flip.arena; fi"; }
+    afterAll { shell "rm -f tried; cp flip.fail.txt flip.arena"; }
+}

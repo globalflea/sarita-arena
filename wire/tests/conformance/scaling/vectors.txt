@@ -1,0 +1,28 @@
+# -1.5 * 128 = -192 = ff40. -30 + 40 = 10. (0.8 - 0.5) * 10 = 3. -6 / 2 = -3 = fd.
+vector: value = raw * scale + offset
+type: M
+way: both
+bytes: ff 40 0a 03 fd
+value: {"a": -1.5, "b": -30, "c": 0.8, "d": -6}
+
+# 0.0117 * 128 = 1.4976, so 1. (0.76 - 0.5) * 10 = 2.6, so 3. 3 / 2 = 1.5: halves go away from zero, so 2.
+vector: rounded to the nearest raw value
+type: M
+way: encode
+bytes: 00 01 0a 03 02
+value: {"a": 0.0117, "b": -30, "c": 0.76, "d": 3}
+
+# -3 / 2 = -1.5, so -2 = fe.
+vector: halves below zero
+type: M
+way: encode
+bytes: 00 00 0a 03 fe
+value: {"a": 0, "b": -30, "c": 0.8, "d": -3}
+
+# 216 + 40 = 256.
+fail: past the largest raw value
+type: M
+way: encode
+value: {"a": 0, "b": 216, "c": 0.5, "d": 0}
+path: b
+reason: does_not_fit

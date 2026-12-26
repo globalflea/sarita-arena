@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Sarita Arena" tests="1" failures="1">
+  <testsuite name="Sarita Arena" tests="1" failures="1">
+    <testcase classname="tests/scenarios/js/q06_asyncapi.arena" name="AsyncAPI probe">
+      <failure message="$ROOT/tests/scenarios/js/q06_asyncapi.arena:6:9: contract failed: P2: message on plant/7/cmd: /op must be equal to one of the allowed values" type="contract">$ROOT/tests/scenarios/js/q06_asyncapi.arena:6:9: contract failed: P2: message on plant/7/cmd: /op must be equal to one of the allowed values
+$ROOT/tests/scenarios/js/q06_asyncapi.arena:6:9: contract failed: P2: message on plant/7/other is not in its contract (Plant v2)
+$ROOT/tests/scenarios/js/q06_asyncapi.arena:7:9: contract failed: P3: message on /plant/1/cmd is not in its contract (Plant v3)
+$ROOT/tests/scenarios/js/q06_asyncapi.arena:6:9: contract failed: P2: FAULT message: /code must be &gt;= 1
+$ROOT/tests/scenarios/js/q06_asyncapi.arena:6:9: contract failed: P2: sends HEARTBEAT, a message its contract (Plant v2) does not describe
+$ROOT/tests/scenarios/js/q06_asyncapi.arena:6:9: contract failed: P2: FAULT message: /code must be &gt;= 1
+$ROOT/tests/scenarios/js/q06_asyncapi.arena:6:9: contract failed: P2: sends HEARTBEAT, a message its contract (Plant v2) does not describe
+$ROOT/tests/scenarios/js/q06_asyncapi.arena:6:9: contract failed: P2: FAULT message: /code must be &gt;= 1
+$ROOT/tests/scenarios/js/q06_asyncapi.arena:6:9: contract failed: P2: sends HEARTBEAT, a message its contract (Plant v2) does not describe
+$ROOT/tests/scenarios/js/q06_asyncapi.arena:7:9: contract failed: P3: FAULT message: /code must be &gt;= 1
+$ROOT/tests/scenarios/js/q06_asyncapi.arena:7:9: contract failed: P3: sends HEARTBEAT, a message its contract (Plant v3) does not describe
+$ROOT/tests/scenarios/js/q06_asyncapi.arena:7:9: contract failed: P3: FAULT message: /code must be &gt;= 1
+$ROOT/tests/scenarios/js/q06_asyncapi.arena:7:9: contract failed: P3: sends HEARTBEAT, a message its contract (Plant v3) does not describe
+$ROOT/tests/scenarios/js/q06_asyncapi.arena:7:9: contract failed: P3: STATUS message: /ok must be boolean</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

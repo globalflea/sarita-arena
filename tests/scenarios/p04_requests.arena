@@ -1,0 +1,28 @@
+// Requests and responses without mocks: a role answers with a RESPONSE message carrying the exchange number.
+scenario "Probe: requests" {
+    topology {
+        role Server {
+            rule Answer {
+                when Event.Type == "POST" then
+                    emit Svc -> Client: "RESPONSE" payload { "exchange": 1, "status": 201, "headers": { "x": "y" }, "body": { "id": "O-1" } };
+            }
+        }
+        node Client: "client";
+        cast Svc plays Server;
+        link Client <-> Svc [latency: 5ms];
+    }
+    rule Go {
+        at 10ms then
+            emit Client -> Svc: "POST" path "/orders/7?x=1" headers { "mqtt-topic": "t/1" } payload { "sku": "A" } as create;
+            expect delivery Client -> Svc: post "/orders/{id}" where body.sku == "A" within 10ms;
+            expect delivery Client -> Svc: POST "/other" within 10ms;
+            expect response create within 1s { status == 201; body.id == "O-1"; elapsed == 10ms; };
+            expect response create.status == 200;
+            emit Client -> Svc: "GET" path "/never" as never;
+            expect response never within 50ms { status == 200; };
+    }
+    rule After { at 100ms then expect response create { body.id == "O-2"; } else fail "second look"; }
+    rule Stop { at 200ms then require that Arena.Time < 100ms; }
+    rule NotReached { at 300ms then log "not reached"; }
+    invariants { always (Event.Type != "LOG"); }
+}

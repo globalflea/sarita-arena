@@ -1,0 +1,36 @@
+// Probe q01: a GRL mock with [script: …]: handlers returning every effect kind, invalid effects,
+// module functions (Date, Math.random, imports), a throwing handler, an unknown handler, Handle without a name.
+scenario "Handler effects probe" {
+    topology {
+        node Hub: "client";
+        mock H: "mocks/q01.grl" [script: "mocks/q01.mjs", facts: "mocks/q01.json"];
+        link Hub <-> H [latency: 2ms];
+    }
+
+    barrier "gate" requires [H] timeout 2s;
+
+    rule Go {
+        at 10ms then
+            emit Hub -> H: "POST" path "/all" payload { "n": 3 } as everything;
+            expect response everything within 200ms { status == 201; body.n == 3; };
+            expect delivery H -> Hub: "SENT" where body.n == 3 within 100ms;
+    }
+
+    rule Bad {
+        at 300ms then
+            emit Hub -> H: "POST" path "/bad" as bad;
+            emit Hub -> H: "POST" path "/boom" as boom;
+            emit Hub -> H: "POST" path "/nobody" as nobody;
+            emit Hub -> H: "POST" path "/noname" as noname;
+            emit Hub -> H: "GET" path "/compute/5" as compute;
+            expect response bad within 100ms { status == 501; };
+            expect response compute within 100ms { status == 200; };
+    }
+
+    rule Late {
+        at 600ms then
+            emit Hub -> H: "TICKLE" payload { "k": "v" };
+            emit Hub -> H: "POST" path "/all" payload { "n": 4 } as again;
+            expect response again within 200ms { body.seen == 1; };
+    }
+}

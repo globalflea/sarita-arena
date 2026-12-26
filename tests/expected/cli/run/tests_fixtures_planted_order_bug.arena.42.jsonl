@@ -1,0 +1,6 @@
+{"checksum":671548663,"eventType":"OPEN","id":"00000000-0000-4000-8000-000000000001","payload":"OPEN","sequenceID":1,"sourceNode":"A","timestamp":{"microseconds":0}}
+{"checksum":842990977,"eventType":"CLOSE","id":"00000000-0000-4000-8000-000000000002","payload":"CLOSE","sequenceID":2,"sourceNode":"B","timestamp":{"microseconds":0}}
+{"checksum":1228542555,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000003","payload":"{\"from\":\"A\",\"payload\":\"OPEN\",\"type\":\"OPEN\"}","sequenceID":3,"sourceNode":"C","timestamp":{"microseconds":5000}}
+{"checksum":3642364583,"eventType":"SHARE","id":"00000000-0000-4000-8000-000000000004","payload":"Coordinator: {\"open\":true}","sequenceID":4,"sourceNode":"Coordinator","timestamp":{"microseconds":5000}}
+{"checksum":1858212582,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000005","payload":"{\"from\":\"B\",\"payload\":\"CLOSE\",\"type\":\"CLOSE\"}","sequenceID":5,"sourceNode":"C","timestamp":{"microseconds":5000}}
+{"checksum":3150705,"eventType":"SHARE","id":"00000000-0000-4000-8000-000000000006","payload":"Coordinator: {\"closed\":true}","sequenceID":6,"sourceNode":"Coordinator","timestamp":{"microseconds":5000}}

@@ -1,0 +1,7 @@
+// Net adapter equivalence (step 5): env_probe.arena for a suite (Late's address written out: a suite starts Probe
+// before each scenario's adapter session, so `${Late.url}` is not known yet).
+environment "probe, through the net adapter" {
+    adapter Net { start: "${ARENA_ADAPTERS}/sarita-arena-net-adapter"; }
+    uut Probe { protocol: "Net"; start: "node probe.mjs"; cwd: ".."; env { PORT: "3951"; RELAY_URL: "http://127.0.0.1:3961"; } logs: capture; config { url: "http://127.0.0.1:3951"; ready: "GET /health"; } }
+    mock Late { protocol: "Net"; config { listen: "127.0.0.1:3961"; } }
+}

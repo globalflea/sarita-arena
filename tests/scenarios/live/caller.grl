@@ -1,0 +1,7 @@
+// Probe l06: a mock that answers a task, then makes a request of its own to the probe service, and records the answer.
+rule Task { when request.method == "POST" && request.path == "/task"
+    then Respond(200, { "accepted": true });
+         Request("Probe", "POST", "/api/report", { "done": request.body.id }, { "x-one": "1", "x-two": "two" }, 200, "report");
+         Complete(); }
+rule Answered { when response.tag == "report"
+    then Record("ANSWERED", { "status": response.status, "body": response.body }); Complete(); }

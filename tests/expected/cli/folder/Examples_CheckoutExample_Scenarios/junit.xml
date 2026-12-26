@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="run Scenarios" tests="4" failures="0">
+  <testsuite name="run Scenarios" tests="4" failures="0">
+    <testcase classname="explore_cancel_race_fixed.arena" name="Checkout_CancelRace_Fixed"/>
+    <testcase classname="explore_cancel_race_naive.arena" name="Checkout_CancelRace_Naive"/>
+    <testcase classname="explore_charge_retry_idempotent.arena" name="Checkout_ChargeRetry_Idempotent"/>
+    <testcase classname="explore_charge_retry_naive.arena" name="Checkout_ChargeRetry_Naive"/>
+  </testsuite>
+</testsuites>

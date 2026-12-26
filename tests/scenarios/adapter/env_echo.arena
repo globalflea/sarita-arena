@@ -1,0 +1,6 @@
+// The echo adapter (adapters/test-adapters), started by Arena from the workspace folder.
+environment "echo" {
+    adapter Echo { start: "target/debug/echo-adapter"; cwd: "../../.."; startTimeout: 5s; }
+    uut Line { protocol: "Echo"; }
+    mock Dev[*] { protocol: "Echo"; config { events: 2; requests: 1; every: 50; } }
+}

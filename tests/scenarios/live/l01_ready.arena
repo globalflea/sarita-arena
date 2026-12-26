@@ -1,0 +1,5 @@
+// Probe l01: the run never starts (used with env_never_ready.arena and env_exits_early.arena). expect: error
+scenario "Never ready" {
+    topology { node Tester: "client"; node Probe: "uut"; }
+    rule Go agenda "Init" { at 0ms then emit Tester -> Probe: "GET" path "/health" as r; expect response r within 1s { status == 200; }; }
+}

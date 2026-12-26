@@ -1,0 +1,6 @@
+// Self-test case "callback", inner run's environment: its panel listens on the case's own fixed port, where the outer
+// run looks for it; the outer run's mock is its real node, at the address the outer run gives (the uut's env).
+environment "inner" {
+    uut Outer { protocol: "http"; url: "${OUTER_URL}"; }
+    mock Panel { protocol: "http"; listen: "127.0.0.1:${SELFTEST_PORT}"; }
+}

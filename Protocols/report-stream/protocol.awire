@@ -1,0 +1,58 @@
+// Copyright (c) 2026 the Sarita project authors
+
+// Worked example B of the description language: a one-way stream of
+// bitmap-driven records over UDP. It is a made-up format in the style of category-based binary surveillance formats,
+// not an implementation of any standard.
+
+protocol "report-stream" {
+    endian: big; bits: msb_first; transport: udp;
+    message: Block; datagram: [Block];
+}
+
+message Block {
+    category: u8,
+    length:   u16 @length_of(self),
+    records:  [Record],
+}
+
+struct Record {
+    presence(bits: 7, extended) {
+        1 => source:   SourceId,        // fixed
+        2 => position: Position,        // fixed, scaled, odd widths
+        3 => status:   Status,          // extended
+        4 => points:   Points,          // repetitive
+        5 => quality:  Quality,         // compound
+        6 => code:     Code,            // digits
+        7 => name:     Name,            // six-bit text
+        8 => extra:    Extra,           // explicit length
+    }
+}
+
+struct SourceId { area: u8, unit: u8 }
+
+struct Position {
+    lat: i24 @scale(180 / 2^23) @unit("deg"),
+    lon: i24 @scale(180 / 2^23) @unit("deg"),
+}
+
+chain Status {
+    part { kind: u3 enum { idle = 0, active = 1 }, simulated: bool, _: u3 }
+    part { confidence: u4, _: u3 }
+}
+
+struct Points { count: u8 @count_of(items), items: [Point] }
+struct Point  { x: i16 @scale(1 / 128) @unit("m"), y: i16 @scale(1 / 128) @unit("m") }
+
+struct Quality {
+    presence(bits: 7, extended) {
+        1 => accuracy: u8,
+        2 => age:      u16 @scale(1 / 128) @unit("s"),
+    }
+}
+
+struct Code { _: u4, value: u12 @digits(octal, 4) }
+
+encoding Sixbit { 1..=26 => 'A'..='Z', 32 => ' ', 48..=57 => '0'..='9' }
+struct Name { text: text(8, Sixbit) }
+
+struct Extra { length: u8 @length_of(self), data: bytes }

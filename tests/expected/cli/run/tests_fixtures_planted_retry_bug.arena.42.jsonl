@@ -1,0 +1,6 @@
+{"checksum":513606755,"eventType":"REQ","id":"00000000-0000-4000-8000-000000000001","payload":"REQ","sequenceID":1,"sourceNode":"A","timestamp":{"microseconds":0}}
+{"checksum":608637381,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000002","payload":"{\"from\":\"A\",\"payload\":\"REQ\",\"type\":\"REQ\"}","sequenceID":2,"sourceNode":"B","timestamp":{"microseconds":5000}}
+{"checksum":663225545,"eventType":"ACK","id":"00000000-0000-4000-8000-000000000003","payload":"ACK","sequenceID":3,"sourceNode":"B","timestamp":{"microseconds":5000}}
+{"checksum":761336257,"eventType":"DELIVERED","id":"00000000-0000-4000-8000-000000000004","payload":"{\"from\":\"B\",\"payload\":\"ACK\",\"type\":\"ACK\"}","sequenceID":4,"sourceNode":"A","timestamp":{"microseconds":10000}}
+{"checksum":4104852250,"eventType":"SHARE","id":"00000000-0000-4000-8000-000000000005","payload":"Coordinator: {\"acked\":true}","sequenceID":5,"sourceNode":"Coordinator","timestamp":{"microseconds":10000}}
+{"checksum":2152403874,"eventType":"EXPECTATION_MET","id":"00000000-0000-4000-8000-000000000006","payload":"delivery B -> A: \"ACK\" within 3s","sequenceID":6,"sourceNode":"Expect","timestamp":{"microseconds":10000}}

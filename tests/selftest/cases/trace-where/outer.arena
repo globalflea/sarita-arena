@@ -1,0 +1,24 @@
+// Self-test case "trace-where": the inner run runs a shell action and writes its trace; the
+// outer run lists frames of that trace with `trace --where` and counts the lines: one ACTION_DONE of the action,
+// none for a name that is not there, and as many messages as the `class` condition keeps.
+// expect: pass
+// duration: 6s
+scenario "Outer: frames of the inner trace, filtered" {
+    topology {
+        node Tester: "client";
+        node Inner: "uut";
+        mock Receiver: "../../mocks/receiver.grl";
+    }
+    rule List {
+        at 4s then
+            shell "for i in 1 2 3 4 5 6 7 8 9 10; do [ -s ${SELFTEST_CASE_OUT}/report.json ] && break; sleep 0.2; done; ${ARENA_BIN} trace ${SELFTEST_CASE_OUT}/inner.jsonl --where 'type = ACTION_DONE and payload.exit = 0 and payload.name = probe and class = actions' 2>/dev/null | wc -l" timeout 3s as done;
+            shell "${ARENA_BIN} trace ${SELFTEST_CASE_OUT}/inner.jsonl --where 'payload.name = nothing' 2>/dev/null | wc -l" timeout 3s as none;
+            shell "${ARENA_BIN} trace ${SELFTEST_CASE_OUT}/inner.jsonl --where 'type =~ /^action_/i' --json 2>/dev/null | wc -l" timeout 3s as actions;
+            shell "grep -c ACTION_ ${SELFTEST_CASE_OUT}/inner.jsonl" timeout 2s as counted;
+    }
+    rule Check {
+        at 5500ms then
+            require that done.exit == 0 && done.json == 1 && none.json == 0 && actions.json == counted.json
+                && counted.json >= 2;
+    }
+}

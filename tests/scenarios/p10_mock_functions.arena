@@ -1,0 +1,28 @@
+// Probe p10: a mock's inputs, facts, state, timers, draws and Arena's GRL functions; a template.
+scenario "Mock functions probe" {
+    topology {
+        node Hub: "client";
+        mock M: "mocks/p10.grl" [initialState: "Idle", facts: "mocks/p10.json"];
+        mock N[1..3]: "mocks/p10.grl" [facts: "mocks/p10.json", unhandledStatus: 418];
+        link Hub <-> M [latency: 2ms, jitter: 1ms];
+        link Hub <-> N[*] [latency: 3ms];
+    }
+
+    barrier "b" requires [M] timeout 2s;
+
+    rule Go {
+        at 10ms then
+            emit Hub -> M: "GET" path "/items/7?x=1&y=&z" headers { "Accept": "json" } as item;
+            emit Hub -> M: "POST" path "/orders" payload { "sku": "A", "qty": 2 } as order;
+            emit Hub -> N2: "DELETE" path "/nothing" as nothing;
+            emit Hub -> M: "PING" payload { "n": 1 };
+            emit Hub -> N1: "HELLO";
+            expect response item within 100ms { status == 200; };
+            expect response nothing within 100ms { status == 418; };
+            expect delivery N[*] -> Hub: "TICK" times 3 within 1s;
+    }
+
+    invariants {
+        always not (Event.Type == "MOCK_ERROR");
+    }
+}

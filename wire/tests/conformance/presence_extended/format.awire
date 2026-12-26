@@ -1,0 +1,8 @@
+// Seven slots a byte; the last bit says that another byte of them follows.
+
+protocol "presence_extended" {
+    endian: big; bits: msb_first; transport: udp;
+    message: M;
+}
+
+message M { presence(bits: 7, extended) { 1 => a: u8, 7 => g: u8, 8 => h: u8, 14 => n: u8, 15 => o: u16 } }

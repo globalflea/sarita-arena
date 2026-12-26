@@ -1,0 +1,5 @@
+// Self-test case "gave-up", inner run's environment: the outer mock is its real node.
+environment "inner" {
+    uut Outer { protocol: "http"; url: "${OUTER_URL}"; }
+    mock Panel { protocol: "http"; listen: "127.0.0.1:${SELFTEST_PORT}"; }
+}

@@ -1,0 +1,6 @@
+// Self-test case "two-instances", inner run's environment (both instances): the port and the outer address come from
+// the process environment the outer run gives each instance.
+environment "inner" {
+    uut Outer { protocol: "http"; url: "${OUTER_URL}"; }
+    mock Panel { protocol: "http"; listen: "127.0.0.1:${PANEL_PORT}"; }
+}

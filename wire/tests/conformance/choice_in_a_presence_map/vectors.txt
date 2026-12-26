@@ -1,0 +1,16 @@
+# In halves: h = f; the map 1100 0000 = c 0; left: kind 1, two bytes, 0102 = 1 2 0 1 0 2; right: kind 2, one byte = 2 1 0 9;
+# t = 6. Together: f c 0 1 2 0 1 0 2 2 1 0 9 6.
+vector: both
+type: M
+way: both
+bytes: fc 01 20 10 22 10 96
+value: {"h": 15, "left": {"kind": 1, "body": 258}, "right": {"kind": 2, "body": [9]}, "t": 6}
+
+# left: kind 1 and three bytes, of which u16 takes two. n starts at byte 2, bit 0.
+fail: a length that its arm does not fill
+type: M
+way: decode
+bytes: f8 01 30 10 20 36
+path: left.n
+at: 2.0
+reason: length

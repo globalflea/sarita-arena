@@ -1,0 +1,51 @@
+# Probe q08: the q05 contract in one file, so both tools resolve every reference.
+openapi: 3.1.0
+info: { title: Shop, version: "1" }
+paths:
+  /items/{id}:
+    get:
+      responses:
+        "200":
+          description: an item
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Item" }
+        4XX: { $ref: "#/components/responses/Problem" }
+  /items:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NewItem" }
+      responses:
+        "201":
+          description: created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Item" }
+        default: { description: anything else }
+components:
+  responses:
+    Problem:
+      description: a problem
+      content:
+        application/problem+json:
+          schema: { type: object, required: [error], properties: { error: { type: string } } }
+  schemas:
+    Item:
+      type: object
+      required: [id, name, price]
+      properties:
+        id: { type: string, pattern: "^I-[0-9]+$" }
+        name: { type: string, minLength: 1 }
+        price: { $ref: "#/components/schemas/Money" }
+        tags: { type: array, items: { type: string }, maxItems: 3 }
+    NewItem:
+      type: object
+      required: [name, price]
+      additionalProperties: false
+      properties:
+        name: { type: string, minLength: 1 }
+        price: { $ref: "#/components/schemas/Money" }
+        tags: { type: array, items: { type: string } }
+    Money: { type: number, exclusiveMinimum: 0 }
